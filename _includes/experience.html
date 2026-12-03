@@ -1,0 +1,33 @@
+<section id="experience" class="experience-section">
+    <h2>Experience &amp; Research</h2>
+    <ul class="exp-list">
+        {% for job in site.experience %}
+        <li class="exp-card">
+            <div class="exp-head">
+                <span class="exp-role">{{ job.role }} <span class="exp-org">· {{ job.org }}</span></span>
+                <span class="exp-dates">{{ job.dates }}</span>
+            </div>
+            <ul class="exp-points">
+                {% for point in job.points %}<li>{{ point }}</li>{% endfor %}
+            </ul>
+        </li>
+        {% endfor %}
+    </ul>
+
+    {% if site.leadership %}
+    <h2 class="exp-subhead">Leadership</h2>
+    <ul class="exp-list">
+        {% for job in site.leadership %}
+        <li class="exp-card">
+            <div class="exp-head">
+                <span class="exp-role">{{ job.role }} <span class="exp-org">· {{ job.org }}</span></span>
+                <span class="exp-dates">{{ job.dates }}</span>
+            </div>
+            <ul class="exp-points">
+                {% for point in job.points %}<li>{{ point }}</li>{% endfor %}
+            </ul>
+        </li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+</section>

@@ -437,6 +437,28 @@ nav .mobile-nav {
 }
 
 
+
+/* EXPERIENCE */
+.experience-section { margin-bottom: 100px; display: flex; flex-direction: column; }
+.experience-section h2 { font-size: 34px; margin-bottom: 15px; }
+.experience-section .exp-subhead { margin-top: 40px; }
+.exp-list { list-style: none; padding-left: 0; margin: 0; }
+.exp-card {
+    margin-bottom: 15px; padding: 15px 20px; border-radius: 15px;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+.exp-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; }
+.exp-role { font-size: 19px; font-weight: 600; }
+.exp-org { font-weight: 400; color: var(--link-color); }
+.exp-dates { font-size: 14px; opacity: 0.7; white-space: nowrap; }
+.exp-points { margin: 8px 0 0; padding-left: 20px; font-size: 15px; line-height: 1.55; }
+.contact-section .contact-text { text-align: center; line-height: 1.6; }
+.contact-section .contact-email {
+    display: block; width: fit-content; margin: 15px auto 0; padding: 12px 24px;
+    color: #fff; background-color: var(--link-color); border-radius: 8px; text-decoration: none;
+}
+
 /* SECTION 4: CONTACT */
 .contact-section {
     padding: 25px 25px;
