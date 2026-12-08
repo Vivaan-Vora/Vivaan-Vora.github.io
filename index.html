@@ -25,6 +25,7 @@
       <a href="#about" class="active">About</a>
       <a href="#resume">Resume</a>
       <a href="#skills">Skills</a>
+      <a href="skill-graph.html">Skill Graph</a>
       <a href="#projects">Projects</a>
       <a href="#interests">Interests</a>
     </nav>
@@ -66,7 +67,7 @@
           <svg id="skillGraph" viewBox="0 0 260 260" role="img" aria-label="Skill graph by discipline"></svg>
           <div>
             <ul class="disc-list" id="discList"></ul>
-            <a class="link-arrow" href="#skills">Explore my skills <i class="bi bi-arrow-right"></i></a>
+            <a class="link-arrow" href="skill-graph.html">Explore the skill graph <i class="bi bi-arrow-right"></i></a>
           </div>
         </div>
       </div>
@@ -77,10 +78,10 @@
   <section id="resume" class="wrap">
     <div class="section-title"><h2>Resume</h2><p>My academic, research, and professional experience. <a id="resumeLink" target="_blank" rel="noopener">Download the PDF</a>.</p></div>
 
-    <h3 class="sub"><i class="bi bi-mortarboard"></i> Education</h3>
-    <div id="education"></div>
+    <h3 class="sub"><i class="bi bi-mortarboard"></i> Academic Experience</h3>
+    <div class="edu-grid" id="education"></div>
 
-    <h3 class="sub"><i class="bi bi-briefcase"></i> Experience &amp; Research</h3>
+    <h3 class="sub"><i class="bi bi-briefcase"></i> Professional &amp; Research Experience</h3>
     <div class="timeline panel-white" id="timeline"></div>
     <div id="experience"></div>
 
@@ -90,7 +91,7 @@
 
   <!-- SKILLS -->
   <section id="skills" class="wrap">
-    <div class="section-title"><h2>Skills</h2><p>Every skill I use, grouped by discipline. Click any skill to see where I've used it.</p></div>
+    <div class="section-title"><h2>Skills</h2><p>A snapshot of my skill graph: every skill I use, grouped by discipline. Click any skill to see where I've used it.</p></div>
     <div class="skills-card panel-white">
       <div class="stats" id="skillStats"></div>
       <div class="skills-grid">
@@ -103,14 +104,13 @@
           <div class="chips" id="topSkills"></div>
         </div>
       </div>
-      <div class="eyebrow mt">All skills</div>
-      <div id="allSkills"></div>
+      <a class="btn-primary big" href="skill-graph.html">Explore the full skill graph <i class="bi bi-arrow-right"></i></a>
     </div>
   </section>
 
   <!-- PROJECTS -->
   <section id="projects" class="wrap">
-    <div class="section-title"><h2>Projects</h2><p>Things I've built. Open one for the full story.</p></div>
+    <div class="section-title"><h2>Projects</h2><p>Things I've built in class, on teams, and on my own. Open one for the full story.</p></div>
     <div class="project-grid" id="projectGrid"></div>
   </section>
 
