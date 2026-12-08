@@ -180,4 +180,51 @@
     const card = $(`.p-card[data-proj="${i}"]`); if (!card) return;
     e.preventDefault(); card.click();
   });
+
+  /* ---------- geometric hero mosaic (Bauhaus-style tiles that keep re-arranging) ---------- */
+  const geo = $("#geo");
+  if (geo) {
+    const PAL = ["#0f2e33", "#0e8a7d", "#2dd4bf", "#d5efea", "#f2e3c6", "#ffffff"];
+    const SHAPES = ["q", "c", "arch", "leaf", "d", "q", "ring", "stripe"];
+    const pick = a => a[Math.floor(Math.random() * a.length)];
+    const LIGHT = ["#ffffff", "#d5efea", "#f2e3c6"];
+    const pair = () => { const bg = pick(PAL); let fg; do fg = pick(PAL); while (fg === bg || (LIGHT.includes(bg) && LIGHT.includes(fg))); return [bg, fg]; };
+    const seed = [["q", 0, "#0f2e33", "#2dd4bf"], ["arch", 0, "#f2e3c6", "#0e8a7d"], ["c", 0, "#d5efea", "#0f2e33"],
+      ["leaf", 90, "#0e8a7d", "#d5efea"], null, ["q", 180, "#2dd4bf", "#0f2e33"],
+      ["stripe", 0, "#ffffff", "#0e8a7d"], ["d", 0, "#0f2e33", "#f2e3c6"], ["ring", 0, "#f2e3c6", "#0f2e33"]];
+    const mono = geo.querySelector(".geo-mono");
+    geo.innerHTML = seed.map((t, i) => t ? `<i class="gt" style="--bg:${t[2]};--fg:${t[3]};--r:${t[1]}deg;--d:${i * 70}ms"><b class="s-${t[0]}"></b></i>`
+      : `<i class="gt mono" style="--d:${i * 70}ms"></i>`).join("");
+    geo.querySelector(".mono").appendChild(mono);
+    const tiles = $$(".gt:not(.mono)", geo);
+    const spin = t => { const r = parseFloat(t.style.getPropertyValue("--r")) + 90; t.style.setProperty("--r", r + "deg"); };
+    const morph = t => {
+      const b = t.firstElementChild, [bg, fg] = pair();
+      t.style.setProperty("--bg", bg); t.style.setProperty("--fg", fg);
+      b.className = "s-" + pick(SHAPES.filter(s => "s-" + s !== b.className));
+    };
+    tiles.forEach(t => t.addEventListener("pointerenter", () => spin(t)));
+    if (!RM) {
+      let on = true, k = 0;
+      whenVisible(geo, v => (on = v));
+      setInterval(() => {
+        if (!on || document.hidden) return;
+        const t = pick(tiles);
+        (k++ % 3 === 2) ? morph(t) : spin(t);
+      }, 1400);
+    }
+    requestAnimationFrame(() => geo.classList.add("on"));
+  }
+
+  /* ---------- section titles: words slide up out of a mask ---------- */
+  $$(".section-title h2").forEach(h => {
+    h.innerHTML = h.textContent.trim().split(/\s+/).map((w, i) => `<span class="w"><span style="--i:${i}">${esc(w)}</span></span>`).join(" ");
+    if (RM) return h.classList.add("in");
+    whenVisible(h, v => v && h.classList.add("in"), { rootMargin: "0px 0px -60px 0px" });
+  });
+
+  /* ---------- scroll progress bar ---------- */
+  const bar = document.createElement("div"); bar.className = "scroll-progress"; document.body.appendChild(bar);
+  const prog = () => (bar.style.transform = `scaleX(${Math.min(1, scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight))})`);
+  addEventListener("scroll", prog, { passive: true }); prog();
 })();

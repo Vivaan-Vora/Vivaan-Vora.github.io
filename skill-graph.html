@@ -31,26 +31,56 @@
 
 <main class="wrap graph-page">
   <a class="back" href="index.html#skills"><i class="bi bi-arrow-left"></i> Back to portfolio</a>
-  <div class="section-title"><h2>Skill Graph</h2><p>Every skill I use, grouped by discipline. Click a discipline hub to filter, or click a skill to see where I've used it.</p></div>
 
-  <div class="panel-white">
-    <div class="stats" id="skillStats"></div>
-    <div class="graph-controls">
-      <div class="filters" id="discFilters"></div>
-      <div class="graph-inputs">
-        <label class="search"><i class="bi bi-search"></i><input id="skillSearch" type="search" placeholder="Search skills…" aria-label="Search skills"></label>
-        <select id="focusSel" aria-label="Highlight a role or project"></select>
-      </div>
-    </div>
-    <div class="focus-note" id="focusNote" hidden></div>
-    <div class="big-graph-wrap">
-      <svg id="bigGraph" viewBox="0 0 980 980" role="img" aria-label="Radial skill graph"></svg>
-    </div>
-    <div class="legend-note"><span><i class="dot big"></i>Used in a role or project</span><span><i class="dot small"></i>Also proficient</span></div>
+  <div class="sg-head">
+    <div class="section-title"><h2>Skill Graph</h2>
+      <p>Every skill I use, branching out from five disciplines. Bigger dots mean the skill shows up in more of my roles and projects; hollow ones I know but haven't used in a listed role yet. Pick a role or project to see what it took.</p></div>
+    <div class="stats sg-stats" id="sgStats"></div>
   </div>
 
-  <h3 class="sub"><i class="bi bi-list-ul"></i> All skills</h3>
-  <div id="skillList"></div>
+  <div class="sg-bars">
+    <div class="sg-row" id="viewBar"><span class="sg-label">View</span>
+      <div class="seg" role="tablist">
+        <button data-view="graph" aria-pressed="true"><i class="bi bi-bullseye"></i> Graph</button>
+        <button data-view="tree" aria-pressed="false"><i class="bi bi-diagram-3"></i> Skill tree</button>
+        <button data-view="list" aria-pressed="false"><i class="bi bi-bar-chart-line"></i> Ranked</button>
+      </div>
+      <div class="sg-search">
+        <i class="bi bi-search"></i>
+        <input id="sgSearch" type="search" placeholder="Search skills, roles, projects…" autocomplete="off"
+          role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sgResults" aria-label="Search skills, roles, or projects">
+        <kbd>/</kbd>
+        <ul id="sgResults" role="listbox" hidden></ul>
+      </div>
+    </div>
+    <div class="sg-row" id="discBar"><span class="sg-label">Discipline</span></div>
+    <div class="sg-row" id="expBar"><span class="sg-label">Experience</span></div>
+    <div class="sg-row" id="projBar"><span class="sg-label">Projects</span></div>
+  </div>
+
+  <div class="sg-main">
+    <div class="sg-view">
+      <div class="sg-stage" id="sgStage">
+        <svg id="sgGraph" viewBox="-560 -560 1120 1120" role="img" aria-label="Radial skill tree: disciplines, groups, and skills"></svg>
+        <div class="sg-zoom">
+          <button data-zoom="in" aria-label="Zoom in"><i class="bi bi-plus-lg"></i></button>
+          <button data-zoom="out" aria-label="Zoom out"><i class="bi bi-dash-lg"></i></button>
+          <button data-zoom="reset" aria-label="Reset view"><i class="bi bi-arrows-angle-contract"></i></button>
+        </div>
+        <div class="sg-hint">Drag to pan · scroll or pinch to zoom · click anything</div>
+        <div class="sg-legend" aria-hidden="true">
+          <span>used in</span>
+          <svg viewBox="0 0 112 18"><g fill="#0f2e33"><circle cx="8" cy="9" r="4" fill="none" stroke="#0f2e33" stroke-width="1.3" stroke-dasharray="2 2"/><circle cx="30" cy="9" r="4.6"/><circle cx="56" cy="9" r="6.2"/><circle cx="88" cy="9" r="8"/></g></svg>
+          <span>0 → 4+</span>
+        </div>
+        <div class="sg-tip" id="sgTip" hidden></div>
+        <button class="sg-peek" id="sgPeek" hidden></button>
+      </div>
+      <div class="sg-tree" id="sgTree" hidden></div>
+      <div class="sg-list" id="sgList" hidden></div>
+    </div>
+    <aside class="sg-panel" id="sgPanel" aria-live="polite"></aside>
+  </div>
 </main>
 
 <footer id="footer">
@@ -61,13 +91,9 @@
 
 <a href="#header" id="scroll-top" aria-label="Back to top"><i class="bi bi-arrow-up"></i></a>
 
-<div class="drawer-backdrop" id="drawerBg"></div>
-<aside class="drawer" id="drawer" aria-hidden="true">
-  <button class="close" id="drawerClose" aria-label="Close"><i class="bi bi-x-lg"></i></button>
-  <div id="drawerBody"></div>
-</aside>
 
 <script src="assets/js/data.js"></script>
 <script src="assets/js/main.js"></script>
+<script src="assets/js/skillgraph.js"></script>
 </body>
 </html>

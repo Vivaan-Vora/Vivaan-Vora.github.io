@@ -3,7 +3,7 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  const IS_GRAPH = !!$("#bigGraph");
+  const IS_GRAPH = !!$("#sgGraph");
   const HOME = IS_GRAPH ? "index.html" : "";
 
   /* ---------- skills lookup ---------- */
@@ -39,7 +39,7 @@
     $("#firstName").textContent = PROFILE.first;
     set("#aboutText", PROFILE.about.map(p => `<p>${esc(p)}</p>`).join(""));
     const initials = PROFILE.name.split(" ").map(w => w[0]).join("");
-    set("#heroPhoto", PROFILE.photo ? `<img src="${esc(PROFILE.photo)}" alt="${esc(PROFILE.name)}">` : `<div class="initials">${initials}</div>`);
+    set("#heroPhoto", PROFILE.photo ? `<img src="${esc(PROFILE.photo)}" alt="${esc(PROFILE.name)}">` : `<div class="geo" id="geo" role="img" aria-label="${esc(initials)} geometric monogram"><span class="geo-mono">${initials}</span></div>`);
     set("#heroChips", PROFILE.chips.map(c => `<span class="pill"><i class="bi ${c.icon}"></i>${esc(c.text)}</span>`).join(""));
     set("#whatIDo", PROFILE.whatIDo.map(w =>
       `<div class="do-item"><span class="ic"><i class="bi ${w.icon}"></i></span><div><b>${esc(w.title)}</b><span>${esc(w.sub)}</span></div></div>`).join(""));
@@ -129,7 +129,7 @@
       <p class="exp-summary">${esc(e.summary)}</p>
       <ul class="exp-more">${e.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul>
       <div class="chips">${e.skills.slice(0, SHOW).map(s => chip(s)).join("")}</div>
-      <a class="graph-link" href="skill-graph.html?focus=exp-${i}">${more > 0 ? `+${more} more in the skill graph` : "See these in the skill graph"} <i class="bi bi-arrow-right"></i></a>
+      <a class="graph-link" href="skill-graph.html#item=exp-${i}">${more > 0 ? `+${more} more in the skill graph` : "See these in the skill graph"} <i class="bi bi-arrow-right"></i></a>
     </article>`;
   }).join(""));
   document.addEventListener("click", ev => {
@@ -150,7 +150,7 @@
   const maxLen = Math.max(...Object.values(SKILLS).map(l => l.length));
   set("#discBars", Object.keys(SKILLS).map(k => {
     const list = SKILLS[k], u = list.filter(s => usage[s]).length, col = DISCIPLINES[k].color;
-    return `<a class="bar-row" href="skill-graph.html?disc=${k}"><span><i class="dot" style="background:${col}"></i>${esc(DISCIPLINES[k].name)}</span>
+    return `<a class="bar-row" href="skill-graph.html#disc=${k}"><span><i class="dot" style="background:${col}"></i>${esc(DISCIPLINES[k].name)}</span>
       <div class="bar-track"><i style="width:${u / maxLen * 100}%;background:${col}"></i><i style="width:${(list.length - u) / maxLen * 100}%;background:${col};opacity:.3"></i></div><b>${list.length}</b></a>`;
   }).join("") + `<div class="bar-legend"><span><i style="background:#0f2e33"></i>Used in my roles/projects</span><span><i style="background:#0f2e33;opacity:.3"></i>Also proficient</span></div>`);
   const top = used.slice().sort((a, b) => usage[b].length - usage[a].length || a.localeCompare(b));
@@ -183,7 +183,7 @@
       <div class="chips">${p.skills.map(s => chip(s)).join("")}</div>
       ${p.body.map(([h, t]) => `<h5>${esc(h)}</h5><p class="txt">${esc(t)}</p>`).join("")}
       <div class="m-actions">${p.link ? `<a class="btn-primary" href="${esc(p.link)}" target="_blank" rel="noopener"><i class="bi bi-github"></i> View code on GitHub</a>` : ""}
-        <a class="btn-ghost" href="skill-graph.html?focus=proj-${esc(p.id)}"><i class="bi bi-diagram-3"></i> See skills in the graph</a></div>`);
+        <a class="btn-ghost" href="skill-graph.html#item=proj-${esc(p.id)}"><i class="bi bi-diagram-3"></i> See skills in the graph</a></div>`);
     modal.classList.add("show"); modal.setAttribute("aria-hidden", "false"); document.body.style.overflow = "hidden";
     history.replaceState(null, "", "#project-" + p.id);
   };
@@ -203,7 +203,7 @@
   const drawer = $("#drawer"), bg = $("#drawerBg");
   const openDrawer = html => { set("#drawerBody", html); drawer.classList.add("show"); bg.classList.add("show"); drawer.setAttribute("aria-hidden", "false"); };
   function closeDrawer() { if (!drawer) return; drawer.classList.remove("show"); bg.classList.remove("show"); drawer.setAttribute("aria-hidden", "true"); }
-  $("#drawerClose").onclick = closeDrawer; bg.onclick = closeDrawer;
+  if (drawer) { $("#drawerClose").onclick = closeDrawer; bg.onclick = closeDrawer; }
   const useItem = u => {
     const attr = u.kind === "proj" ? `data-proj="${u.i}"` : `data-goto="${u.kind === "exp" ? "exp" : "lead"}-${u.i}"`;
     const logo = u.kind === "proj" ? `<span class="logo"><i class="bi bi-tools"></i></span>` : `<span class="logo">${esc(u.logo)}</span>`;
@@ -248,60 +248,6 @@
       ${projs.length ? `<div class="eyebrow">Projects</div>${projs.map(useItem).join("")}` : ""}
       ${roles.length ? `<div class="eyebrow mt">Roles</div>${roles.map(useItem).join("")}` : ""}`);
   });
-
-  /* ---------- skill graph page ---------- */
-  if (IS_GRAPH) {
-    const svg = $("#bigGraph");
-    radial(svg, { size: 980, hubR: 150, r1: 300, dotR: 6.5, labels: true });
-    set("#skillStats", statsHtml);
-    set("#discFilters", `<button class="fchip active" data-filter="all">All</button>` + Object.keys(SKILLS).map(k =>
-      `<button class="fchip" data-filter="${k}"><i class="dot" style="background:${DISCIPLINES[k].color}"></i>${esc(DISCIPLINES[k].name)} <em>${SKILLS[k].length}</em></button>`).join(""));
-    const focusSel = $("#focusSel");
-    focusSel.innerHTML = `<option value="">Highlight a role or project…</option>
-      <optgroup label="Experience">${EXPERIENCE.map((e, i) => `<option value="exp-${i}">${esc(e.org)}: ${esc(e.role)}</option>`).join("")}</optgroup>
-      <optgroup label="Projects">${PROJECTS.map(p => `<option value="proj-${esc(p.id)}">${esc(p.title)}</option>`).join("")}</optgroup>`;
-    const list = $("#skillList");
-    const renderList = (filter, q, focusSet) => {
-      const keys = filter === "all" ? Object.keys(SKILLS) : [filter];
-      list.innerHTML = keys.map(k => {
-        const items = SKILLS[k].filter(s => (!q || s.toLowerCase().includes(q)) && (!focusSet || focusSet.has(s)));
-        if (!items.length) return "";
-        return `<div class="disc-block"><h5><i class="dot" style="background:${DISCIPLINES[k].color}"></i>${esc(DISCIPLINES[k].name)}</h5>
-          <div class="chips">${items.map(s => chip(s, usage[s] ? ` <em>×${usage[s].length}</em>` : "")).join("")}</div></div>`;
-      }).join("") || `<p class="empty">No skills match.</p>`;
-    };
-    let state = { filter: "all", q: "", focus: "" };
-    const focusSkills = f => {
-      if (!f) return null;
-      const [kind, id] = [f.slice(0, f.indexOf("-")), f.slice(f.indexOf("-") + 1)];
-      const item = kind === "exp" ? EXPERIENCE[+id] : PROJECTS.find(p => p.id === id);
-      return item ? new Set(item.skills) : null;
-    };
-    const apply = () => {
-      const fs = focusSkills(state.focus), q = state.q;
-      $$("#bigGraph [data-d]").forEach(el => {
-        const d = el.dataset.d, s = el.dataset.skill || el.dataset.s;
-        let on = state.filter === "all" || d === state.filter;
-        if (s && fs) on = on && fs.has(s);
-        if (s && q) on = on && s.toLowerCase().includes(q);
-        if (!s && fs) on = on && [...fs].some(x => discOf[x] === d);
-        el.classList.toggle("dim", !on);
-      });
-      $$(".fchip").forEach(b => b.classList.toggle("active", b.dataset.filter === state.filter));
-      renderList(state.filter, q, fs);
-      const fn = $("#focusNote");
-      if (fs) { fn.hidden = false; fn.innerHTML = `Showing the ${fs.size} skills used in <b>${esc(focusSel.selectedOptions[0].textContent)}</b> <button id="clearFocus">Clear</button>`; $("#clearFocus").onclick = () => { focusSel.value = ""; state.focus = ""; apply(); }; }
-      else fn.hidden = true;
-    };
-    $("#discFilters").addEventListener("click", ev => { const b = ev.target.closest("[data-filter]"); if (b) { state.filter = b.dataset.filter; apply(); } });
-    $("#skillSearch").addEventListener("input", ev => { state.q = ev.target.value.trim().toLowerCase(); apply(); });
-    focusSel.addEventListener("change", () => { state.focus = focusSel.value; apply(); });
-    svg.addEventListener("click", ev => { const h = ev.target.closest(".hub"); if (h) { state.filter = state.filter === h.dataset.d ? "all" : h.dataset.d; apply(); } });
-    const params = new URLSearchParams(location.search);
-    if (params.get("disc") && SKILLS[params.get("disc")]) state.filter = params.get("disc");
-    if (params.get("focus")) { state.focus = params.get("focus"); focusSel.value = state.focus; if (!focusSel.value) state.focus = ""; }
-    apply();
-  }
 
   /* ---------- nav, keyboard, scroll, reveal ---------- */
   document.addEventListener("keydown", ev => { if (ev.key === "Escape") { closeModal(); closeDrawer(); } });

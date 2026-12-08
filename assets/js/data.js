@@ -139,6 +139,21 @@ const PROJECTS = [
     ]
   },
   {
+    id: "fixitlens", year: "2026", tag: "Hackathon",
+    title: "Fix-it Lens",
+    blurb: "A hackathon app that turns a phone camera into a repair technician: snap a broken item and get the likely fault, safety warnings, a repair-or-replace verdict, and step-by-step fix instructions.",
+    cover: "assets/img/projects/fixitlens-ui.jpg",
+    images: ["assets/img/projects/fixitlens-ui.jpg"],
+    skills: ["Python", "FastAPI", "Gemma", "Gemini", "Computer Vision", "REST APIs", "JavaScript", "HTML / CSS"],
+    link: "https://github.com/Vivaan-Vora/Fix-It-Lens",
+    body: [
+      ["Why", "Lots of household items end up in landfills because people don't know what broke, whether it's worth fixing, or how to start. Fix-it Lens is meant to close that repair-confidence gap."],
+      ["What it does", "• Photo in, diagnosis out: Gemma 4 inspects the picture plus an optional description and identifies the item, its parts, and the most likely fault with a confidence level\n• Safety-first triage: mains voltage, capacitors, lithium batteries, gas, and heating elements force a caution or danger rating, and the first step is always a safety step\n• Repair-or-replace verdict with rough DIY vs. replacement cost\n• Step-by-step checklist, plus a shopping list of tools and materials with specific store search terms, and tutorial/guide search links"],
+      ["What I built", "• Wrote the first version of the app: a FastAPI backend that sends the image and text to Gemma 4 through the Gemini API and returns structured JSON\n• Designed the response schema and system prompt (diagnosis, steps, costs, safety rules, clarifying questions) and added robust JSON parsing\n• Built the shopping list and item-name features, plus early UI work on the single-page vanilla-JS frontend"],
+      ["Stack", "Gemma 4 (gemma-4-26b-a4b-it) via the Gemini API, multimodal image + text · FastAPI · Python · vanilla JavaScript, HTML, CSS. Built with a team during a hackathon."]
+    ]
+  },
+  {
     id: "pid", year: "2026",
     title: "PID Inverted Pendulum",
     blurb: "A hand-built PID controller that balances a nonlinear cart-pole and recovers from disturbances in real time.",
@@ -213,7 +228,7 @@ const INTERESTS = [
   { icon: "bi-robot", title: "Robotics & Controls", projects: ["pid", "routix", "fall"], roles: ["KnowYi Technologies Inc", "BananaBots at UCSC"] },
   { icon: "bi-camera-video", title: "Computer Vision", projects: ["rocket"], roles: ["Rocket Team at UCSC"] },
   { icon: "bi-diagram-3", title: "Reinforcement Learning", projects: ["routix"], roles: ["AI Explainability and Accountability (AIEA) Lab"] },
-  { icon: "bi-stars", title: "AI Agents & LLMs", projects: [], roles: ["Tech4Good Lab", "AI Explainability and Accountability (AIEA) Lab"] },
+  { icon: "bi-stars", title: "AI Agents & LLMs", projects: ["fixitlens"], roles: ["Tech4Good Lab", "AI Explainability and Accountability (AIEA) Lab"] },
   { icon: "bi-heart-pulse", title: "Health & Assistive Tech", projects: ["mammoly", "fall"], roles: ["EZRE LLC"] },
   { icon: "bi-rocket-takeoff", title: "Aerospace", projects: ["rocket"], roles: ["Rocket Team at UCSC"] },
   { icon: "bi-box", title: "CAD & Product Design", projects: ["cradle"], roles: [] },
@@ -237,9 +252,40 @@ const SKILLS = {
     "NumPy", "Matplotlib", "Pygame", "Input Validation", "Reproducible Builds", "Screen Reader Accessibility", "Claude Code", "Cursor"],
   ml: ["PyTorch", "TensorFlow", "OpenCV", "scikit-learn", "Computer Vision", "Reinforcement Learning", "CARLA", "Vista",
     "Interpretability", "LSTM", "Random Forest", "Logistic Regression", "ML Fairness", "RAG Pipelines", "Pinecone",
-    "Multi-Agent Systems", "Google ADK", "Gemini", "MCP Servers"],
+    "Multi-Agent Systems", "Google ADK", "Gemini", "Gemma", "MCP Servers"],
   robotics: ["Control Systems", "PID Tuning", "Simulink", "Sensor Fusion", "IMU (Accel / Gyro)", "Path Planning (A*)",
     "Simulation", "Numerical Methods (RK4)"],
   other: ["Project Management", "Agile & Sprints", "Client Communication", "QA & Release Testing", "Fundraising",
     "Budgeting", "Leadership", "Community Service"]
+};
+
+/* Sub-branches for the skill graph: discipline → group → skills.
+   Every skill in SKILLS should appear in exactly one group. */
+const SKILL_GROUPS = {
+  hardware: {
+    "CAD & Fabrication": ["SolidWorks", "Fusion 360", "AutoCAD", "Onshape", "Parametric CAD", "3D Printing", "Design for Manufacturing"],
+    "Embedded & Boards": ["PCB / Board-Level Design", "STM32", "Arduino", "Raspberry Pi", "Verilog", "Wi-Fi Streaming"],
+    "Test & Debug": ["Hardware Test & Triage", "Failure Analysis"]
+  },
+  software: {
+    "Languages": ["Python", "C", "C++", "Java", "TypeScript", "JavaScript", "MATLAB", "SQL", "HTML / CSS", "Perl"],
+    "Web & APIs": ["React", "FastAPI", "Flask", "Streamlit", "REST APIs", "Square POS API", "Payments", "Firebase", "Screen Reader Accessibility"],
+    "Data & Graphics": ["NumPy", "Matplotlib", "Pygame"],
+    "Tooling & Quality": ["Docker", "Git", "Input Validation", "Reproducible Builds", "Claude Code", "Cursor"]
+  },
+  ml: {
+    "Frameworks": ["PyTorch", "TensorFlow", "OpenCV", "scikit-learn"],
+    "Vision & RL": ["Computer Vision", "Reinforcement Learning", "CARLA", "Vista", "Interpretability"],
+    "Classical ML": ["LSTM", "Random Forest", "Logistic Regression", "ML Fairness"],
+    "LLMs & Agents": ["RAG Pipelines", "Pinecone", "Multi-Agent Systems", "Google ADK", "Gemini", "Gemma", "MCP Servers"]
+  },
+  robotics: {
+    "Controls": ["Control Systems", "PID Tuning", "Simulink"],
+    "Sensing": ["Sensor Fusion", "IMU (Accel / Gyro)"],
+    "Planning & Sim": ["Path Planning (A*)", "Simulation", "Numerical Methods (RK4)"]
+  },
+  other: {
+    "Teams & Delivery": ["Project Management", "Agile & Sprints", "Client Communication", "QA & Release Testing"],
+    "Leadership & Service": ["Fundraising", "Budgeting", "Leadership", "Community Service"]
+  }
 };
