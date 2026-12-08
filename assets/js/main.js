@@ -83,7 +83,7 @@
       <div class="edu-card">
         <div class="edu-head"><span class="logo">${esc(e.logo)}</span>
           <div><h4>${esc(e.degree)}</h4><div class="org">${esc(e.school)}</div></div></div>
-        <div class="badges"><span class="badge">${esc(e.dates)}</span><span class="badge solid">${esc(e.gpa)}</span></div>
+        <div class="badges"><span class="badge">${esc(e.dates)}</span>${e.gpa ? `<span class="badge solid">${esc(e.gpa)}</span>` : ""}</div>
         ${e.notes.map(n => `<p class="note">${esc(n)}</p>`).join("")}
       </div>
       <div class="edu-card">
