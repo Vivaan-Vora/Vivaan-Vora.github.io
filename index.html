@@ -1,16 +1,150 @@
----
-layout: wrapper
----
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vivaan Vora | Robotics Engineering</title>
+  <meta name="description" content="Vivaan Vora: Robotics Engineering student at UC Santa Cruz working on computer vision, controls, embedded systems, and machine learning.">
+  <meta property="og:title" content="Vivaan Vora | Robotics Engineering">
+  <meta property="og:description" content="Robotics Engineering @ UC Santa Cruz: computer vision, controls, embedded systems, and ML.">
+  <meta property="og:image" content="https://vivaan-vora.github.io/assets/img/projects/routix-2d-3d.jpg">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body>
 
-{% include hero.html%}
+<header id="header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#about">Vivaan Vora</a>
+    <button class="menu-btn" aria-label="Open menu"><i class="bi bi-list"></i></button>
+    <nav id="navmenu">
+      <a href="#about" class="active">About</a>
+      <a href="#resume">Resume</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#interests">Interests</a>
+    </nav>
+  </div>
+</header>
 
-<div class="arrow"> 
-    <a href="#experience">
-        More About Me
-    <i class="fa-solid fa-angles-down"></i>
-    </a> 
+<main>
+  <!-- ABOUT -->
+  <section id="about" class="wrap">
+    <div class="hero">
+      <div class="hero-photo" id="heroPhoto"></div>
+      <div class="hero-text">
+        <h1>Hi, I'm <span id="firstName"></span></h1>
+        <div id="aboutText"></div>
+        <a class="hero-cta" href="#resume">See my experience and projects below <i class="bi bi-arrow-down"></i></a>
+      </div>
+      <aside class="hero-side">
+        <div id="heroChips"></div>
+        <div class="socials" id="heroSocials"></div>
+        <a class="btn-primary" id="resumeBtn" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf"></i> Resume PDF</a>
+      </aside>
+    </div>
+
+    <div class="jump-cards">
+      <a href="#resume"><span class="ic"><i class="bi bi-briefcase"></i></span>Experience</a>
+      <a href="#projects"><span class="ic"><i class="bi bi-tools"></i></span>Projects</a>
+      <a href="#skills"><span class="ic"><i class="bi bi-diagram-3"></i></span>Skills</a>
+      <a href="#interests"><span class="ic"><i class="bi bi-heart"></i></span>Interests</a>
+    </div>
+
+    <div class="overview">
+      <div class="panel">
+        <div class="eyebrow">What I do</div>
+        <div id="whatIDo"></div>
+      </div>
+      <div class="panel">
+        <div class="eyebrow">Skill graph</div>
+        <div class="graph-row">
+          <svg id="skillGraph" viewBox="0 0 260 260" role="img" aria-label="Skill graph by discipline"></svg>
+          <div>
+            <ul class="disc-list" id="discList"></ul>
+            <a class="link-arrow" href="#skills">Explore my skills <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESUME -->
+  <section id="resume" class="wrap">
+    <div class="section-title"><h2>Resume</h2><p>My academic, research, and professional experience. <a id="resumeLink" target="_blank" rel="noopener">Download the PDF</a>.</p></div>
+
+    <h3 class="sub"><i class="bi bi-mortarboard"></i> Education</h3>
+    <div id="education"></div>
+
+    <h3 class="sub"><i class="bi bi-briefcase"></i> Experience &amp; Research</h3>
+    <div class="timeline panel-white" id="timeline"></div>
+    <div id="experience"></div>
+
+    <h3 class="sub"><i class="bi bi-people"></i> Leadership</h3>
+    <div class="lead-grid" id="leadership"></div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="wrap">
+    <div class="section-title"><h2>Skills</h2><p>Every skill I use, grouped by discipline. Click any skill to see where I've used it.</p></div>
+    <div class="skills-card panel-white">
+      <div class="stats" id="skillStats"></div>
+      <div class="skills-grid">
+        <div>
+          <div class="eyebrow">Skills by discipline</div>
+          <div id="discBars"></div>
+        </div>
+        <div>
+          <div class="eyebrow">Most used across my work</div>
+          <div class="chips" id="topSkills"></div>
+        </div>
+      </div>
+      <div class="eyebrow mt">All skills</div>
+      <div id="allSkills"></div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="wrap">
+    <div class="section-title"><h2>Projects</h2><p>Things I've built. Open one for the full story.</p></div>
+    <div class="project-grid" id="projectGrid"></div>
+  </section>
+
+  <!-- INTERESTS -->
+  <section id="interests" class="wrap">
+    <div class="section-title"><h2>Interests</h2><p>Areas I'm into. Pick one to see the projects and work behind it.</p></div>
+    <div class="interest-grid" id="interestGrid"></div>
+  </section>
+</main>
+
+<footer id="footer">
+  <p>Thanks for stopping by!</p>
+  <div class="socials light" id="footSocials"></div>
+  <small>© <span id="year"></span> Vivaan Vora</small>
+</footer>
+
+<a href="#about" id="scroll-top" aria-label="Back to top"><i class="bi bi-arrow-up"></i></a>
+
+<!-- Skill drawer -->
+<div class="drawer-backdrop" id="drawerBg"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <button class="close" id="drawerClose" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+  <div id="drawerBody"></div>
+</aside>
+
+<!-- Project modal -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-card" role="dialog" aria-modal="true">
+    <button class="close" id="modalClose" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+    <div id="modalBody"></div>
+  </div>
 </div>
-{% include experience.html%}
-{% include projects.html%}
-{% include skills.html%}
-{% include contact.html%}
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
