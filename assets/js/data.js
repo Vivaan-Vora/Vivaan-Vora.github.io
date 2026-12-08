@@ -21,7 +21,6 @@ const PROFILE = {
     linkedin: "https://www.linkedin.com/in/vivaan-vora",
     github: "https://github.com/Vivaan-Vora"
   },
-  resume: "assets/resume/VivaanVora_Resume.pdf",
   whatIDo: [
     { icon: "bi-cpu", title: "Hardware & Embedded", sub: "Raspberry Pi, STM32, Arduino, PCB & CAD" },
     { icon: "bi-code-slash", title: "Software & ML", sub: "Computer Vision, RL, and AI Agents" },

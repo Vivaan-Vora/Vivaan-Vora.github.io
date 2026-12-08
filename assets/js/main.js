@@ -41,7 +41,6 @@
     const initials = PROFILE.name.split(" ").map(w => w[0]).join("");
     set("#heroPhoto", PROFILE.photo ? `<img src="${esc(PROFILE.photo)}" alt="${esc(PROFILE.name)}">` : `<div class="initials">${initials}</div>`);
     set("#heroChips", PROFILE.chips.map(c => `<span class="pill"><i class="bi ${c.icon}"></i>${esc(c.text)}</span>`).join(""));
-    $("#resumeBtn").href = PROFILE.resume; $("#resumeLink").href = PROFILE.resume;
     set("#whatIDo", PROFILE.whatIDo.map(w =>
       `<div class="do-item"><span class="ic"><i class="bi ${w.icon}"></i></span><div><b>${esc(w.title)}</b><span>${esc(w.sub)}</span></div></div>`).join(""));
   }
