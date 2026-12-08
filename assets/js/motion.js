@@ -137,7 +137,6 @@
   if (feed) {
     const items = [
       ...EXPERIENCE.filter(e => !e.end).map(e => ({ logo: e.logo, t: e.role, s: e.org })),
-      ...LEADERSHIP.filter(e => !e.end).map(e => ({ logo: e.logo, t: e.role, s: e.org }))
     ];
     const html = items.map(i => `<div class="feed-item"><span class="logo">${esc(i.logo)}</span><div><b>${esc(i.t)}</b><span>${esc(i.s)}</span></div><i class="pulse"></i></div>`).join("");
     feed.innerHTML = html + html;

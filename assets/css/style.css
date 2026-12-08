@@ -634,3 +634,15 @@ html,body{overflow-x:clip}
 .section-title h2.in .w>span{transform:none}
 .scroll-progress{position:fixed;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#14b8a6,#0e8a7d,#0f2e33);transform-origin:left;transform:scaleX(0);z-index:200;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.gt{opacity:1;transform:none}.geo.on .gt{animation:none}.gt.mono::after{animation:none}}
+
+/* ===== spacing: ~three extra lines of breathing room between sections ===== */
+main > section{padding-top:calc(84px + 4.8em)}
+main > section:first-child{padding-top:84px}
+@media (max-width:700px){main > section{padding-top:calc(64px + 3.6em)}main > section:first-child{padding-top:64px}}
+
+/* ===== projects: center the cards, including a partial last row ===== */
+.project-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:22px}
+.project-grid > *{flex:0 0 calc((100% - 66px) / 4);max-width:calc((100% - 66px) / 4)}
+@media (max-width:1100px){.project-grid > *{flex-basis:calc((100% - 44px) / 3);max-width:calc((100% - 44px) / 3)}}
+@media (max-width:1000px){.project-grid > *{flex-basis:calc((100% - 22px) / 2);max-width:calc((100% - 22px) / 2)}}
+@media (max-width:700px){.project-grid > *{flex-basis:100%;max-width:100%}}
