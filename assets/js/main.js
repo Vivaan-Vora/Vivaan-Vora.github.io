@@ -69,7 +69,7 @@
       hubs += `<circle class="hub" data-d="${k}" cx="${hx}" cy="${hy}" r="${labels ? 11 : 6.5}" fill="${col}"><title>${esc(DISCIPLINES[k].name)}</title></circle>`;
       a0 += span + gap;
     });
-    const center = labels ? `<circle cx="${C}" cy="${C}" r="30" fill="#123f7a"/><text x="${C}" y="${C}" dy=".35em" text-anchor="middle" class="center-label">VV</text>` : `<circle cx="${C}" cy="${C}" r="4" fill="#123f7a"/>`;
+    const center = labels ? `<circle cx="${C}" cy="${C}" r="30" fill="#0f2e33"/><text x="${C}" y="${C}" dy=".35em" text-anchor="middle" class="center-label">VV</text>` : `<circle cx="${C}" cy="${C}" r="4" fill="#0f2e33"/>`;
     svg.innerHTML = lines + hubs + dots + txt + center;
   }
   const discList = () => Object.keys(SKILLS).map(k =>
@@ -153,7 +153,7 @@
     const list = SKILLS[k], u = list.filter(s => usage[s]).length, col = DISCIPLINES[k].color;
     return `<a class="bar-row" href="skill-graph.html?disc=${k}"><span><i class="dot" style="background:${col}"></i>${esc(DISCIPLINES[k].name)}</span>
       <div class="bar-track"><i style="width:${u / maxLen * 100}%;background:${col}"></i><i style="width:${(list.length - u) / maxLen * 100}%;background:${col};opacity:.3"></i></div><b>${list.length}</b></a>`;
-  }).join("") + `<div class="bar-legend"><span><i style="background:#123f7a"></i>Used in my roles/projects</span><span><i style="background:#123f7a;opacity:.3"></i>Also proficient</span></div>`);
+  }).join("") + `<div class="bar-legend"><span><i style="background:#0f2e33"></i>Used in my roles/projects</span><span><i style="background:#0f2e33;opacity:.3"></i>Also proficient</span></div>`);
   const top = used.slice().sort((a, b) => usage[b].length - usage[a].length || a.localeCompare(b));
   set("#topSkills", top.slice(0, 14).map(s => chip(s, ` <em>×${usage[s].length}</em>`)).join(""));
 

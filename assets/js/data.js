@@ -10,7 +10,7 @@ const PROFILE = {
   photo: "",               // e.g. "assets/img/headshot.jpg" — leave "" to show initials
   about: [
     "I'm a Robotics Engineering student at UC Santa Cruz who works where hardware meets software. I've built real-time computer vision for tracking rocket flights on a Raspberry Pi, wearable sensor fusion for fall detection, feedback-control simulations, and warehouse navigation agents.",
-    "Right now I'm doing undergraduate research in reinforcement learning for autonomous driving and in multi-agent AI systems. Outside the lab, I help run Blueprint at UCSC, which builds software for nonprofits, and I'm an Eagle Scout. I'm looking for robotics, embedded, and ML engineering internships."
+    "Right now I'm a Robotics & ML Intern at KnowYi Technologies and an undergraduate researcher working on reinforcement learning for autonomous driving and multi-agent AI systems. Outside the lab, I help run Blueprint at UCSC, which builds software for nonprofits, and I'm an Eagle Scout. I'm looking for robotics, embedded, and ML engineering internships."
   ],
   chips: [
     { icon: "bi-geo-alt-fill", text: "Santa Cruz, CA" },
@@ -45,6 +45,16 @@ const EDUCATION = [
 ];
 
 const EXPERIENCE = [
+  {
+    role: "Robotics & ML Intern", org: "KnowYi Technologies Inc", where: "",
+    logo: "KY", start: "2026-09", end: null,
+    summary: "A Python triage system that tells real hardware faults apart from test-fixture artifacts in power-on failures.",
+    skills: ["Python", "Hardware Test & Triage", "Failure Analysis", "Input Validation", "Reproducible Builds"],
+    points: [
+      "Building a Python triage system that separates hardware faults from test-fixture artifacts in power-on failures.",
+      "Hardened the system against adversarial inputs, with reproducible, hash-pinned results across Python versions."
+    ]
+  },
   {
     role: "Software Engineer Intern", org: "EZRE LLC", where: "Accessibility-focused receipt digitization startup",
     logo: "EZ", start: "2026-06", end: "2026-08",
@@ -203,7 +213,7 @@ const PROJECTS = [
 
 /* Interest areas: each lists the project ids and experience/leadership orgs that relate to it */
 const INTERESTS = [
-  { icon: "bi-robot", title: "Robotics & Controls", projects: ["pid", "routix", "fall"], roles: ["BananaBots at UCSC"] },
+  { icon: "bi-robot", title: "Robotics & Controls", projects: ["pid", "routix", "fall"], roles: ["KnowYi Technologies Inc", "BananaBots at UCSC"] },
   { icon: "bi-camera-video", title: "Computer Vision", projects: ["rocket"], roles: ["Rocket Team at UCSC"] },
   { icon: "bi-diagram-3", title: "Reinforcement Learning", projects: ["routix"], roles: ["AI Explainability and Accountability (AIEA) Lab"] },
   { icon: "bi-stars", title: "AI Agents & LLMs", projects: [], roles: ["Tech4Good Lab", "AI Explainability and Accountability (AIEA) Lab"] },
@@ -215,19 +225,19 @@ const INTERESTS = [
 
 /* Skill → discipline. Disciplines and their colors are in DISCIPLINES. */
 const DISCIPLINES = {
-  hardware: { name: "Hardware & CAD", color: "#c4552b" },
-  software: { name: "Software", color: "#1f6fc5" },
-  ml:       { name: "ML / AI", color: "#7a4bb8" },
-  robotics: { name: "Robotics & Controls", color: "#b38a00" },
-  other:    { name: "Leadership & Process", color: "#2f8a5b" }
+  hardware: { name: "Hardware & CAD", color: "#e8743b" },
+  software: { name: "Software", color: "#3b82f6" },
+  ml:       { name: "ML / AI", color: "#9b5de5" },
+  robotics: { name: "Robotics & Controls", color: "#d99a00" },
+  other:    { name: "Leadership & Process", color: "#64748b" }
 };
 
 const SKILLS = {
   hardware: ["PCB / Board-Level Design", "SolidWorks", "Fusion 360", "AutoCAD", "Onshape", "Parametric CAD", "STM32",
-    "Arduino", "Raspberry Pi", "3D Printing", "Design for Manufacturing", "Verilog", "Wi-Fi Streaming"],
+    "Arduino", "Raspberry Pi", "3D Printing", "Design for Manufacturing", "Verilog", "Wi-Fi Streaming", "Hardware Test & Triage", "Failure Analysis"],
   software: ["Python", "C", "C++", "Java", "TypeScript", "JavaScript", "MATLAB", "SQL", "HTML / CSS", "Perl", "React",
     "FastAPI", "Flask", "Streamlit", "REST APIs", "Square POS API", "Payments", "Firebase", "Docker", "Git",
-    "NumPy", "Matplotlib", "Pygame", "Screen Reader Accessibility", "Claude Code", "Cursor"],
+    "NumPy", "Matplotlib", "Pygame", "Input Validation", "Reproducible Builds", "Screen Reader Accessibility", "Claude Code", "Cursor"],
   ml: ["PyTorch", "TensorFlow", "OpenCV", "scikit-learn", "Computer Vision", "Reinforcement Learning", "CARLA", "Vista",
     "Interpretability", "LSTM", "Random Forest", "Logistic Regression", "ML Fairness", "RAG Pipelines", "Pinecone",
     "Multi-Agent Systems", "Google ADK", "Gemini", "MCP Servers"],
