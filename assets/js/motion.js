@@ -37,7 +37,8 @@
       ["$ fall-detect --model random-forest", "6 activity classes · 2,400 labeled samples", "fall-detection accuracy: 97%"],
       ["$ pendulum --config stable --disturb", "recovery 0.14 s · overshoot 16.64%", "steady-state error: 0.0028°"],
       ["$ mammoly --audit bias", "1,800+ clinical records", "validation accuracy: 91%"],
-      ["$ rag-agents --vector-db pinecone", "3 orchestration architectures", "avg agent latency: -22%"]
+      ["$ rag-agents --vector-db pinecone", "3 orchestration architectures", "avg agent latency: -22%"],
+      ["$ triage --fuzz 6000", "24/24 edge cases pass · 0 crashes", "identical output on Python 3.9-3.13"]
     ];
     if (RM) {
       term.innerHTML = script.map(b => `<span class="cmd">${esc(b[0])}</span>\n${b.slice(1).map(o => `<span class="ok">✓</span> ${esc(o)}`).join("\n")}`).join("\n\n");
