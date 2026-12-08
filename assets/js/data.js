@@ -19,7 +19,7 @@ const PROFILE = {
   ],
   links: {
     email: "vivora@ucsc.edu",
-    linkedin: "https://www.linkedin.com/in/vivaan-vora/",
+    linkedin: "https://www.linkedin.com/in/vivaan-vora",
     github: "https://github.com/Vivaan-Vora"
   },
   resume: "assets/resume/VivaanVora_Resume.pdf",
