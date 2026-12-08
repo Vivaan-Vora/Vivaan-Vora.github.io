@@ -14,7 +14,7 @@
   /* ---------- rotating headline word ---------- */
   const rot = $("#rotWord");
   if (rot) {
-    const words = ["robots", "vision systems", "controllers", "ML pipelines", "AI agents", "things that move"];
+    const words = ["robots", "vision systems", "controllers", "ML pipelines", "AI agents"];
     let i = 0;
     if (!RM) setInterval(() => {
       rot.classList.add("out");

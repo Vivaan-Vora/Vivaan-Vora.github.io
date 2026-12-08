@@ -26,6 +26,7 @@
     ...LEADERSHIP.map((e, i) => ({ id: `lead-${i}`, kind: "Leadership", title: e.org, sub: e.role, when: range(e), text: e.summary, skills: e.skills, logo: e.logo, href: `index.html#lead-${i}`, live: !e.end })),
     ...PROJECTS.map(p => ({ id: `proj-${p.id}`, kind: "Project", title: p.title, sub: p.tag || "Project", when: p.year || "", text: p.blurb, skills: p.skills, logo: "", href: `index.html#project-${p.id}`, img: p.cover }))
   ];
+  for (let i = items.length - 1; i >= 0; i--) if (!items[i].skills.length) items.splice(i, 1);   // roles with no skills stay off the graph
   const itemById = Object.fromEntries(items.map(it => [it.id, it]));
   const usedIn = {};
   items.forEach(it => it.skills.forEach(s => (usedIn[s] = usedIn[s] || []).push(it)));
@@ -111,7 +112,7 @@
     } else if (n.type === "group") {
       el("rect", { x: -6, y: -6, width: 12, height: 12, rx: 2.5, fill: "#fff", stroke: col(n.d), "stroke-width": 2.2, transform: "rotate(45)" }, inner);
       const deg = angDeg(n.a), flip = Math.cos(n.a) < 0;
-      const t = el("text", { class: "lbl-grp", transform: `rotate(${flip ? deg + 180 : deg}) translate(${flip ? 11 : -11},0)`, "text-anchor": flip ? "start" : "end", dy: ".35em" }, inner);
+      const t = el("text", { class: "lbl-grp", transform: `rotate(${flip ? deg + 180 : deg}) translate(${flip ? -11 : 11},0)`, "text-anchor": flip ? "end" : "start", dy: ".35em" }, inner);
       t.textContent = n.g;
     } else {
       const u = uses(n.key);
@@ -214,7 +215,7 @@
   };
 
   /* ---------- toolbars ---------- */
-  $("#sgStats").innerHTML = [[allSkills.length, "skills"], [DKEYS.length, "disciplines"], [EXPERIENCE.length + LEADERSHIP.length, "roles"], [PROJECTS.length, "projects"]]
+  $("#sgStats").innerHTML = [[allSkills.length, "skills"], [DKEYS.length, "disciplines"], [items.filter(it => it.kind !== "Project").length, "roles"], [PROJECTS.length, "projects"]]
     .map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join("");
   $("#discBar").insertAdjacentHTML("beforeend", DKEYS.map(d =>
     `<button class="sg-chip" data-disc="${d}" aria-pressed="false"><i class="dot" style="background:${col(d)}"></i>${esc(DISCIPLINES[d].name)} <em>${SKILLS[d].length}</em></button>`).join(""));

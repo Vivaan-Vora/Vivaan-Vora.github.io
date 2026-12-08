@@ -476,7 +476,7 @@ html,body{overflow-x:clip}
 .nd-skill:hover .dot-on,.nd-skill:hover .dot-off,.nd-skill.sel .dot-on,.nd-skill.sel .dot-off{stroke:#0f2e33;stroke-width:2.6}
 .lbl-skill{font:500 12.5px Inter,sans-serif;fill:#2a3837}
 .nd-skill:hover .lbl-skill{fill:var(--c);font-weight:700}
-.lbl-grp{font:600 9.5px "JetBrains Mono",monospace;letter-spacing:.05em;text-transform:uppercase;fill:#5f6f6e;paint-order:stroke;stroke:#fcfdfd;stroke-width:4px;stroke-linejoin:round}
+.lbl-grp{font:600 8.5px "JetBrains Mono",monospace;letter-spacing:.03em;text-transform:uppercase;fill:#5f6f6e;paint-order:stroke;stroke:#fcfdfd;stroke-width:4px;stroke-linejoin:round}
 .lbl-disc{font:700 14px "Space Grotesk",sans-serif;fill:var(--c);paint-order:stroke;stroke:#fbfdfc;stroke-width:5px;stroke-linejoin:round}
 .nd-disc .halo{fill:var(--c);opacity:.13;transition:opacity .25s}
 .nd-disc:hover .halo{opacity:.28}

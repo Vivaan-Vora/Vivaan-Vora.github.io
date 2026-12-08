@@ -58,7 +58,7 @@ const EXPERIENCE = [
     role: "Software Engineer Intern", org: "EZRE LLC", where: "",
     logo: "EZ", start: "2026-06", end: "2026-08",
     summary: "Accessible payment features for blind and low-vision users.",
-    skills: ["TypeScript", "Square POS API", "REST APIs", "Screen Reader Accessibility", "Payments", "QA & Release Testing"],
+    skills: ["TypeScript", "Square POS API", "REST APIs", "Screen Reader Accessibility", "QA & Release Testing"],
     points: [
       "Built core payment pipeline features for an accessibility-focused receipt startup based in Washington, D.C.",
       "Integrated the Square POS API in TypeScript for itemized receipts and accessible in-app tipping at checkout.",
@@ -99,7 +99,7 @@ const EXPERIENCE = [
     role: "Team Member", org: "Tactile Maps Project", where: "",
     logo: "TM", start: "2026-08", end: null,
     summary: "A computer vision pipeline that turns hand-tracing videos into structured usage metrics.",
-    skills: ["Computer Vision", "Python", "Data Export", "Technical Documentation", "Git / GitHub"],
+    skills: ["Computer Vision", "Python", "Technical Documentation", "Git / GitHub"],
     points: [
       "Built a pipeline that registers the map page, tracks fingertip coordinates, and computes dwell times across 200+ recorded sessions.",
       "Contributed 16 of 43 commits (Aug to Nov 2026) to a 20-file Python codebase, including architecture documentation and a documented end-to-end run script."
@@ -109,7 +109,7 @@ const EXPERIENCE = [
     role: "Computer Vision Team Member", org: "Rocket Team at UCSC", where: "UC Santa Cruz",
     logo: "RT", start: "2025-08", end: "2025-12",
     summary: "Real-time computer vision for tracking rocket flights on embedded hardware.",
-    skills: ["Computer Vision", "Raspberry Pi", "TensorFlow", "scikit-learn", "Python", "Wi-Fi Streaming"],
+    skills: ["Computer Vision", "Raspberry Pi", "TensorFlow", "scikit-learn", "Python"],
     points: [
       "Built a real-time pipeline on a Raspberry Pi that tracks flights at 28 FPS and streams over Wi-Fi.",
       "Reduced post-flight tracking error 18% by optimizing 2 TensorFlow and scikit-learn models over the season."
@@ -121,17 +121,17 @@ const LEADERSHIP = [
   {
     role: "VP of Operations", org: "Blueprint at UCSC", logo: "BP", start: "2026-01", end: null,
     summary: "Lead project scoping, sprint coordination, and client communication for 20+ developers across 4 nonprofit projects.",
-    skills: ["Project Management", "Agile & Sprints", "Client Communication"]
+    skills: ["Project Management", "Agile & Sprints"]
   },
   {
     role: "Fundraising Chair", org: "Project RISHI at UCSC", logo: "PR", start: "2026-03", end: null,
     summary: "Lead fundraising outreach to 30+ donors and track finances for rural development projects.",
-    skills: ["Fundraising", "Budgeting"]
+    skills: []
   },
   {
     role: "Eagle Scout", org: "Boy Scouts of America", logo: "BSA", start: "2017-01", end: "2024-09", label: "Jan 2017 – Sep 2024",
     summary: "Held 5 troop leadership roles over 7 years, led weekly meetings, and contributed 350+ service hours.",
-    skills: ["Leadership", "Community Service"]
+    skills: []
   }
 ];
 
@@ -213,7 +213,7 @@ const PROJECTS = [
     blurb: "A real-time computer vision pipeline on a Raspberry Pi that tracks rocket flights at 28 FPS over Wi-Fi.",
     cover: "assets/img/projects/rocket-cover.jpg",
     images: [],
-    skills: ["Computer Vision", "Raspberry Pi", "TensorFlow", "scikit-learn", "Python", "Wi-Fi Streaming"],
+    skills: ["Computer Vision", "Raspberry Pi", "TensorFlow", "scikit-learn", "Python"],
     stats: [["28 FPS", "real-time tracking"], ["−18%", "post-flight tracking error"]],
     body: [
       ["Overview", "On the Rocket Team's computer vision subteam, I worked on tracking the rocket in flight with a camera system on embedded hardware."],
@@ -253,22 +253,21 @@ const DISCIPLINES = {
   software: { name: "Software", color: "#3b82f6" },
   ml:       { name: "ML / AI", color: "#9b5de5" },
   robotics: { name: "Robotics & Controls", color: "#d99a00" },
-  other:    { name: "Leadership & Process", color: "#64748b" }
+  other:    { name: "Engineering Process", color: "#64748b" }
 };
 
 const SKILLS = {
   hardware: ["PCB / Board-Level Design", "SolidWorks", "Fusion 360", "AutoCAD", "Onshape", "Parametric CAD", "STM32",
-    "Arduino", "Raspberry Pi", "3D Printing", "Design for Manufacturing", "Verilog", "Wi-Fi Streaming", "Hardware Test & Triage", "Failure Analysis"],
-  software: ["Python", "C", "C++", "Java", "TypeScript", "JavaScript", "MATLAB", "SQL", "HTML / CSS", "Perl", "React",
-    "FastAPI", "Flask", "Streamlit", "REST APIs", "Square POS API", "Payments", "Firebase", "Docker", "Git / GitHub",
-    "NumPy", "Matplotlib", "Pygame", "Data Export", "Data Validation", "Test Design", "Fuzzing", "Technical Documentation", "Reproducible Builds", "Screen Reader Accessibility", "Claude Code", "Cursor"],
+    "Arduino", "Raspberry Pi", "3D Printing", "Design for Manufacturing", "Verilog", "Failure Analysis"],
+  software: ["Python", "C", "C++", "Java", "TypeScript", "JavaScript", "MATLAB", "SQL", "HTML / CSS", "React",
+    "FastAPI", "Flask", "Streamlit", "REST APIs", "Square POS API", "Firebase", "Docker", "Git / GitHub",
+    "NumPy", "Matplotlib", "Pygame", "Data Validation", "Test Design", "Fuzzing", "Technical Documentation", "Reproducible Builds", "Screen Reader Accessibility"],
   ml: ["PyTorch", "TensorFlow", "OpenCV", "scikit-learn", "Computer Vision", "Reinforcement Learning", "CARLA", "Vista",
     "Interpretability", "LSTM", "Random Forest", "Logistic Regression", "ML Fairness", "RAG Pipelines", "Pinecone",
     "Multi-Agent Systems", "Google ADK", "Gemini", "Gemma", "MCP Servers"],
   robotics: ["Control Systems", "PID Tuning", "Simulink", "Sensor Fusion", "IMU (Accel / Gyro)", "Path Planning (A*)",
     "Simulation", "Numerical Methods (RK4)"],
-  other: ["Project Management", "Agile & Sprints", "Client Communication", "QA & Release Testing", "Fundraising",
-    "Budgeting", "Leadership", "Community Service"]
+  other: ["Project Management", "Agile & Sprints", "QA & Release Testing"]
 };
 
 /* Sub-branches for the skill graph: discipline → group → skills.
@@ -276,14 +275,14 @@ const SKILLS = {
 const SKILL_GROUPS = {
   hardware: {
     "CAD & Fabrication": ["SolidWorks", "Fusion 360", "AutoCAD", "Onshape", "Parametric CAD", "3D Printing", "Design for Manufacturing"],
-    "Embedded & Boards": ["PCB / Board-Level Design", "STM32", "Arduino", "Raspberry Pi", "Verilog", "Wi-Fi Streaming"],
-    "Test & Debug": ["Hardware Test & Triage", "Failure Analysis"]
+    "Embedded & Boards": ["PCB / Board-Level Design", "STM32", "Arduino", "Raspberry Pi", "Verilog"],
+    "Test & Debug": ["Failure Analysis"]
   },
   software: {
-    "Languages": ["Python", "C", "C++", "Java", "TypeScript", "JavaScript", "MATLAB", "SQL", "HTML / CSS", "Perl"],
-    "Web & APIs": ["React", "FastAPI", "Flask", "Streamlit", "REST APIs", "Square POS API", "Payments", "Firebase", "Screen Reader Accessibility"],
-    "Data & Graphics": ["NumPy", "Matplotlib", "Pygame", "Data Export"],
-    "Tooling & Quality": ["Docker", "Git / GitHub", "Test Design", "Fuzzing", "Data Validation", "Reproducible Builds", "Technical Documentation", "Claude Code", "Cursor"]
+    "Languages": ["Python", "C", "C++", "Java", "TypeScript", "JavaScript", "MATLAB", "SQL", "HTML / CSS"],
+    "Web & APIs": ["React", "FastAPI", "Flask", "Streamlit", "REST APIs", "Square POS API", "Firebase", "Screen Reader Accessibility"],
+    "Data & Graphics": ["NumPy", "Matplotlib", "Pygame"],
+    "Tooling & Quality": ["Docker", "Git / GitHub", "Test Design", "Fuzzing", "Data Validation", "Reproducible Builds", "Technical Documentation"]
   },
   ml: {
     "Frameworks": ["PyTorch", "TensorFlow", "OpenCV", "scikit-learn"],
@@ -297,7 +296,6 @@ const SKILL_GROUPS = {
     "Planning & Sim": ["Path Planning (A*)", "Simulation", "Numerical Methods (RK4)"]
   },
   other: {
-    "Teams & Delivery": ["Project Management", "Agile & Sprints", "Client Communication", "QA & Release Testing"],
-    "Leadership & Service": ["Fundraising", "Budgeting", "Leadership", "Community Service"]
+    "Teams & Delivery": ["Project Management", "Agile & Sprints", "QA & Release Testing"]
   }
 };
