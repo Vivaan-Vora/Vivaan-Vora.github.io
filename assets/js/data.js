@@ -55,7 +55,7 @@ const EXPERIENCE = [
     ]
   },
   {
-    role: "Software Engineer Intern", org: "EZRE LLC", where: "Accessibility-focused receipt digitization startup",
+    role: "Software Engineer Intern", org: "EZRE LLC", where: "",
     logo: "EZ", start: "2026-06", end: "2026-08",
     summary: "Accessible payment features for blind and low-vision users.",
     skills: ["TypeScript", "Square POS API", "REST APIs", "Screen Reader Accessibility", "Payments", "QA & Release Testing"],
