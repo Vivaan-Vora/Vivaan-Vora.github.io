@@ -181,6 +181,19 @@ const PROJECTS = [
     ]
   },
   {
+    id: "ros2", year: "2026",
+    title: "ROS2 Sensor Fusion & Control",
+    blurb: "A ROS2 stack for a simulated differential-drive robot that fuses IMU and wheel odometry into one pose estimate and computes drive commands toward a goal.",
+    cover: "assets/img/projects/ros2-topic-graph.jpg",
+    images: ["assets/img/projects/ros2-topic-graph.jpg"],
+    skills: ["ROS2", "Gazebo", "C++", "Python", "Sensor Fusion", "IMU (Accel / Gyro)", "Control Systems", "Simulation"],
+    body: [
+      ["Overview", "A modular ROS2 Humble package for a differential-drive robot. Separate nodes handle sensing, pose estimation, and control, and one launch file starts them together with a Gazebo world."],
+      ["What I built", "• A C++ sensor fusion node with a complementary filter that blends IMU heading with wheel odometry\n• A confidence score on every pose estimate, based on how fresh the sensor data is\n• A C++ proportional controller that turns distance and heading error into velocity commands, with speed limits and goal tolerances\n• Python nodes that publish simulated IMU and odometry data with configurable noise\n• A custom message type, plus a Gazebo robot model and world"],
+      ["Configuration", "Filter weight, controller gains, speed limits, publish rates, and noise levels all live in one YAML file, so the system can be tuned without changing code."]
+    ]
+  },
+  {
     id: "cradle", year: "2026",
     title: "65DegreeCradle",
     blurb: "A parametric phone cradle designed in Onshape for FDM printing, with a fixed 65° viewing angle and built-in cable routing.",
@@ -237,7 +250,7 @@ const PROJECTS = [
 
 /* Interest areas: each lists the project ids and experience/leadership orgs that relate to it */
 const INTERESTS = [
-  { icon: "bi-robot", title: "Robotics & Controls", projects: ["pid", "routix", "fall"], roles: ["KnowYi Technologies Inc", "BananaBots at UCSC"] },
+  { icon: "bi-robot", title: "Robotics & Controls", projects: ["pid", "ros2", "routix", "fall"], roles: ["KnowYi Technologies Inc", "BananaBots at UCSC"] },
   { icon: "bi-camera-video", title: "Computer Vision", projects: ["rocket"], roles: ["Rocket Team at UCSC", "Tactile Maps Project"] },
   { icon: "bi-diagram-3", title: "Reinforcement Learning", projects: ["routix"], roles: ["AI Explainability and Accountability (AIEA) Lab"] },
   { icon: "bi-stars", title: "AI Agents & LLMs", projects: ["fixitlens"], roles: ["Tech4Good Lab", "AI Explainability and Accountability (AIEA) Lab"] },
@@ -266,7 +279,7 @@ const SKILLS = {
     "Interpretability", "LSTM", "Random Forest", "Logistic Regression", "ML Fairness", "RAG Pipelines", "Pinecone",
     "Multi-Agent Systems", "Google ADK", "Gemini", "Gemma", "MCP Servers"],
   robotics: ["Control Systems", "PID Tuning", "Simulink", "Sensor Fusion", "IMU (Accel / Gyro)", "Path Planning (A*)",
-    "Simulation", "Numerical Methods (RK4)"],
+    "Simulation", "Numerical Methods (RK4)", "ROS2", "Gazebo"],
   other: ["Project Management", "Agile & Sprints", "QA & Release Testing"]
 };
 
@@ -293,7 +306,7 @@ const SKILL_GROUPS = {
   robotics: {
     "Controls": ["Control Systems", "PID Tuning", "Simulink"],
     "Sensing": ["Sensor Fusion", "IMU (Accel / Gyro)"],
-    "Planning & Sim": ["Path Planning (A*)", "Simulation", "Numerical Methods (RK4)"]
+    "Planning & Sim": ["Path Planning (A*)", "Simulation", "Numerical Methods (RK4)", "ROS2", "Gazebo"]
   },
   other: {
     "Teams & Delivery": ["Project Management", "Agile & Sprints", "QA & Release Testing"]
