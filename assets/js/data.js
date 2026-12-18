@@ -151,9 +151,9 @@ const PROJECTS = [
     ]
   },
   {
-    id: "fixitlens", year: "2026", tag: "Hackathon",
+    id: "fixitlens", year: "2026",
     title: "Fix-it Lens",
-    blurb: "A hackathon app that turns a phone camera into a repair technician: snap a broken item and get the likely fault, safety warnings, a repair-or-replace verdict, and step-by-step fix instructions.",
+    blurb: "An app that turns a phone camera into a repair technician: snap a broken item and get the likely fault, safety warnings, a repair-or-replace verdict, and step-by-step fix instructions.",
     cover: "assets/img/projects/fixitlens-ui.jpg",
     images: ["assets/img/projects/fixitlens-ui.jpg"],
     skills: ["Python", "FastAPI", "Gemma", "Gemini", "Computer Vision", "REST APIs", "JavaScript", "HTML / CSS"],
@@ -162,7 +162,7 @@ const PROJECTS = [
       ["Why", "Lots of household items end up in landfills because people don't know what broke, whether it's worth fixing, or how to start. Fix-it Lens is meant to close that repair-confidence gap."],
       ["What it does", "• Photo in, diagnosis out: Gemma 4 inspects the picture plus an optional description and identifies the item, its parts, and the most likely fault with a confidence level\n• Safety-first triage: mains voltage, capacitors, lithium batteries, gas, and heating elements force a caution or danger rating, and the first step is always a safety step\n• Repair-or-replace verdict with rough DIY vs. replacement cost\n• Step-by-step checklist, plus a shopping list of tools and materials with specific store search terms, and tutorial/guide search links"],
       ["What I built", "• Wrote the first version of the app: a FastAPI backend that sends the image and text to Gemma 4 through the Gemini API and returns structured JSON\n• Designed the response schema and system prompt (diagnosis, steps, costs, safety rules, clarifying questions) and added robust JSON parsing\n• Built the shopping list and item-name features, plus early UI work on the single-page vanilla-JS frontend"],
-      ["Stack", "Gemma 4 (gemma-4-26b-a4b-it) via the Gemini API, multimodal image + text · FastAPI · Python · vanilla JavaScript, HTML, CSS. Built with a team during a hackathon."]
+      ["Stack", "Gemma 4 (gemma-4-26b-a4b-it) via the Gemini API, multimodal image + text · FastAPI · Python · vanilla JavaScript, HTML, CSS."]
     ]
   },
   {
