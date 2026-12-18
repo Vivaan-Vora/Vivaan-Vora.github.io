@@ -194,6 +194,33 @@ const PROJECTS = [
     ]
   },
   {
+    id: "avoidance", year: "2026",
+    title: "Visual Obstacle Avoidance",
+    blurb: "A camera-only pipeline that detects objects with a pretrained PyTorch model and turns each frame into a steering command: go straight, turn, or stop.",
+    cover: "assets/img/projects/avoidance-cover.jpg",
+    images: ["assets/img/projects/avoidance-turn.jpg", "assets/img/projects/avoidance-stop.jpg"],
+    skills: ["Python", "PyTorch", "OpenCV", "Computer Vision", "NumPy", "Test Design"],
+    link: "https://github.com/Vivaan-Vora/Visual-Obstacle-Avoidance",
+    body: [
+      ["Overview", "Webcam frames go through an object detector, and a rule-based planner decides how to steer. It runs on a laptop camera with no depth sensor."],
+      ["What I built", "• Two interchangeable pretrained detectors: SSDLite (torchvision) and YOLOv5s\n• A planner that treats larger boxes as closer, stops for obstacles in the center corridor, and steers away from ones at the side\n• A live overlay that shows detections and the current command, with optional video recording\n• Decision tests that run without a camera or a model"],
+      ["Limits", "Box size only approximates distance. The images here come from the project's synthetic demo scene, which uses the same decision and overlay code as the live webcam mode."]
+    ]
+  },
+  {
+    id: "dispatch", year: "2026",
+    title: "Dispatch",
+    blurb: "A distributed task queue in Python that runs background jobs across worker processes and retries failures with exponential backoff.",
+    cover: "assets/img/projects/dispatch-architecture.jpg",
+    images: ["assets/img/projects/dispatch-architecture.jpg"],
+    skills: ["Python", "FastAPI", "Redis", "PostgreSQL", "REST APIs", "Docker"],
+    link: "https://github.com/Vivaan-Vora/Dispatch",
+    body: [
+      ["Overview", "Redis holds the IDs of pending jobs, while PostgreSQL stores each job's full state, so retry history survives a worker restart."],
+      ["What I built", "• Worker processes that pull jobs from Redis and record every status change\n• A separate retry scheduler, so waiting on a failed job never blocks a worker\n• Exponential backoff, with jobs marked dead once their retries run out\n• A FastAPI service to submit, list, filter, and cancel jobs, plus a web dashboard"]
+    ]
+  },
+  {
     id: "cradle", year: "2026",
     title: "65DegreeCradle",
     blurb: "A parametric phone cradle designed in Onshape for FDM printing, with a fixed 65° viewing angle and built-in cable routing.",
@@ -250,8 +277,8 @@ const PROJECTS = [
 
 /* Interest areas: each lists the project ids and experience/leadership orgs that relate to it */
 const INTERESTS = [
-  { icon: "bi-robot", title: "Robotics & Controls", projects: ["pid", "ros2", "routix", "fall"], roles: ["KnowYi Technologies Inc", "BananaBots at UCSC"] },
-  { icon: "bi-camera-video", title: "Computer Vision", projects: ["rocket"], roles: ["Rocket Team at UCSC", "Tactile Maps Project"] },
+  { icon: "bi-robot", title: "Robotics & Controls", projects: ["pid", "ros2", "avoidance", "routix", "fall"], roles: ["KnowYi Technologies Inc", "BananaBots at UCSC"] },
+  { icon: "bi-camera-video", title: "Computer Vision", projects: ["avoidance", "rocket"], roles: ["Rocket Team at UCSC", "Tactile Maps Project"] },
   { icon: "bi-diagram-3", title: "Reinforcement Learning", projects: ["routix"], roles: ["AI Explainability and Accountability (AIEA) Lab"] },
   { icon: "bi-stars", title: "AI Agents & LLMs", projects: ["fixitlens"], roles: ["Tech4Good Lab", "AI Explainability and Accountability (AIEA) Lab"] },
   { icon: "bi-heart-pulse", title: "Health & Assistive Tech", projects: ["mammoly", "fall"], roles: ["EZRE LLC", "Tactile Maps Project"] },
@@ -273,7 +300,7 @@ const SKILLS = {
   hardware: ["PCB / Board-Level Design", "SolidWorks", "Fusion 360", "AutoCAD", "Onshape", "Parametric CAD", "STM32",
     "Arduino", "Raspberry Pi", "3D Printing", "Design for Manufacturing", "Verilog", "Failure Analysis"],
   software: ["Python", "C", "C++", "Java", "TypeScript", "JavaScript", "MATLAB", "SQL", "HTML / CSS", "React",
-    "FastAPI", "Flask", "Streamlit", "REST APIs", "Square POS API", "Firebase", "Docker", "Git / GitHub",
+    "FastAPI", "Flask", "Streamlit", "REST APIs", "Square POS API", "Firebase", "Redis", "PostgreSQL", "Docker", "Git / GitHub",
     "NumPy", "Matplotlib", "Pygame", "Data Validation", "Test Design", "Fuzzing", "Technical Documentation", "Reproducible Builds", "Screen Reader Accessibility"],
   ml: ["PyTorch", "TensorFlow", "OpenCV", "scikit-learn", "Computer Vision", "Reinforcement Learning", "CARLA", "Vista",
     "Interpretability", "LSTM", "Random Forest", "Logistic Regression", "ML Fairness", "RAG Pipelines", "Pinecone",
@@ -293,7 +320,7 @@ const SKILL_GROUPS = {
   },
   software: {
     "Languages": ["Python", "C", "C++", "Java", "TypeScript", "JavaScript", "MATLAB", "SQL", "HTML / CSS"],
-    "Web & APIs": ["React", "FastAPI", "Flask", "Streamlit", "REST APIs", "Square POS API", "Firebase", "Screen Reader Accessibility"],
+    "Web & APIs": ["React", "FastAPI", "Flask", "Streamlit", "REST APIs", "Square POS API", "Firebase", "Redis", "PostgreSQL", "Screen Reader Accessibility"],
     "Data & Graphics": ["NumPy", "Matplotlib", "Pygame"],
     "Tooling & Quality": ["Docker", "Git / GitHub", "Test Design", "Fuzzing", "Data Validation", "Reproducible Builds", "Technical Documentation"]
   },
