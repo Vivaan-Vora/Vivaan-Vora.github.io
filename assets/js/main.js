@@ -117,7 +117,7 @@
 
   /* ---------- experience ---------- */
   const SHOW = 6;
-  set("#experience", EXPERIENCE.map((e, i) => {
+  const expCard = (e, i) => {
     const more = e.skills.length - SHOW;
     return `<article class="exp-card reveal" id="exp-${i}">
       <div class="exp-top">
@@ -131,7 +131,10 @@
       <div class="chips">${e.skills.slice(0, SHOW).map(s => chip(s)).join("")}</div>
       <a class="graph-link" href="skill-graph.html#item=exp-${i}">${more > 0 ? `+${more} more in the skill graph` : "See these in the skill graph"} <i class="bi bi-arrow-right"></i></a>
     </article>`;
-  }).join(""));
+  };
+  const expOf = type => EXPERIENCE.map((e, i) => e.type === type ? expCard(e, i) : "").join("");
+  set("#experience", expOf("work"));
+  set("#experience-clubs", expOf("club"));
   document.addEventListener("click", ev => {
     const b = ev.target.closest(".see-more"); if (!b) return;
     const c = b.closest(".exp-card"); c.classList.toggle("open"); b.setAttribute("aria-expanded", c.classList.contains("open"));

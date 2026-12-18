@@ -636,9 +636,9 @@ html,body{overflow-x:clip}
 @media (prefers-reduced-motion:reduce){.gt{opacity:1;transform:none}.geo.on .gt{animation:none}.gt.mono::after{animation:none}}
 
 /* ===== spacing: ~three extra lines of breathing room between sections ===== */
-main > section{padding-top:calc(84px + 4.8em)}
-main > section:first-child{padding-top:84px}
-@media (max-width:700px){main > section{padding-top:calc(64px + 3.6em)}main > section:first-child{padding-top:64px}}
+/* .wrap sets padding with higher priority than plain "section", so this selector includes it */
+main > section.wrap + section.wrap{padding-top:130px}
+@media (max-width:700px){main > section.wrap + section.wrap{padding-top:90px}}
 
 /* ===== projects: center the cards, including a partial last row ===== */
 .project-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:22px}

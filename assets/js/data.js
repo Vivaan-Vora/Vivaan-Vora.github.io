@@ -41,9 +41,10 @@ const EDUCATION = [
   }
 ];
 
+/* type "work" shows under Professional Experience, "club" under Research & Clubs */
 const EXPERIENCE = [
   {
-    role: "Robotics & ML Intern", org: "KnowYi Technologies Inc", where: "",
+    role: "Robotics & ML Intern", org: "KnowYi Technologies Inc", type: "work", where: "",
     logo: "KY", start: "2026-09", end: null,
     summary: "A Python diagnosis system that separates real hardware faults from test-fixture problems in controller power-on failures.",
     skills: ["Python", "Test Design", "Fuzzing", "Data Validation", "Failure Analysis", "Reproducible Builds", "Git / GitHub"],
@@ -55,7 +56,7 @@ const EXPERIENCE = [
     ]
   },
   {
-    role: "Software Engineer Intern", org: "EZRE LLC", where: "",
+    role: "Software Engineer Intern", org: "EZRE LLC", type: "work", where: "",
     logo: "EZ", start: "2026-06", end: "2026-08",
     summary: "Accessible payment features for blind and low-vision users.",
     skills: ["TypeScript", "Square POS API", "REST APIs", "Screen Reader Accessibility", "QA & Release Testing"],
@@ -66,7 +67,7 @@ const EXPERIENCE = [
     ]
   },
   {
-    role: "Undergraduate Researcher", org: "AI Explainability and Accountability (AIEA) Lab", where: "UC Santa Cruz",
+    role: "Undergraduate Researcher", org: "AI Explainability and Accountability (AIEA) Lab", type: "club", where: "UC Santa Cruz",
     logo: "AI", start: "2026-06", end: null,
     summary: "Interpretability and reinforcement learning for autonomous-vehicle perception.",
     skills: ["Reinforcement Learning", "CARLA", "Vista", "Interpretability", "LSTM", "Python"],
@@ -76,7 +77,7 @@ const EXPERIENCE = [
     ]
   },
   {
-    role: "Undergraduate Researcher", org: "Tech4Good Lab", where: "UC Santa Cruz",
+    role: "Undergraduate Researcher", org: "Tech4Good Lab", type: "club", where: "UC Santa Cruz",
     logo: "T4G", start: "2026-01", end: null,
     summary: "Multi-agent orchestration and retrieval for persistent chatbot memory.",
     skills: ["Multi-Agent Systems", "Google ADK", "Gemini", "RAG Pipelines", "Pinecone", "MCP Servers", "Python"],
@@ -86,27 +87,19 @@ const EXPERIENCE = [
     ]
   },
   {
-    role: "Robotics Engineering Team Member", org: "BananaBots at UCSC", where: "UC Santa Cruz",
+    role: "Robotics Engineering Team Member", org: "BananaBots at UCSC", type: "club", where: "UC Santa Cruz",
     logo: "BB", start: "2026-03", end: null,
-    summary: "Wearable sensing for activity recognition and fall detection.",
-    skills: ["Sensor Fusion", "IMU (Accel / Gyro)", "Random Forest", "scikit-learn", "Python"],
+    summary: "Wearable fall detection, plus a computer vision pipeline for the Tactile Maps project.",
+    skills: ["Sensor Fusion", "IMU (Accel / Gyro)", "Computer Vision", "Random Forest", "scikit-learn", "Python", "Technical Documentation", "Git / GitHub"],
     points: [
       "Built sensor fusion pipelines that merge accelerometer and gyroscope streams to classify 6 human activities.",
-      "Trained and tuned a Random Forest fall-detection classifier to 97% accuracy on 2,400 labeled samples."
+      "Trained and tuned a Random Forest fall-detection classifier to 97% accuracy on 2,400 labeled samples.",
+      "Tactile Maps: built a pipeline that registers the map page, tracks fingertip coordinates, and computes dwell times across 200+ recorded sessions.",
+      "Tactile Maps: contributed 16 of 43 commits (Aug to Nov 2026) to a 20-file Python codebase, including architecture documentation and a documented end-to-end run script."
     ]
   },
   {
-    role: "Team Member", org: "Tactile Maps Project", where: "",
-    logo: "TM", start: "2026-08", end: null,
-    summary: "A computer vision pipeline that turns hand-tracing videos into structured usage metrics.",
-    skills: ["Computer Vision", "Python", "Technical Documentation", "Git / GitHub"],
-    points: [
-      "Built a pipeline that registers the map page, tracks fingertip coordinates, and computes dwell times across 200+ recorded sessions.",
-      "Contributed 16 of 43 commits (Aug to Nov 2026) to a 20-file Python codebase, including architecture documentation and a documented end-to-end run script."
-    ]
-  },
-  {
-    role: "Computer Vision Team Member", org: "Rocket Team at UCSC", where: "UC Santa Cruz",
+    role: "Computer Vision Team Member", org: "Rocket Team at UCSC", type: "club", where: "UC Santa Cruz",
     logo: "RT", start: "2025-08", end: "2025-12",
     summary: "Real-time computer vision for tracking rocket flights on embedded hardware.",
     skills: ["Computer Vision", "Raspberry Pi", "TensorFlow", "scikit-learn", "Python"],
@@ -278,10 +271,10 @@ const PROJECTS = [
 /* Interest areas: each lists the project ids and experience/leadership orgs that relate to it */
 const INTERESTS = [
   { icon: "bi-robot", title: "Robotics & Controls", projects: ["pid", "ros2", "avoidance", "routix", "fall"], roles: ["KnowYi Technologies Inc", "BananaBots at UCSC"] },
-  { icon: "bi-camera-video", title: "Computer Vision", projects: ["avoidance", "rocket"], roles: ["Rocket Team at UCSC", "Tactile Maps Project"] },
+  { icon: "bi-camera-video", title: "Computer Vision", projects: ["avoidance", "rocket"], roles: ["Rocket Team at UCSC", "BananaBots at UCSC"] },
   { icon: "bi-diagram-3", title: "Reinforcement Learning", projects: ["routix"], roles: ["AI Explainability and Accountability (AIEA) Lab"] },
   { icon: "bi-stars", title: "AI Agents & LLMs", projects: ["fixitlens"], roles: ["Tech4Good Lab", "AI Explainability and Accountability (AIEA) Lab"] },
-  { icon: "bi-heart-pulse", title: "Health & Assistive Tech", projects: ["mammoly", "fall"], roles: ["EZRE LLC", "Tactile Maps Project"] },
+  { icon: "bi-heart-pulse", title: "Health & Assistive Tech", projects: ["mammoly", "fall"], roles: ["EZRE LLC", "BananaBots at UCSC"] },
   { icon: "bi-rocket-takeoff", title: "Aerospace", projects: ["rocket"], roles: ["Rocket Team at UCSC"] },
   { icon: "bi-box", title: "CAD & Product Design", projects: ["cradle"], roles: [] },
   { icon: "bi-people", title: "Community & Leadership", projects: [], roles: ["Blueprint at UCSC", "Project RISHI at UCSC", "Boy Scouts of America"] }
