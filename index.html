@@ -11,11 +11,12 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="assets/css/style.css" rel="stylesheet">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <header id="header">
   <div class="wrap header-inner">
@@ -32,7 +33,7 @@
   </div>
 </header>
 
-<main>
+<main id="main">
   <!-- ABOUT -->
   <section id="about" class="wrap">
     <div class="hero-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
@@ -84,20 +85,21 @@
           <div class="term-bar"><i></i><i></i><i></i><span>~/projects</span></div>
           <pre id="termOut"></pre>
         </div>
-        <div class="tile-cap"><h4>Measured results</h4><p>Numbers from my rocket tracking, fall detection, controls, ML, and testing work.</p>
+        <div class="tile-cap"><h3>Measured results</h3><p>Numbers from my rocket tracking, fall detection, controls, ML, and testing work.</p>
           <a href="#projects">See the projects <i class="bi bi-arrow-right"></i></a></div>
       </article>
       <article class="tile reveal">
         <div class="tile-stage">
           <canvas id="pendulum" width="520" height="340" aria-label="Animated PID-balanced inverted pendulum"></canvas>
           <span class="live-badge"><i></i>LIVE SIM</span>
+          <button class="sim-toggle" id="simToggle" type="button" aria-pressed="false"><i class="bi bi-pause-fill"></i><span>Pause</span></button>
         </div>
-        <div class="tile-cap"><h4>PID cart-pole, live</h4><p>A simplified in-browser version of my PID controller. It recovers from a push every few seconds.</p>
+        <div class="tile-cap"><h3>PID cart-pole, live</h3><p>A simplified in-browser version of my PID controller. It recovers from a push every few&nbsp;seconds.</p>
           <a href="#project-pid" data-proj-id="pid">How I built it <i class="bi bi-arrow-right"></i></a></div>
       </article>
       <article class="tile reveal">
         <div class="tile-stage feed"><div class="feed-track" id="feedTrack"></div></div>
-        <div class="tile-cap"><h4>Current work</h4><p>My internship, research labs, and teams.</p>
+        <div class="tile-cap"><h3>Current work</h3><p>My internship, research labs, and teams.</p>
           <a href="#resume">See my experience <i class="bi bi-arrow-right"></i></a></div>
       </article>
     </div>

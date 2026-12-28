@@ -147,7 +147,7 @@
 
   /* ---------- skills summary ---------- */
   const used = allSkillNames.filter(s => usage[s]);
-  const statsHtml = [[allSkillNames.length, "skills"], [Object.keys(SKILLS).length, "disciplines"], [EXPERIENCE.length, "roles"], [PROJECTS.length, "projects"]]
+  const statsHtml = [[allSkillNames.length, "skills"], [Object.keys(SKILLS).length, "disciplines"], [EXPERIENCE.length + LEADERSHIP.filter(l => l.skills && l.skills.length).length, "roles"], [PROJECTS.length, "projects"]]
     .map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join("");
   set("#skillStats", statsHtml);
   const maxLen = Math.max(...Object.values(SKILLS).map(l => l.length));
@@ -168,7 +168,7 @@
         ${n || p.link ? `<span class="p-count">${n ? `<i class="bi bi-images"></i>${n}` : ""}${p.link ? ' <i class="bi bi-github"></i>' : ""}</span>` : ""}</div>
       <div class="p-body">
         <div class="p-meta">${[p.year, p.org].filter(Boolean).map(esc).join(" · ") || "&nbsp;"}</div>
-        <h4>${esc(p.title)}</h4><p>${esc(p.blurb)}</p>
+        <h3>${esc(p.title)}</h3><p>${esc(p.blurb)}</p>
         <ul class="p-skills">${shown.map(s => `<li><i class="dot" style="background:${color(s)}"></i>${esc(s)}</li>`).join("")}${more > 0 ? `<li class="more">+${more}</li>` : ""}</ul>
       </div></button>`;
   };

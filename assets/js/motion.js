@@ -47,7 +47,7 @@
       const sleep = ms => new Promise(r => setTimeout(r, ms));
       const loop = async () => {
         running = true;
-        while (true) {
+        {
           for (const block of script) {
             while (!visible) await sleep(300);
             const lines = term.innerHTML ? term.innerHTML.split("\n") : [];
@@ -129,7 +129,17 @@
       draw(); raf = requestAnimationFrame(frame);
     };
     if (RM) { for (let k = 0; k < 600; k++) step(); draw(); }
-    else whenVisible(cv, v => { on = v; if (v) { last = 0; raf = requestAnimationFrame(frame); } else cancelAnimationFrame(raf); });
+    else {
+      let vis = false, paused = false;
+      const sync = () => { cancelAnimationFrame(raf); on = vis && !paused; if (on) { last = 0; raf = requestAnimationFrame(frame); } };
+      whenVisible(cv, v => { vis = v; sync(); });
+      const tg = $("#simToggle");
+      if (tg) tg.addEventListener("click", () => {
+        paused = !paused; tg.setAttribute("aria-pressed", paused);
+        tg.innerHTML = paused ? '<i class="bi bi-play-fill"></i><span>Play</span>' : '<i class="bi bi-pause-fill"></i><span>Pause</span>';
+        sync();
+      });
+    }
   }
 
   /* ---------- activity feed (vertical loop) ---------- */
@@ -139,19 +149,18 @@
       ...EXPERIENCE.filter(e => !e.end).map(e => ({ logo: e.logo, t: e.role, s: e.org })),
     ];
     const html = items.map(i => `<div class="feed-item"><span class="logo">${esc(i.logo)}</span><div><b>${esc(i.t)}</b><span>${esc(i.s)}</span></div><i class="pulse"></i></div>`).join("");
-    feed.innerHTML = html + html;
-    feed.style.setProperty("--dur", items.length * 3.2 + "s");
+    feed.innerHTML = html;
   }
 
   /* ---------- skill-logo marquee ---------- */
-  const LOGOS = ["python", "cpp", "c", "java", "typescript", "javascript", "matlab", "sql", "verilog", "html", "css", "perl",
+  const LOGOS = ["python", "cpp", "c", "java", "typescript", "javascript", "matlab", "sql", "verilog", "html", "css",
     "pytorch", "tensorflow", "opencv", "numpy", "scikit-learn", "pinecone", "mcp-servers",
     "solidworks", "fusion-360", "autocad", "stm32", "arduino", "raspberry-pi", "simulink",
-    "react", "fastapi", "flask", "streamlit", "firebase", "docker", "git", "claude-code", "cursor"];
+    "react", "fastapi", "flask", "streamlit", "firebase", "docker", "git"];
   const row = list => list.map(n => `<img src="assets/img/skills/${n}.svg" alt="${n.replace(/-/g, " ")}" loading="lazy" height="28">`).join("");
   const half = Math.ceil(LOGOS.length / 2);
   [["#mq1", LOGOS.slice(0, half)], ["#mq2", LOGOS.slice(half)]].forEach(([sel, list]) => {
-    const el = $(sel); if (el) el.innerHTML = `<div class="mq-inner">${row(list)}${row(list)}</div>`;
+    const el = $(sel); if (el) el.innerHTML = sel === "#mq1" ? `<div class="mq-inner">${row(LOGOS)}</div>` : "";
   });
 
   /* ---------- counters ---------- */
@@ -167,9 +176,12 @@
   });
 
   /* ---------- cursor spotlight on cards ---------- */
+  let spotEl = null, spotRect = null;
+  addEventListener("scroll", () => (spotEl = null), { passive: true });
   if (!RM) document.addEventListener("pointermove", e => {
     const c = e.target.closest(".tile, .p-card, .exp-card, .i-card, .jump-cards a"); if (!c) return;
-    const r = c.getBoundingClientRect();
+    if (c !== spotEl) { spotEl = c; spotRect = c.getBoundingClientRect(); }
+    const r = spotRect;
     c.style.setProperty("--mx", e.clientX - r.left + "px"); c.style.setProperty("--my", e.clientY - r.top + "px");
   }, { passive: true });
 
@@ -211,7 +223,7 @@
         if (!on || document.hidden) return;
         const t = pick(tiles);
         (k++ % 3 === 2) ? morph(t) : spin(t);
-      }, 1400);
+      }, 3200);
     }
     requestAnimationFrame(() => geo.classList.add("on"));
   }

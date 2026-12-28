@@ -197,7 +197,7 @@
   const S = { view: "graph", disc: new Set(), skill: "", item: "", group: "" };
   const readHash = () => {
     const h = new URLSearchParams(location.hash.slice(1)), q = new URLSearchParams(location.search);
-    S.view = ["graph", "tree", "list"].includes(h.get("view")) ? h.get("view") : "graph";
+    S.view = ["graph", "tree", "list"].includes(h.get("view")) ? h.get("view") : (matchMedia("(max-width: 700px)").matches ? "tree" : "graph");
     S.disc = new Set((h.get("disc") || q.get("disc") || "").split(",").filter(d => SKILLS[d]));
     S.skill = discOf[h.get("skill")] ? h.get("skill") : "";
     let it = h.get("item") || q.get("focus") || "";
@@ -206,7 +206,7 @@
   };
   const writeHash = () => {
     const h = new URLSearchParams();
-    if (S.view !== "graph") h.set("view", S.view);
+    if (S.view !== (matchMedia("(max-width: 700px)").matches ? "tree" : "graph")) h.set("view", S.view);
     if (S.disc.size) h.set("disc", [...S.disc].join(","));
     if (S.item) h.set("item", S.item);
     if (S.skill) h.set("skill", S.skill);
@@ -275,7 +275,7 @@
   const panelOverview = () => {
     const maxLen = Math.max(...DKEYS.map(d => SKILLS[d].length));
     const top = allSkills.filter(uses).sort((x, y) => uses(y) - uses(x) || x.localeCompare(y)).slice(0, 10);
-    return `<div class="eyebrow">Overview</div><h3>Select a skill, role, or project</h3>
+    return `<h3>Select a skill, role, or project</h3>
       <p class="muted">Click any dot to see where I've used it and what it pairs with. Click a role or project to light up everything it took.</p>
       <div class="eyebrow">Skills by discipline</div>
       ${DKEYS.map(d => { const u = SKILLS[d].filter(uses).length;
@@ -334,7 +334,7 @@
   const renderTree = () => {
     $("#sgTree").innerHTML = DKEYS.map(d => `<section class="tree-col" data-d="${d}" style="--c:${col(d)}">
       <header><i class="dot" style="background:${col(d)}"></i>${esc(DISCIPLINES[d].name)}<em>${SKILLS[d].length}</em></header>
-      ${Object.entries(SKILL_GROUPS[d]).map(([g, l]) => `<div class="tree-grp"><h6>${esc(g)}</h6>
+      ${Object.entries(SKILL_GROUPS[d]).map(([g, l]) => `<div class="tree-grp"><h4>${esc(g)}</h4>
         ${l.map(s => `<button class="tree-sk" data-sk="${esc(s)}" data-pick-skill="${esc(s)}"><i class="${uses(s) ? "on" : ""}"></i>${esc(s)}${uses(s) ? `<em>×${uses(s)}</em>` : ""}</button>`).join("")}</div>`).join("")}
     </section>`).join("");
   };
