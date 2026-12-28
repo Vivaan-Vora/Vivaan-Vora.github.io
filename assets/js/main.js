@@ -273,7 +273,7 @@
   const bar = '<span class="sep" aria-hidden="true"> | </span>';
   const vCard = (id, title, meta, body, gkey, url) => `
     <li class="vt-item"><article class="vt-card reveal" id="${id}">
-      <h4>${url ? `<a class="org-link" href="${esc(url)}" target="_blank" rel="noopener">${esc(title)}<i class="bi bi-arrow-up-right"></i></a>` : esc(title)}</h4>
+      <h4>${url ? `<a class="org-link" href="${esc(url)}" target="_blank" rel="noopener">${(() => { const w = String(title).split(" "); const last = w.pop(); return esc(w.join(" ")) + (w.length ? " " : "") + `<span class="nowrap">${esc(last)}<i class="bi bi-arrow-up-right"></i></span>`; })()}</a>` : esc(title)}</h4>
       <p class="vt-meta">${meta.filter(Boolean).map(m => `<span>${esc(m)}</span>`).join(bar)}</p>
       ${body}
       ${gkey ? `<a class="graph-link" href="skill-graph.html#item=${gkey}">See the skills in the graph <i class="bi bi-arrow-right"></i></a>` : ""}

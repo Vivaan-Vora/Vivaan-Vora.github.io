@@ -136,86 +136,99 @@ const PROJECTS = [
   {
     id: "routix", year: "2026", tag: "Featured",
     title: "Routix",
-    blurb: "A 2D and 3D warehouse navigation simulator that compares A* planning with agents that learn by trial and error.",
+    blurb: "Warehouse navigation simulator that benchmarks A* planning against reinforcement learning agents on 2D grids and 3D voxel maps.",
     cover: "assets/img/projects/routix-cover.jpg",
     images: ["assets/img/projects/routix-2d-3d.jpg", "assets/img/projects/routix-voxel.jpg", "assets/img/projects/routix-grid.jpg"],
     skills: ["Python", "PyTorch", "Reinforcement Learning", "Path Planning", "NumPy"],
     link: "https://github.com/Vivaan-Vora/Routix",
     body: [
-      ["Why", "Navigation breaks when warehouse layouts change, which lowers throughput and forces manual intervention. Routix lets teams test navigation behavior in simulation before deploying it."],
-      ["What I built", "• 2D grid and 3D voxel environments with moving obstacles and adjustable difficulty\n• Voxel connectivity validation so every generated 3D layout is navigable\n• 2D and 3D sensor simulation modules\n• A* planning alongside Q-learning and DQN agents trained in PyTorch\n• Logging, scoring, failure analysis, and 3 diagnostic tools that benchmark route reliability across layouts"],
-      ["Pipeline", "Generate a layout, simulate sensor observations, run planners and learning agents, log reward, stability, and failure metrics, then analyze with plots, leaderboards, and diagnostic reports."]
+      ["Problem", "Warehouse robots fail when the floor layout changes, which cuts throughput and forces manual fixes. Teams need to test navigation in simulation before deploying it."],
+      ["What I built", "• 2D grid and 3D voxel environments with moving obstacles and adjustable difficulty\n• Connectivity checks so every generated 3D layout is solvable\n• 2D and 3D sensor simulation\n• A* planners alongside Q-learning and DQN agents\n• Logging, scoring, leaderboards, and failure diagnostics"],
+      ["Result", "One pipeline that generates a layout, runs every planner and agent on it, and reports reward, stability, and failure cases side by side."]
     ]
   },
   {
     id: "fixitlens", year: "2026",
     title: "Fix-it Lens",
-    blurb: "An app that turns a phone camera into a repair technician: snap a broken item and get the likely fault, safety warnings, a repair-or-replace verdict, and step-by-step fix instructions.",
-    cover: "assets/img/projects/fixitlens-ui.jpg",
+    blurb: "Phone-camera repair assistant: snap a broken item and get the fault, safety warnings, a repair-or-replace verdict, and fix steps.",
+    cover: "assets/img/projects/fixitlens-cover.jpg",
     images: ["assets/img/projects/fixitlens-ui.jpg"],
     skills: ["Python", "FastAPI", "Computer Vision", "REST APIs", "JavaScript"],
-    link: "https://github.com/Vivaan-Vora/Fix-It-Lens",
+    link: "https://github.com/Vivaan-Vora/Fix-it-Lens",
     body: [
-      ["Why", "Lots of household items end up in landfills because people don't know what broke, whether it's worth fixing, or how to start. Fix-it Lens is meant to close that repair-confidence gap."],
-      ["What it does", "• Photo in, diagnosis out: Gemma 4 inspects the picture plus an optional description and identifies the item, its parts, and the most likely fault with a confidence level\n• Safety-first triage: mains voltage, capacitors, lithium batteries, gas, and heating elements force a caution or danger rating, and the first step is always a safety step\n• Repair-or-replace verdict with rough DIY vs. replacement cost\n• Step-by-step checklist, plus a shopping list of tools and materials with specific store search terms, and tutorial/guide search links"],
-      ["What I built", "• Wrote the first version of the app: a FastAPI backend that sends the image and text to Gemma 4 through the Gemini API and returns structured JSON\n• Designed the response schema and system prompt (diagnosis, steps, costs, safety rules, clarifying questions) and added robust JSON parsing\n• Built the shopping list and item-name features, plus early UI work on the single-page vanilla-JS frontend"],
-      ["Stack", "Gemma 4 (gemma-4-26b-a4b-it) via the Gemini API, multimodal image + text · FastAPI · Python · vanilla JavaScript, HTML, CSS."]
+      ["Problem", "Fixable household items end up in landfills because people don't know what broke, whether it's worth fixing, or where to start."],
+      ["What I built", "• A FastAPI backend that sends the photo and description to Gemma 4 and returns structured JSON\n• The response schema and system prompt: diagnosis, hazards, costs, and steps\n• Safety-first triage that flags mains voltage, swollen batteries, and structural risks before any repair\n• A repair-or-replace verdict comparing DIY cost against replacement\n• A single-page UI with a step checklist that works from a phone camera"],
+      ["Result", "Photo in, repair plan out in one request, usable on any phone browser."]
     ]
   },
   {
     id: "pid", year: "2026",
     title: "PID Inverted Pendulum",
-    blurb: "A PID controller written from scratch that balances a nonlinear cart-pole and recovers from disturbances in real time.",
-    cover: "assets/img/projects/pid-stable.jpg",
+    blurb: "From-scratch PID controller that balances a nonlinear cart-pole and recovers from a mid-run push in 0.14 s.",
+    cover: "assets/img/projects/pid-cover.jpg",
     images: ["assets/img/projects/pid-stable.jpg", "assets/img/projects/pid-unstable.jpg"],
     skills: ["Python", "Control Systems", "NumPy"],
     link: "https://github.com/Vivaan-Vora/PID-Inverted-Pendulum-Simulation",
     stats: [["0.14 s", "recovery time"], ["16.64%", "overshoot"], ["0.0028°", "steady-state error"]],
     body: [
-      ["Overview", "The inverted pendulum on a cart is a classic unstable, nonlinear control problem. The pendulum starts at a random angle, the controller brings it upright, and it then recovers from a force impulse injected mid-run."],
-      ["What I built", "• A nonlinear physics engine with RK4 and Euler integration\n• A PID controller with no control libraries, including output clamping, anti-windup, and derivative filtering\n• A real-time Pygame animation and a live Matplotlib dashboard of angle, rate, control effort, and error\n• Live gain tuning (Kp, Ki, Kd) with sliders while the simulation runs\n• Automatic step-response metrics and CSV/JSON logging for every run"],
-      ["Results", "The stable configuration recovers from the disturbance in 0.14 s with 16.64% overshoot and 0.0028° steady-state error. A deliberately mis-tuned configuration is included and shows the pendulum losing balance."]
+      ["Problem", "An inverted pendulum on a cart is unstable and nonlinear: without active control it falls over in under a second."],
+      ["What I built", "• A nonlinear physics engine with RK4 and Euler integration\n• A PID controller with no control libraries, including anti-windup and derivative filtering\n• Real-time Pygame animation and a live Matplotlib signal dashboard\n• Slider gain tuning and force-impulse injection during a run\n• CSV logs and JSON performance metrics for every run"],
+      ["Result", "Recovers from a disturbance in 0.14 s with 16.64% overshoot and 0.0028° steady-state error. A mis-tuned configuration is included to show it losing balance."]
     ]
   },
   {
     id: "ros2", year: "2026",
     title: "ROS2 Sensor Fusion & Control",
-    blurb: "A ROS2 stack for a simulated differential-drive robot that fuses IMU and wheel odometry into one pose estimate and computes drive commands toward a goal.",
-    cover: "assets/img/projects/ros2-topic-graph.jpg",
+    blurb: "ROS2 stack for a differential-drive robot that fuses IMU and wheel odometry into one pose and drives toward a goal.",
+    cover: "assets/img/projects/ros2-cover.jpg",
     images: ["assets/img/projects/ros2-topic-graph.jpg"],
     skills: ["ROS2", "Gazebo", "C++", "Python", "Sensor Fusion", "Control Systems"],
     body: [
-      ["Overview", "A modular ROS2 Humble package for a differential-drive robot. Separate nodes handle sensing, pose estimation, and control, and one launch file starts them together with a Gazebo world."],
-      ["What I built", "• A C++ sensor fusion node with a complementary filter that blends IMU heading with wheel odometry\n• A confidence score on every pose estimate, based on how fresh the sensor data is\n• A C++ proportional controller that turns distance and heading error into velocity commands, with speed limits and goal tolerances\n• Python nodes that publish simulated IMU and odometry data with configurable noise\n• A custom message type, plus a Gazebo robot model and world"],
-      ["Configuration", "Filter weight, controller gains, speed limits, publish rates, and noise levels all live in one YAML file, so the system can be tuned without changing code."]
+      ["Problem", "Wheel odometry drifts and IMU heading is noisy. Neither one alone gives a robot a pose it can trust."],
+      ["What I built", "• A C++ fusion node with a complementary filter that blends IMU heading with wheel odometry\n• A confidence score on every pose estimate, based on sensor freshness\n• A C++ proportional controller that turns distance and heading error into drive commands\n• One launch file that starts every node with a Gazebo world"],
+      ["Result", "A modular ROS2 Humble package where gains, filter weights, speed limits, and noise levels are tuned from one YAML file, with no code changes."]
     ]
   },
   {
     id: "avoidance", year: "2026",
     title: "Visual Obstacle Avoidance",
-    blurb: "A camera-only pipeline that detects objects with a pretrained PyTorch model and turns each frame into a steering command: go straight, turn, or stop.",
+    blurb: "Camera-only pipeline that detects obstacles with a pretrained PyTorch model and turns each frame into go, turn, or stop.",
     cover: "assets/img/projects/avoidance-cover.jpg",
     images: ["assets/img/projects/avoidance-turn.jpg", "assets/img/projects/avoidance-stop.jpg"],
     skills: ["Python", "PyTorch", "OpenCV", "Computer Vision", "NumPy"],
     link: "https://github.com/Vivaan-Vora/Visual-Obstacle-Avoidance",
     body: [
-      ["Overview", "Webcam frames go through an object detector, and a rule-based planner decides how to steer. It runs on a laptop camera with no depth sensor."],
-      ["What I built", "• Two interchangeable pretrained detectors: SSDLite (torchvision) and YOLOv5s\n• A planner that treats larger boxes as closer, stops for obstacles in the center corridor, and steers away from ones at the side\n• A live overlay that shows detections and the current command, with optional video recording\n• Decision tests that run without a camera or a model"],
-      ["Limits", "Box size only approximates distance. The images here come from the project's synthetic demo scene, which uses the same decision and overlay code as the live webcam mode."]
+      ["Problem", "Small robots often have a camera but no depth sensor, and still need to decide when to steer or stop."],
+      ["What I built", "• Two interchangeable pretrained detectors: SSDLite (torchvision) and YOLOv5s\n• A planner that treats bigger boxes as closer, stops for center-corridor obstacles, and steers away from side ones\n• A live overlay showing detections and the steering command\n• Unit tests that feed fake boxes into the planner without a camera or model"],
+      ["Result", "Real-time steering decisions from a laptop webcam, plus a reproducible synthetic demo that runs the same decision code."]
+    ]
+  },
+  {
+    id: "tabs", year: "2026",
+    title: "Browser Tab Ecosystem",
+    blurb: "Local-only ML pipeline that clusters browser history into tab species and flags revisit loops, abandoned chains, and focus.",
+    cover: "assets/img/projects/tabs-cover.jpg",
+    images: [],
+    skills: ["Python", "scikit-learn", "NumPy"],
+    link: "https://github.com/Vivaan-Vora/Browser-Tab-Ecosystem",
+    body: [
+      ["Problem", "Browser history shows where your time goes, but raw URLs are unreadable, and uploading them anywhere is a privacy risk."],
+      ["What I built", "• Extractors for Chrome and Firefox history that read a copy and never upload anything\n• TF-IDF features on domains and titles, clustered with KMeans (silhouette-picked K) and compared against DBSCAN\n• A transition graph with DFS loop detection and abandoned-chain flags\n• Ranked insights, a 0–100 tab-health score, and a Streamlit dashboard\n• Synthetic 60-day history and a pytest suite so anyone can run it"],
+      ["Result", "A weekly digest of browsing habits, generated entirely on your own machine."]
     ]
   },
   {
     id: "cradle", year: "2026",
     title: "65DegreeCradle",
-    blurb: "A parametric phone cradle designed in Onshape for FDM printing, with a fixed 65° viewing angle and built-in cable routing.",
-    cover: "assets/img/projects/cradle-iso.jpg",
+    blurb: "Parametric Onshape phone cradle with a fixed 65° viewing angle and cable routing, designed for FDM printing.",
+    cover: "assets/img/projects/cradle-cover.jpg",
     images: ["assets/img/projects/cradle-iso.jpg", "assets/img/projects/cradle-front.jpg"],
     skills: ["Onshape", "3D Printing", "Design for Manufacturing"],
-    link: "https://github.com/Vivaan-Vora/cad-proj",
+    link: "https://github.com/Vivaan-Vora/65DegreeCradle",
     body: [
-      ["Overview", "A single-part desk cradle built around three goals: stable support under the phone's weight, usable cable routing while charging, and geometry that prints cleanly."],
-      ["Engineering notes", "• Fully parametric: slot width, stand angle, base depth, and fillet radius are named variables that update every feature\n• Fully constrained sketches before any 3D features, to avoid rebuild errors\n• A 20 × 14 mm cable channel sized for a standard charging connector\n• 3 mm fillets on external edges for better FDM surface quality and lower stress concentration\n• An 80 mm deep, 12 mm tall base to resist tipping"],
-      ["Takeaway", "Small dimensional changes, such as slot depth or cutout width, have an outsized effect on usability, so they are worth testing early."]
+      ["Problem", "A desk stand has to hold a phone steady, let it charge, and still print cleanly in one part."],
+      ["What I built", "• Fully parametric model: slot width, angle, base depth, and fillets are named variables\n• Fully constrained sketches before any 3D features, to avoid rebuild errors\n• A 20 × 14 mm cable channel sized for a standard charging connector\n• 3 mm fillets and an 80 mm base for print quality and tip resistance"],
+      ["Result", "A single printable part where any dimension can change and every feature updates with it."]
     ]
   },
   {
@@ -227,21 +240,23 @@ const PROJECTS = [
     skills: ["Sensor Fusion", "scikit-learn", "Python"],
     stats: [["97%", "fall-detection accuracy"], ["2,400", "labeled samples"], ["6", "activity classes"]],
     body: [
-      ["Overview", "With BananaBots at UCSC, I am building wearable sensing that recognizes what a person is doing and detects when they fall."],
-      ["What I built", "• Sensor fusion pipelines that merge accelerometer and gyroscope streams to classify 6 activities\n• A Random Forest fall detector, trained and tuned on 2,400 labeled samples, that reaches 97% accuracy"]
+      ["Problem", "A wearable has to tell a real fall apart from everyday motion like sitting down quickly or running."],
+      ["What I built", "• Sensor fusion pipelines that merge accelerometer and gyroscope streams\n• A 6-class activity classifier\n• A fall detector trained and tuned on 2,400 labeled samples"],
+      ["Result", "97% fall-detection accuracy, built with BananaBots at UCSC."]
     ]
   },
   {
     id: "rocket", year: "2025", org: "Rocket Team at UCSC",
     title: "Rocket Flight Tracking",
-    blurb: "A real-time computer vision pipeline on a Raspberry Pi that tracks rocket flights at 28 FPS over Wi-Fi.",
+    blurb: "Real-time computer vision on a Raspberry Pi that tracks rocket flights at 28 FPS and streams over Wi-Fi.",
     cover: "assets/img/projects/rocket-cover.jpg",
     images: [],
     skills: ["Computer Vision", "Raspberry Pi", "TensorFlow", "scikit-learn", "Python"],
     stats: [["28 FPS", "real-time tracking"], ["−18%", "post-flight tracking error"]],
     body: [
-      ["Overview", "On the Rocket Team's computer vision subteam, I worked on tracking the rocket in flight with a camera system on embedded hardware."],
-      ["What I built", "• A pipeline that sustains 28 FPS flight tracking on a Raspberry Pi and streams over Wi-Fi\n• Two optimized tracking models (TensorFlow and scikit-learn) that cut post-flight tracking error 18%"]
+      ["Problem", "A rocket moves fast and small against the sky, and the tracker has to run on lightweight embedded hardware."],
+      ["What I built", "• A tracking pipeline on a Raspberry Pi that streams over Wi-Fi\n• Two optimized tracking models, in TensorFlow and scikit-learn"],
+      ["Result", "Sustained 28 FPS tracking and an 18% cut in post-flight tracking error, on the Rocket Team at UCSC's computer vision subteam."]
     ]
   }
 ];

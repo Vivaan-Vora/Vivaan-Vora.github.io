@@ -53,10 +53,16 @@
     if (grid) {
       const cards = [...grid.querySelectorAll(".p-card")];
       cards.forEach(c => { c.classList.remove("reveal"); c.style.opacity = 0; c.style.transform = "translateY(46px) scale(.94)"; });
-      Motion.inView(grid, () => {
-        cards.forEach((c, i) => Motion.animate(c, { opacity: [0, 1], transform: ["translateY(46px) scale(.94)", "translateY(0px) scale(1)"] },
-          { type: "spring", stiffness: 260, damping: 20, delay: (i % 4) * .08 + Math.floor(i / 4) * .12 }).then(() => { c.style.transform = ""; }));
-      }, { amount: .15 });
+      const cols = () => Math.max(1, Math.round(grid.clientWidth / (cards[0] ? cards[0].offsetWidth : 1)));
+      const show = (c, i) => {
+        if (c.dataset.shown) return; c.dataset.shown = 1;
+        Motion.animate(c, { opacity: [0, 1], transform: ["translateY(46px) scale(.94)", "translateY(0px) scale(1)"] },
+          { type: "spring", stiffness: 260, damping: 20, delay: (i % cols()) * .08 }).then(() => { c.style.transform = ""; c.style.opacity = ""; });
+      };
+      // each card reveals itself: on a phone the grid is far taller than the screen
+      cards.forEach((c, i) => Motion.inView(c, () => show(c, i), { amount: .2 }));
+      // safety net: never leave a card invisible
+      setTimeout(() => cards.forEach(c => { if (!c.dataset.shown && c.getBoundingClientRect().top < innerHeight) { c.style.opacity = ""; c.style.transform = ""; c.dataset.shown = 1; } }), 2500);
     }
   }
 

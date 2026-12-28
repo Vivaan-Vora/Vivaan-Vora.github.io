@@ -1063,3 +1063,45 @@ html.lenis,html.lenis body{height:auto}
 :root[data-theme="dark"] .seg button[aria-pressed="true"]{background:#2dd4bf;color:#0f2e33}
 :root[data-theme="dark"] .sg-chip[aria-pressed="true"]{background:#2dd4bf;color:#0f2e33;border-color:#2dd4bf}
 :root[data-theme="dark"] .disc-row .track,:root[data-theme="dark"] .list-row .bar{background:#1c3b39!important}
+/* ===== v15: mobile + all-device fixes ===== */
+.nowrap{white-space:nowrap}
+/* covers carry their own label, so the Featured flag moves to the bottom corner */
+.p-flag{top:auto;bottom:12px;left:12px;border-radius:0}
+.p-stat{display:none}
+.p-count{border-radius:0}
+/* project skills: wrap as inline chips instead of one per line */
+.p-skills{flex-direction:row;flex-wrap:wrap;gap:6px 14px}
+.p-skills li.more{padding-left:0}
+/* comfortable tap targets on touch screens */
+@media (pointer:coarse){
+  .menu-btn,#themeBtn{min-width:44px;min-height:44px}
+  .sim-toggle,.push-btn,.run-btn{min-height:44px}
+  .graph-link{display:inline-flex;align-items:center;min-height:44px}
+  .foot-socials a,#footSocials a{min-width:44px;min-height:44px}
+}
+@media (max-width:700px){
+  /* back-to-top: smaller and tucked into the corner so it doesn't cover text */
+  #scroll-top{width:40px!important;height:40px!important;right:12px!important;bottom:12px!important;opacity:.92}
+  /* tighten the long empty runs */
+  .contact{padding-bottom:150px!important}
+  .bot-perch{height:96px}
+  .bot{width:92px!important;height:92px!important}
+  main > section.wrap + section.wrap{padding-top:64px!important}
+  .p-body{padding:18px 18px 20px}
+  .vt-card{padding:22px 20px!important}
+  .sg-embed iframe{height:2600px}
+}
+@media (max-width:380px){
+  .info-list li{font-size:18px!important}
+  .mh-hello h1,.hello h1{font-size:40px!important}
+}
+/* tablets: two-column project grid with even cards */
+@media (min-width:701px) and (max-width:1000px){
+  .mh-hello{padding-bottom:150px!important}
+}
+.brand{white-space:nowrap}
+@media (max-width:1000px){
+  .menu-btn{display:block}
+  #navmenu{display:none;position:absolute;top:64px;left:0;right:0;background:var(--card);flex-direction:column;padding:10px 16px 16px;border-bottom:1px solid var(--line)}
+  #navmenu.open{display:flex}
+}
