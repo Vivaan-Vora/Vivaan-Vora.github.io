@@ -69,21 +69,34 @@
   /* ---------- the robot mascot: peeks up, blinks, waves when a message is sent ---------- */
   const bot = $("#bot");
   if (bot) {
-    // rise and sink with the scroll itself, so it moves at the same pace both ways
+    // spring-driven peek: the scroll sets a target, a spring chases it, so the robot
+    // glides up and down at the same pace both ways, leans as it moves and settles with a small bounce
     const foot = document.getElementById("footer"), perch = bot.parentElement;
-    let ticking = false, waved = false;
-    const place = () => {
-      ticking = false;
-      const range = Math.min(perch.offsetHeight * 1.6, foot.offsetHeight * .85); // fully up just before the page ends
-      const shown = innerHeight - foot.getBoundingClientRect().top; // px of footer on screen
-      const k = Math.min(1, Math.max(0, shown / range));
-      bot.style.setProperty("--rise", k.toFixed(3));
-      bot.classList.toggle("up", k > .98);
-      // wave hello once, the first time it's fully up
-      if (k > .98 && !waved) { waved = true; setTimeout(() => bot.click(), 250); }
+    let target = 0, pos = 0, vel = 0, last = 0, raf = 0, waved = false;
+    const RMq = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const aim = () => {
+      const range = Math.min(perch.offsetHeight * 1.6, foot.offsetHeight * .85);
+      const shown = innerHeight - foot.getBoundingClientRect().top;
+      target = Math.min(1, Math.max(0, shown / range));
+      if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); }
     };
-    addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(place); } }, { passive: true });
-    addEventListener("resize", place); place();
+    const draw = () => {
+      const h = bot.offsetHeight, lean = Math.max(-9, Math.min(9, -vel * 5)), squash = Math.max(.93, 1 - Math.abs(vel) * .025);
+      bot.style.transform = `translateY(${(h * (1 - .92 * pos)).toFixed(1)}px) rotate(${lean.toFixed(2)}deg) scale(${(2 - squash).toFixed(3)}, ${squash.toFixed(3)})`;
+      bot.style.setProperty("--rise", pos.toFixed(3));
+    };
+    const step = now => {
+      const dt = Math.min(.032, (now - last) / 1000); last = now;
+      if (RMq) { pos = target; vel = 0; }
+      else { vel += ((target - pos) * 170 - vel * 19) * dt; pos += vel * dt; } // stiffness 170, damping 19
+      draw();
+      const up = target > .98; bot.classList.toggle("up", up);
+      if (up && pos > .9 && !waved) { waved = true; setTimeout(() => bot.click(), 150); } // wave hello the first time
+      raf = Math.abs(target - pos) < .0005 && Math.abs(vel) < .0005 ? 0 : requestAnimationFrame(step);
+      if (!raf) { pos = target; draw(); }
+    };
+    addEventListener("scroll", aim, { passive: true });
+    addEventListener("resize", aim); aim();
     bot.addEventListener("click", () => { bot.classList.remove("wave"); void bot.offsetWidth; bot.classList.add("wave"); });
     document.addEventListener("cf:sent", () => { bot.classList.add("wave", "happy"); setTimeout(() => bot.classList.remove("happy"), 4000); });
     bot.addEventListener("animationend", e => { if (e.animationName === "botWave") bot.classList.remove("wave"); });

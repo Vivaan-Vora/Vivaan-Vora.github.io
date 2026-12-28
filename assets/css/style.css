@@ -1108,3 +1108,6 @@ html.lenis,html.lenis body{height:auto}
 /* robot follows the scroll: --rise goes 0 (hidden under the footer edge) to 1 (peeking) */
 .bot-perch .bot,.bot-perch .bot.up{transform:translateY(calc(100% - var(--rise,0) * 92%));transition:transform .18s ease-out,translate .35s ease}
 .bot-perch .bot:hover,.bot-perch .bot:focus-visible{transform:translateY(calc(100% - var(--rise,0) * 92%));translate:0 calc(var(--rise,0) * -8%)}
+/* robot motion is driven by a JS spring now; CSS only handles the hover lift */
+.bot-perch .bot,.bot-perch .bot.up,.bot-perch .bot:hover,.bot-perch .bot:focus-visible{transition:translate .3s cubic-bezier(.3,1.4,.5,1);transform-origin:50% 100%;will-change:transform}
+.bot-perch .bot:hover,.bot-perch .bot:focus-visible{translate:0 calc(var(--rise,0) * -10px)}
