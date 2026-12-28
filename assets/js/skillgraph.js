@@ -426,7 +426,7 @@
   const input = $("#sgSearch"), results = $("#sgResults");
   const pool = [
     ...allSkills.map(s => ({ type: "skill", key: s, label: s, meta: DISCIPLINES[discOf[s]].name, c: col(discOf[s]) })),
-    ...items.map(it => ({ type: "item", key: it.id, label: it.title, meta: it.kind === "Project" ? "Project" : it.sub, c: "#0f2e33" }))
+    ...items.map(it => ({ type: "item", key: it.id, label: it.title, meta: it.kind === "Project" ? "Project" : it.sub, c: "#17171a" }))
   ];
   let hits = [], cur = -1;
   const showResults = () => {
