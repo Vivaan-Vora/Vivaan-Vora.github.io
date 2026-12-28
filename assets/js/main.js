@@ -9,7 +9,7 @@
   /* ---------- skills lookup ---------- */
   const discOf = {};
   Object.entries(SKILLS).forEach(([d, list]) => list.forEach(s => (discOf[s] = d)));
-  const color = s => (DISCIPLINES[discOf[s]] || DISCIPLINES.other).color;
+  const color = s => (DISCIPLINES[discOf[s]] || DISCIPLINES.software).color;
   const allSkillNames = Object.values(SKILLS).flat();
   const usage = {};
   const addUse = (skill, item) => (usage[skill] = usage[skill] || []).push(item);
@@ -31,7 +31,7 @@
     <a href="mailto:${esc(PROFILE.links.email)}" aria-label="Email"><i class="bi bi-envelope-fill"></i></a>
     <a href="${esc(PROFILE.links.linkedin)}" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
     <a href="${esc(PROFILE.links.github)}" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github"></i></a>`;
-  set("#heroSocials", socials); set("#footSocials", socials);
+  set("#heroSocials", socials); set("#footSocials", socials); set("#contactSocials", socials);
   set("#year", now.getFullYear());
 
   /* ---------- hero ---------- */
@@ -214,7 +214,7 @@
   };
   document.addEventListener("click", ev => {
     const c = ev.target.closest("[data-proj]"); if (!c) return;
-    if (IS_GRAPH) { location.href = `index.html#project-${PROJECTS[+c.dataset.proj].id}`; return; }
+    if (IS_GRAPH) { window.top.location.href = `index.html#project-${PROJECTS[+c.dataset.proj].id}`; return; }
     closeDrawer(); openProject(+c.dataset.proj);
   });
   if (modal) { $("#modalClose").onclick = closeModal; modal.addEventListener("click", ev => { if (ev.target === modal) closeModal(); }); }
@@ -230,7 +230,7 @@
     return `<div class="use-item" ${attr}>${logo}<div><b>${esc(u.title)}</b><span>${esc(u.sub)}</span></div></div>`;
   };
   const skillDrawer = s => {
-    const d = DISCIPLINES[discOf[s]] || DISCIPLINES.other, uses = usage[s] || [];
+    const d = DISCIPLINES[discOf[s]] || DISCIPLINES.software, uses = usage[s] || [];
     openDrawer(`<h3>${esc(s)}</h3><div class="disc-tag"><i class="dot" style="background:${d.color}"></i>${esc(d.name)}</div>
       <div class="eyebrow">${uses.length ? `Used in ${uses.length} place${uses.length > 1 ? "s" : ""}` : "Where I've used it"}</div>
       ${uses.length ? uses.map(useItem).join("") : `<p class="empty">Listed on my resume; not tied to a specific role or project on this site yet.</p>`}`);
@@ -241,7 +241,7 @@
   });
   document.addEventListener("click", ev => {
     const g = ev.target.closest("[data-goto]"); if (!g) return;
-    if (IS_GRAPH) { location.href = "index.html#" + g.dataset.goto; return; }
+    if (IS_GRAPH) { window.top.location.href = "index.html#" + g.dataset.goto; return; }
     closeDrawer(); const el = $("#" + g.dataset.goto); showTabFor(el);
     if (el.classList.contains("exp-card")) el.classList.add("open");
     el.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -293,6 +293,34 @@
       `<p class="vt-line">${esc(e.summary)}</p>`, e.skills.length ? `lead-${i}` : "")).join(""));
     set("#infoCard", [["Name", PROFILE.name], ["School", e.school]]
       .map(([k, v]) => `<li><strong>${k}:</strong> <span>${esc(v)}</span></li>`).join(""));
+  }
+
+  /* ---------- embedded skill graph: links scroll to it instead of opening a page ---------- */
+  const frame = $("#sgFrame");
+  if (frame) {
+    const mail = $("#mailBtn"); if (mail) mail.href = "mailto:" + PROFILE.links.email;
+    document.addEventListener("themechange", () => { try { const d = frame.contentDocument.documentElement; d.dataset.theme = document.documentElement.dataset.theme || ""; frame.contentWindow.dispatchEvent(new Event("themechange")); } catch (_) {} });
+    addEventListener("message", e => { if (e.source === frame.contentWindow && e.data && e.data.sgH) frame.style.height = e.data.sgH + "px"; });
+    const openGraph = hash => {
+      frame.loading = "eager";
+      try {
+        const w = frame.contentWindow;
+        if (w && w.document && w.document.readyState !== "loading" && w.location.pathname.endsWith("skill-graph.html")) w.location.hash = hash;
+        else frame.src = "skill-graph.html" + (hash ? "#" + hash : "");
+      } catch (_) { frame.src = "skill-graph.html" + (hash ? "#" + hash : ""); }
+      $("#skill-graph").scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    document.addEventListener("click", e => {
+      const a = e.target.closest('a[href^="skill-graph.html"]'); if (!a) return;
+      e.preventDefault();
+      if (typeof closeModal === "function") closeModal();
+      openGraph((a.getAttribute("href").split("#")[1]) || "");
+    });
+    /* links coming out of the graph (project / role) */
+    addEventListener("hashchange", () => {
+      const pm = location.hash.match(/^#project-(.+)$/);
+      if (pm) { const i = PROJECTS.findIndex(p => p.id === pm[1]); const c = $(`.p-card[data-proj="${i}"]`); if (c) { c.scrollIntoView({ block: "center" }); c.click(); } }
+    });
   }
 
   /* ---------- page load + parallax ---------- */
@@ -350,4 +378,32 @@
   const m = location.hash.match(/^#project-(.+)$/);
   if (m && modal) { const i = PROJECTS.findIndex(p => p.id === m[1]); if (i >= 0) { $("#projects").scrollIntoView(); openProject(i); } }
   const ex = location.hash.match(/^#exp-(\d+)$/); if (ex && $(location.hash)) { showTabFor($(location.hash)); $(location.hash).classList.add("open"); }
+})();
+
+/* abstract background shapes per band (decorative, generated so each section differs) */
+(() => {
+  const bands = document.querySelectorAll(".mh-band, .mh-hero");
+  const kinds = ["ring", "half", "dots", "bar", "sq", "wave"];
+  const wave = '<svg viewBox="0 0 200 40" width="100%" height="100%"><path d="M0 20 Q25 0 50 20 T100 20 T150 20 T200 20" fill="none" stroke="currentColor" stroke-width="3"/></svg>';
+  bands.forEach((b, n) => {
+    const d = document.createElement("div"); d.className = "deco"; d.setAttribute("aria-hidden", "true");
+    const spots = n % 2 ? [[3, 12], [88, 62], [92, 8]] : [[91, 14], [4, 70], [80, 86]];
+    d.innerHTML = spots.map(([x, y], k) => {
+      const kind = kinds[(n * 2 + k) % kinds.length];
+      const size = { ring: 120, half: 90, dots: 140, bar: 160, sq: 54, wave: 180 }[kind];
+      const h = kind === "wave" ? 36 : kind === "half" ? size / 2 : kind === "bar" ? 3 : size;
+      return `<i class="${kind}" style="left:${x}%;top:${y}%;width:${size}px;height:${h}px;color:var(--blue);animation-delay:-${(n * 3 + k * 5) % 17}s">${kind === "wave" ? wave : ""}</i>`;
+    }).join("");
+    b.prepend(d);
+  });
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let tk = false;
+  addEventListener("scroll", () => {
+    if (tk) return; tk = true;
+    requestAnimationFrame(() => {
+      document.querySelectorAll(".deco").forEach(d => { const r = d.parentElement.getBoundingClientRect();
+        if (r.bottom > 0 && r.top < innerHeight) d.style.transform = `translate3d(0,${(r.top * -0.08).toFixed(1)}px,0)`; });
+      tk = false;
+    });
+  }, { passive: true });
 })();

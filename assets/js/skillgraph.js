@@ -302,7 +302,7 @@
       <p>${esc(it.text)}</p>
       <div class="eyebrow">${plural(it.skills.length, "skill")} it took</div>${mixBar(it.skills)}
       ${groups.map(([d, l]) => `<div class="sg-skills">${l.map(s => skillBtn(s)).join("")}</div>`).join("")}
-      <a class="btn-primary sg-open" href="${esc(it.href)}">${it.kind === "Project" ? "Open the project" : "Read it on my resume"} <i class="bi bi-arrow-right"></i></a>`;
+      <a class="btn-primary sg-open" href="${esc(it.href)}" target="_top">${it.kind === "Project" ? "Open the project" : "Read it on my resume"} <i class="bi bi-arrow-right"></i></a>`;
   };
   const panelDisc = d => {
     const list = SKILLS[d], u = list.filter(uses);
@@ -470,4 +470,13 @@
   readHash();
   update({ zoom: !!(S.skill || S.group) });
   window.addEventListener("hashchange", () => { readHash(); update({ zoom: true }); });
+})();
+
+/* when embedded in the homepage, report height so the frame fits with no inner scroll */
+(() => {
+  if (window.self === window.top) return;
+  let lastH = 0;
+  const send = () => { const h = Math.ceil(document.querySelector("#main").getBoundingClientRect().height) + 8;
+    if (Math.abs(h - lastH) > 2) { lastH = h; parent.postMessage({ sgH: h }, location.origin); } };
+  new ResizeObserver(send).observe(document.querySelector("#main")); addEventListener("load", send); send();
 })();

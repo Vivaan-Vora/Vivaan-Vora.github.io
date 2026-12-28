@@ -10,7 +10,7 @@ const PROFILE = {
   photo: "",               // e.g. "assets/img/headshot.jpg" — leave "" to show initials
   about: [
     "I'm a Robotics Engineering student at UC Santa Cruz, minoring in Technology and Information Management. I work where hardware meets software: computer vision, controls, embedded systems, and machine learning.",
-    "Outside of class I do undergraduate research in the AIEA Lab and the Tech4Good Lab, build robots with BananaBots, and work on computer vision for the Rocket Team. I'm also VP of Operations at Blueprint, Fundraising Chair for Project RISHI, and an Eagle Scout."
+    "Outside of engineering I have a creative side. I love photography, art, drawing, and design, and I'm usually the one thinking about how something should look, not just how it works. I also play a lot of sports: basketball, table tennis, and badminton are my go-tos."
   ],
   chips: [
     { icon: "bi-geo-alt-fill", text: "Santa Cruz, CA" },
@@ -47,19 +47,18 @@ const EXPERIENCE = [
     role: "Robotics & ML Intern", org: "KnowYi Technologies Inc", type: "work", where: "",
     logo: "KY", start: "2026-09", end: null,
     summary: "A Python diagnosis system that separates real hardware faults from test-fixture problems in controller power-on failures.",
-    skills: ["Python", "Test Design", "Fuzzing", "Data Validation", "Failure Analysis", "Reproducible Builds", "Git / GitHub"],
+    skills: ["Python", "Test Design", "Git / GitHub"],
     points: [
-      "Built a rules-based Python engine that reviews power-on test records and classifies each failure as a likely hardware fault or a test-fixture issue. It reports \"not enough evidence\" instead of guessing and proposes the next test that would settle the question.",
-      "Hardened input handling so malformed or missing data returns a clear status. A frozen 24-case edge suite went from 9 crashes to all passing, and 6,000 randomized broken inputs produced zero crashes across 53 automated tests.",
-      "Fixed a cross-version bug so results are identical on Python 3.9 to 3.13, and pinned every result to a commit and file hash so any run can be reproduced exactly.",
-      "Modeled test fixtures separately from configuration changes so one fixture is never counted as two independent pieces of evidence, and integrated outputs with other teams through versioned data formats."
+      "Built a rules-based Python engine that sorts power-on failures into hardware faults or test-fixture issues.",
+      "Hardened input handling: a 24-case edge suite went from 9 crashes to passing, with 0 crashes on 6,000 bad inputs.",
+      "Made results identical on Python 3.9 to 3.13 and pinned every run to a commit and file hash for exact reruns."
     ]
   },
   {
     role: "Software Engineer Intern", org: "EZRE LLC", type: "work", where: "",
     logo: "EZ", start: "2026-06", end: "2026-08",
     summary: "Accessible payment features for blind and low-vision users.",
-    skills: ["TypeScript", "Square POS API", "REST APIs", "Screen Reader Accessibility", "QA & Release Testing"],
+    skills: ["TypeScript", "REST APIs"],
     points: [
       "Built core payment pipeline features for an accessibility-focused receipt startup based in Washington, D.C.",
       "Integrated the Square POS API in TypeScript for itemized receipts and accessible in-app tipping at checkout.",
@@ -67,30 +66,30 @@ const EXPERIENCE = [
     ]
   },
   {
-    role: "Undergraduate Researcher", org: "AI Explainability and Accountability (AIEA) Lab", type: "club", where: "UC Santa Cruz",
+    role: "Undergraduate Researcher", org: "AI Explainability and Accountability Lab @ UCSC", type: "club", where: "",
     logo: "AI", start: "2026-06", end: null,
     summary: "Interpretability and reinforcement learning for autonomous-vehicle perception.",
-    skills: ["Reinforcement Learning", "CARLA", "Vista", "Interpretability", "LSTM", "Python"],
+    skills: ["Reinforcement Learning", "CARLA", "Interpretability", "LSTM", "Python"],
     points: [
       "Trained reinforcement learning agents across 4 driving scenarios in two simulators, CARLA and Vista.",
       "Compared two interpretability methods: compositional explanations for LSTM models and Self-Explaining Neural Networks."
     ]
   },
   {
-    role: "Undergraduate Researcher", org: "Tech4Good Lab", type: "club", where: "UC Santa Cruz",
+    role: "Undergraduate Researcher", org: "Tech4Good Lab @ UCSC", type: "club", where: "",
     logo: "T4G", start: "2026-01", end: null,
     summary: "Multi-agent orchestration and retrieval for persistent chatbot memory.",
-    skills: ["Multi-Agent Systems", "Google ADK", "Gemini", "RAG Pipelines", "Pinecone", "MCP Servers", "Python"],
+    skills: ["Multi-Agent Systems", "Gemini", "RAG Pipelines", "Python"],
     points: [
       "Designed multi-agent orchestration across 3 architectures on Google ADK and Gemini (LoopAgent, ParallelAgent, and a custom dual-runner).",
       "Built RAG pipelines on Pinecone with MCP servers, cutting average agent latency 22% across 5 dimensions."
     ]
   },
   {
-    role: "Robotics Engineering Team Member", org: "BananaBots at UCSC", type: "club", where: "UC Santa Cruz",
+    role: "Robotics Engineering Team Member", org: "BananaBots @ UCSC", type: "club", where: "",
     logo: "BB", start: "2026-03", end: null,
     summary: "Wearable fall detection, plus a computer vision pipeline for the Tactile Maps project.",
-    skills: ["Sensor Fusion", "IMU (Accel / Gyro)", "Computer Vision", "Random Forest", "scikit-learn", "Python", "Technical Documentation", "Git / GitHub"],
+    skills: ["Sensor Fusion", "IMU (Accel / Gyro)", "Computer Vision", "Random Forest", "scikit-learn", "Python", "Git / GitHub"],
     points: [
       "Built sensor fusion pipelines that merge accelerometer and gyroscope streams to classify 6 human activities.",
       "Trained and tuned a Random Forest fall-detection classifier to 97% accuracy on 2,400 labeled samples.",
@@ -99,7 +98,7 @@ const EXPERIENCE = [
     ]
   },
   {
-    role: "Computer Vision Team Member", org: "Rocket Team at UCSC", type: "club", where: "UC Santa Cruz",
+    role: "Computer Vision Team Member", org: "Rocket Team @ UCSC", type: "club", where: "",
     logo: "RT", start: "2025-08", end: "2025-12",
     summary: "Real-time computer vision for tracking rocket flights on embedded hardware.",
     skills: ["Computer Vision", "Raspberry Pi", "TensorFlow", "scikit-learn", "Python"],
@@ -107,17 +106,21 @@ const EXPERIENCE = [
       "Built a real-time pipeline on a Raspberry Pi that tracks flights at 28 FPS and streams over Wi-Fi.",
       "Reduced post-flight tracking error 18% by optimizing 2 TensorFlow and scikit-learn models over the season."
     ]
+  },
+  {
+    role: "VP of Operations", org: "Blueprint @ UCSC", type: "club", where: "",
+    logo: "BP", start: "2026-01", end: null,
+    summary: "Run operations for a student club that builds software for nonprofits.",
+    skills: [],
+    points: [
+      "Lead project scoping, sprint coordination, and client communication for 20+ developers across 4 nonprofit projects."
+    ]
   }
 ];
 
 const LEADERSHIP = [
   {
-    role: "VP of Operations", org: "Blueprint at UCSC", logo: "BP", start: "2026-01", end: null,
-    summary: "Lead project scoping, sprint coordination, and client communication for 20+ developers across 4 nonprofit projects.",
-    skills: ["Project Management", "Agile & Sprints"]
-  },
-  {
-    role: "Fundraising Chair", org: "Project RISHI at UCSC", logo: "PR", start: "2026-03", end: null,
+    role: "Fundraising Chair", org: "Project RISHI Chapter @ UCSC", logo: "PR", start: "2026-03", end: null,
     summary: "Lead fundraising outreach to 30+ donors and track finances for rural development projects.",
     skills: []
   },
@@ -135,7 +138,7 @@ const PROJECTS = [
     blurb: "A 2D and 3D warehouse navigation simulator that compares A* planning with agents that learn by trial and error.",
     cover: "assets/img/projects/routix-cover.jpg",
     images: ["assets/img/projects/routix-2d-3d.jpg", "assets/img/projects/routix-voxel.jpg", "assets/img/projects/routix-grid.jpg"],
-    skills: ["Python", "PyTorch", "Reinforcement Learning", "Path Planning (A*)", "NumPy", "Matplotlib", "Simulation"],
+    skills: ["Python", "PyTorch", "Reinforcement Learning", "Path Planning (A*)", "NumPy"],
     link: "https://github.com/Vivaan-Vora/Routix",
     body: [
       ["Why", "Navigation breaks when warehouse layouts change, which lowers throughput and forces manual intervention. Routix lets teams test navigation behavior in simulation before deploying it."],
@@ -149,7 +152,7 @@ const PROJECTS = [
     blurb: "An app that turns a phone camera into a repair technician: snap a broken item and get the likely fault, safety warnings, a repair-or-replace verdict, and step-by-step fix instructions.",
     cover: "assets/img/projects/fixitlens-ui.jpg",
     images: ["assets/img/projects/fixitlens-ui.jpg"],
-    skills: ["Python", "FastAPI", "Gemma", "Gemini", "Computer Vision", "REST APIs", "JavaScript", "HTML / CSS"],
+    skills: ["Python", "FastAPI", "Gemma", "Gemini", "Computer Vision", "REST APIs", "JavaScript"],
     link: "https://github.com/Vivaan-Vora/Fix-It-Lens",
     body: [
       ["Why", "Lots of household items end up in landfills because people don't know what broke, whether it's worth fixing, or how to start. Fix-it Lens is meant to close that repair-confidence gap."],
@@ -164,7 +167,7 @@ const PROJECTS = [
     blurb: "A PID controller written from scratch that balances a nonlinear cart-pole and recovers from disturbances in real time.",
     cover: "assets/img/projects/pid-stable.jpg",
     images: ["assets/img/projects/pid-stable.jpg", "assets/img/projects/pid-unstable.jpg"],
-    skills: ["Python", "Control Systems", "PID Tuning", "Numerical Methods (RK4)", "NumPy", "Pygame", "Matplotlib", "Simulation"],
+    skills: ["Python", "Control Systems", "PID Tuning", "NumPy"],
     link: "https://github.com/Vivaan-Vora/PID-Inverted-Pendulum-Simulation",
     stats: [["0.14 s", "recovery time"], ["16.64%", "overshoot"], ["0.0028°", "steady-state error"]],
     body: [
@@ -179,7 +182,7 @@ const PROJECTS = [
     blurb: "A ROS2 stack for a simulated differential-drive robot that fuses IMU and wheel odometry into one pose estimate and computes drive commands toward a goal.",
     cover: "assets/img/projects/ros2-topic-graph.jpg",
     images: ["assets/img/projects/ros2-topic-graph.jpg"],
-    skills: ["ROS2", "Gazebo", "C++", "Python", "Sensor Fusion", "IMU (Accel / Gyro)", "Control Systems", "Simulation"],
+    skills: ["ROS2", "Gazebo", "C++", "Python", "Sensor Fusion", "IMU (Accel / Gyro)", "Control Systems"],
     body: [
       ["Overview", "A modular ROS2 Humble package for a differential-drive robot. Separate nodes handle sensing, pose estimation, and control, and one launch file starts them together with a Gazebo world."],
       ["What I built", "• A C++ sensor fusion node with a complementary filter that blends IMU heading with wheel odometry\n• A confidence score on every pose estimate, based on how fresh the sensor data is\n• A C++ proportional controller that turns distance and heading error into velocity commands, with speed limits and goal tolerances\n• Python nodes that publish simulated IMU and odometry data with configurable noise\n• A custom message type, plus a Gazebo robot model and world"],
@@ -201,25 +204,12 @@ const PROJECTS = [
     ]
   },
   {
-    id: "dispatch", year: "2026",
-    title: "Dispatch",
-    blurb: "A distributed task queue in Python that runs background jobs across worker processes and retries failures with exponential backoff.",
-    cover: "assets/img/projects/dispatch-architecture.jpg",
-    images: ["assets/img/projects/dispatch-architecture.jpg"],
-    skills: ["Python", "FastAPI", "Redis", "PostgreSQL", "REST APIs", "Docker"],
-    link: "https://github.com/Vivaan-Vora/Dispatch",
-    body: [
-      ["Overview", "Redis holds the IDs of pending jobs, while PostgreSQL stores each job's full state, so retry history survives a worker restart."],
-      ["What I built", "• Worker processes that pull jobs from Redis and record every status change\n• A separate retry scheduler, so waiting on a failed job never blocks a worker\n• Exponential backoff, with jobs marked dead once their retries run out\n• A FastAPI service to submit, list, filter, and cancel jobs, plus a web dashboard"]
-    ]
-  },
-  {
     id: "cradle", year: "2026",
     title: "65DegreeCradle",
     blurb: "A parametric phone cradle designed in Onshape for FDM printing, with a fixed 65° viewing angle and built-in cable routing.",
     cover: "assets/img/projects/cradle-iso.jpg",
     images: ["assets/img/projects/cradle-iso.jpg", "assets/img/projects/cradle-front.jpg"],
-    skills: ["Onshape", "Parametric CAD", "3D Printing", "Design for Manufacturing"],
+    skills: ["Onshape", "3D Printing", "Design for Manufacturing"],
     link: "https://github.com/Vivaan-Vora/cad-proj",
     body: [
       ["Overview", "A single-part desk cradle built around three goals: stable support under the phone's weight, usable cable routing while charging, and geometry that prints cleanly."],
@@ -228,7 +218,7 @@ const PROJECTS = [
     ]
   },
   {
-    id: "fall", year: "2026", org: "BananaBots at UCSC",
+    id: "fall", year: "2026", org: "BananaBots @ UCSC",
     title: "Wearable Fall Detection",
     blurb: "Accelerometer and gyroscope fusion that classifies 6 activities and detects falls with 97% accuracy.",
     cover: "assets/img/projects/fall-cover.jpg",
@@ -241,7 +231,7 @@ const PROJECTS = [
     ]
   },
   {
-    id: "rocket", year: "2025", org: "Rocket Team at UCSC",
+    id: "rocket", year: "2025", org: "Rocket Team @ UCSC",
     title: "Rocket Flight Tracking",
     blurb: "A real-time computer vision pipeline on a Raspberry Pi that tracks rocket flights at 28 FPS over Wi-Fi.",
     cover: "assets/img/projects/rocket-cover.jpg",
@@ -252,32 +242,19 @@ const PROJECTS = [
       ["Overview", "On the Rocket Team's computer vision subteam, I worked on tracking the rocket in flight with a camera system on embedded hardware."],
       ["What I built", "• A pipeline that sustains 28 FPS flight tracking on a Raspberry Pi and streams over Wi-Fi\n• Two optimized tracking models (TensorFlow and scikit-learn) that cut post-flight tracking error 18%"]
     ]
-  },
-  {
-    id: "mammoly",
-    title: "Mammoly",
-    blurb: "A breast cancer risk assessment platform with a bias audit dashboard that shows how the model performs across demographic groups.",
-    cover: "assets/img/projects/mammoly-cover.jpg",
-    images: [],
-    skills: ["Python", "scikit-learn", "Logistic Regression", "Random Forest", "Streamlit", "NumPy", "ML Fairness"],
-    stats: [["91%", "validation accuracy"], ["1,800+", "clinical records"]],
-    body: [
-      ["Overview", "Mammoly is a risk assessment platform that weighs fairness alongside accuracy."],
-      ["What I built", "• Logistic Regression and Random Forest models trained on 1,800+ clinical records, reaching 91% validation accuracy\n• A Streamlit front end for running risk assessments\n• A bias audit dashboard that shows model disparities across demographic subgroups"]
-    ]
   }
 ];
 
 /* Interest areas: each lists the project ids and experience/leadership orgs that relate to it */
 const INTERESTS = [
-  { icon: "bi-robot", title: "Robotics & Controls", projects: ["pid", "ros2", "avoidance", "routix", "fall"], roles: ["KnowYi Technologies Inc", "BananaBots at UCSC"] },
-  { icon: "bi-camera-video", title: "Computer Vision", projects: ["avoidance", "rocket"], roles: ["Rocket Team at UCSC", "BananaBots at UCSC"] },
-  { icon: "bi-diagram-3", title: "Reinforcement Learning", projects: ["routix"], roles: ["AI Explainability and Accountability (AIEA) Lab"] },
-  { icon: "bi-stars", title: "AI Agents & LLMs", projects: ["fixitlens"], roles: ["Tech4Good Lab", "AI Explainability and Accountability (AIEA) Lab"] },
-  { icon: "bi-heart-pulse", title: "Health & Assistive Tech", projects: ["mammoly", "fall"], roles: ["EZRE LLC", "BananaBots at UCSC"] },
-  { icon: "bi-rocket-takeoff", title: "Aerospace", projects: ["rocket"], roles: ["Rocket Team at UCSC"] },
+  { icon: "bi-robot", title: "Robotics & Controls", projects: ["pid", "ros2", "avoidance", "routix", "fall"], roles: ["KnowYi Technologies Inc", "BananaBots @ UCSC"] },
+  { icon: "bi-camera-video", title: "Computer Vision", projects: ["avoidance", "rocket"], roles: ["Rocket Team @ UCSC", "BananaBots @ UCSC"] },
+  { icon: "bi-diagram-3", title: "Reinforcement Learning", projects: ["routix"], roles: ["AI Explainability and Accountability Lab @ UCSC"] },
+  { icon: "bi-stars", title: "AI Agents & LLMs", projects: ["fixitlens"], roles: ["Tech4Good Lab @ UCSC", "AI Explainability and Accountability Lab @ UCSC"] },
+  { icon: "bi-heart-pulse", title: "Health & Assistive Tech", projects: ["fall"], roles: ["EZRE LLC", "BananaBots @ UCSC"] },
+  { icon: "bi-rocket-takeoff", title: "Aerospace", projects: ["rocket"], roles: ["Rocket Team @ UCSC"] },
   { icon: "bi-box", title: "CAD & Product Design", projects: ["cradle"], roles: [] },
-  { icon: "bi-people", title: "Community & Leadership", projects: [], roles: ["Blueprint at UCSC", "Project RISHI at UCSC", "Boy Scouts of America"] }
+  { icon: "bi-people", title: "Community & Leadership", projects: [], roles: ["Blueprint @ UCSC", "Project RISHI Chapter @ UCSC", "Boy Scouts of America"] }
 ];
 
 /* Skill → discipline. Disciplines and their colors are in DISCIPLINES. */
@@ -285,50 +262,42 @@ const DISCIPLINES = {
   hardware: { name: "Hardware & CAD", color: "#e8743b" },
   software: { name: "Software", color: "#3b82f6" },
   ml:       { name: "ML / AI", color: "#9b5de5" },
-  robotics: { name: "Robotics & Controls", color: "#d99a00" },
-  other:    { name: "Engineering Process", color: "#64748b" }
+  robotics: { name: "Robotics & Controls", color: "#d99a00" }
 };
 
 const SKILLS = {
-  hardware: ["PCB / Board-Level Design", "SolidWorks", "Fusion 360", "AutoCAD", "Onshape", "Parametric CAD", "STM32",
-    "Arduino", "Raspberry Pi", "3D Printing", "Design for Manufacturing", "Verilog", "Failure Analysis"],
-  software: ["Python", "C", "C++", "Java", "TypeScript", "JavaScript", "MATLAB", "SQL", "HTML / CSS", "React",
-    "FastAPI", "Flask", "Streamlit", "REST APIs", "Square POS API", "Firebase", "Redis", "PostgreSQL", "Docker", "Git / GitHub",
-    "NumPy", "Matplotlib", "Pygame", "Data Validation", "Test Design", "Fuzzing", "Technical Documentation", "Reproducible Builds", "Screen Reader Accessibility"],
-  ml: ["PyTorch", "TensorFlow", "OpenCV", "scikit-learn", "Computer Vision", "Reinforcement Learning", "CARLA", "Vista",
-    "Interpretability", "LSTM", "Random Forest", "Logistic Regression", "ML Fairness", "RAG Pipelines", "Pinecone",
-    "Multi-Agent Systems", "Google ADK", "Gemini", "Gemma", "MCP Servers"],
-  robotics: ["Control Systems", "PID Tuning", "Simulink", "Sensor Fusion", "IMU (Accel / Gyro)", "Path Planning (A*)",
-    "Simulation", "Numerical Methods (RK4)", "ROS2", "Gazebo"],
-  other: ["Project Management", "Agile & Sprints", "QA & Release Testing"]
+  hardware: ["PCB / Board-Level Design", "SolidWorks", "Fusion 360", "AutoCAD", "Onshape", "STM32",
+    "Arduino", "Raspberry Pi", "3D Printing", "Design for Manufacturing", "Verilog"],
+  software: ["Python", "C", "C++", "Java", "TypeScript", "JavaScript", "MATLAB", "SQL", "React",
+    "FastAPI", "Flask", "REST APIs", "Docker", "Git / GitHub",
+    "NumPy", "Test Design"],
+  ml: ["PyTorch", "TensorFlow", "OpenCV", "scikit-learn", "Computer Vision", "Reinforcement Learning", "CARLA",
+    "Interpretability", "LSTM", "Random Forest", "RAG Pipelines",
+    "Multi-Agent Systems", "Gemini", "Gemma"],
+  robotics: ["Control Systems", "PID Tuning", "Simulink", "Sensor Fusion", "IMU (Accel / Gyro)", "Path Planning (A*)", "ROS2", "Gazebo"],
 };
 
 /* Sub-branches for the skill graph: discipline → group → skills.
    Every skill in SKILLS should appear in exactly one group. */
 const SKILL_GROUPS = {
   hardware: {
-    "CAD & Fabrication": ["SolidWorks", "Fusion 360", "AutoCAD", "Onshape", "Parametric CAD", "3D Printing", "Design for Manufacturing"],
-    "Embedded & Boards": ["PCB / Board-Level Design", "STM32", "Arduino", "Raspberry Pi", "Verilog"],
-    "Test & Debug": ["Failure Analysis"]
+    "CAD & Fabrication": ["SolidWorks", "Fusion 360", "AutoCAD", "Onshape", "3D Printing", "Design for Manufacturing"],
+    "Embedded & Boards": ["PCB / Board-Level Design", "STM32", "Arduino", "Raspberry Pi", "Verilog"]
   },
   software: {
-    "Languages": ["Python", "C", "C++", "Java", "TypeScript", "JavaScript", "MATLAB", "SQL", "HTML / CSS"],
-    "Web & APIs": ["React", "FastAPI", "Flask", "Streamlit", "REST APIs", "Square POS API", "Firebase", "Redis", "PostgreSQL", "Screen Reader Accessibility"],
-    "Data & Graphics": ["NumPy", "Matplotlib", "Pygame"],
-    "Tooling & Quality": ["Docker", "Git / GitHub", "Test Design", "Fuzzing", "Data Validation", "Reproducible Builds", "Technical Documentation"]
+    "Languages": ["Python", "C", "C++", "Java", "TypeScript", "JavaScript", "MATLAB", "SQL"],
+    "Web & APIs": ["React", "FastAPI", "Flask", "REST APIs"],
+    "Data & Tooling": ["NumPy", "Docker", "Git / GitHub", "Test Design"]
   },
   ml: {
     "Frameworks": ["PyTorch", "TensorFlow", "OpenCV", "scikit-learn"],
-    "Vision & RL": ["Computer Vision", "Reinforcement Learning", "CARLA", "Vista", "Interpretability"],
-    "Classical ML": ["LSTM", "Random Forest", "Logistic Regression", "ML Fairness"],
-    "LLMs & Agents": ["RAG Pipelines", "Pinecone", "Multi-Agent Systems", "Google ADK", "Gemini", "Gemma", "MCP Servers"]
+    "Vision & RL": ["Computer Vision", "Reinforcement Learning", "CARLA", "Interpretability"],
+    "Classical ML": ["LSTM", "Random Forest"],
+    "LLMs & Agents": ["RAG Pipelines", "Multi-Agent Systems", "Gemini", "Gemma"]
   },
   robotics: {
     "Controls": ["Control Systems", "PID Tuning", "Simulink"],
     "Sensing": ["Sensor Fusion", "IMU (Accel / Gyro)"],
-    "Planning & Sim": ["Path Planning (A*)", "Simulation", "Numerical Methods (RK4)", "ROS2", "Gazebo"]
-  },
-  other: {
-    "Teams & Delivery": ["Project Management", "Agile & Sprints", "QA & Release Testing"]
+    "Planning & Sim": ["Path Planning (A*)", "ROS2", "Gazebo"]
   }
 };

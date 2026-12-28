@@ -839,3 +839,66 @@ main > section.wrap + section.wrap{padding-top:0}
 .vt-meta .sep{color:var(--line);opacity:1}
 .bento.two .tile-stage{height:auto!important;min-height:0!important;aspect-ratio:520/340}
 .bento.two .tile-stage.term{aspect-ratio:auto}
+
+/* ===== v5 ===== */
+/* Name / School inline, like "Name: Vivaan Vora" */
+.info-list{gap:14px}
+.info-list li{font-size:17px}
+.info-list strong{display:inline;font:600 17px "IBM Plex Sans",sans-serif;letter-spacing:0;text-transform:none;color:var(--heading);margin:0 6px 0 0}
+/* square boxes */
+.vt-card{border-radius:0!important;border:1px solid #c9d3d1!important;box-shadow:none}
+[data-theme="dark"] .vt-card{border-color:#29403e!important}
+.vt-card:hover{border-color:var(--blue)!important}
+.vt-item::before{border-width:1.5px}
+/* section titles get a short bar that draws in */
+.mh-h2{position:relative;padding-bottom:18px}
+.mh-h2::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:56px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform 1s cubic-bezier(.2,.7,.2,1) .25s}
+.mh-h2.in::after,.reveal.in .mh-h2::after{transform:scaleX(1)}
+.mh-lede{margin:-24px 0 32px;color:var(--muted);font-size:17px}
+/* embedded skill graph */
+.sg-embed{border:1px solid #c9d3d1;background:var(--card)}
+.sg-embed iframe{display:block;width:100%;height:1100px;border:0;background:var(--page)}
+html.embed #header,html.embed .skip,html.embed .back,html.embed #footer,html.embed #scroll-top,html.embed .sg-head .section-title{display:none!important}
+html.embed body{background:transparent}
+html.embed .graph-page{padding:20px 20px 12px!important;max-width:none}
+html.embed .sg-panel{position:static;max-height:none}
+/* contact */
+.contact{text-align:center}
+.contact-in{max-width:640px;margin:0 auto;display:flex;flex-direction:column;align-items:center}
+.contact .mh-h2{margin-bottom:24px}
+.contact .mh-h2::after{left:50%;margin-left:-28px;transform-origin:center}
+.contact p{font-size:18px;line-height:1.7;color:var(--body);margin:0 0 30px}
+.contact .socials{justify-content:center;margin-top:26px}
+#footer p:empty{display:none}
+/* abstract shapes that drift behind each band */
+.mh-band,.mh-hero{position:relative;overflow:hidden}
+.mh-band > .wrap,.mh-hero > *{position:relative;z-index:1}
+.deco{position:absolute;inset:0;pointer-events:none;z-index:0}
+.deco i{position:absolute;display:block;opacity:.55;will-change:transform}
+.deco .ring{border:2px solid var(--blue);border-radius:50%;opacity:.18}
+.deco .half{border-radius:999px 999px 0 0;background:#2dd4bf;opacity:.14}
+.deco .dots{background-image:radial-gradient(var(--blue) 1.6px,transparent 1.8px);background-size:18px 18px;opacity:.22}
+.deco .bar{height:3px!important;background:linear-gradient(90deg,var(--blue),transparent);opacity:.35}
+.deco .sq{border:2px solid #f2c26b;opacity:.35}
+.deco .wave{opacity:.3}
+@keyframes drift1{0%,100%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(18px,-26px,0) rotate(25deg)}}
+@keyframes drift2{0%,100%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(-24px,18px,0) rotate(-35deg)}}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+.deco i:nth-child(3n+1){animation:drift1 16s ease-in-out infinite}
+.deco i:nth-child(3n+2){animation:drift2 21s ease-in-out infinite}
+.deco i:nth-child(3n){animation:spinSlow 48s linear infinite}
+@media (max-width:700px){.deco i{transform:scale(.7)}.deco .dots{display:none}}
+@media (prefers-reduced-motion:reduce){.deco i{animation:none!important}}
+@media (max-width:700px){.sg-embed iframe{height:2900px}}
+/* skill graph in dark mode (embedded) */
+[data-theme="dark"] .sg-embed{border-color:#29403e}
+[data-theme="dark"] .sg-stage{background:radial-gradient(circle at 50% 50%,#143230 0,#0f2423 55%,#0b1a1a 100%)}
+[data-theme="dark"] .sg-stage::before{background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px)}
+[data-theme="dark"] .lbl-skill{fill:#cfe2de}
+[data-theme="dark"] .lbl-grp{fill:#93aaa6;stroke:#0f2423}
+[data-theme="dark"] .lbl-disc{stroke:#0f2423}
+[data-theme="dark"] .sg-zoom button,[data-theme="dark"] .seg,[data-theme="dark"] .sg-search,[data-theme="dark"] .sg-row button{background:var(--card);color:var(--ink);border-color:var(--line)}
+[data-theme="dark"] .seg button[aria-pressed="true"]{background:#2dd4bf;color:#06201d}
+[data-theme="dark"] .sg-search input{color:var(--ink);background:transparent}
+[data-theme="dark"] .sg-legend,[data-theme="dark"] .sg-hint{color:var(--muted);background:transparent}
+[data-theme="dark"] .chip{background:var(--card);color:var(--ink);border-color:var(--line)}

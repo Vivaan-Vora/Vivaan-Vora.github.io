@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link href="assets/css/style.css" rel="stylesheet">
+  <link href="assets/css/style.css?v=5" rel="stylesheet">
   <script>try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
@@ -32,7 +32,7 @@
       <a href="#leadership-sec">Leadership</a>
       <a href="#projects">Projects</a>
       <a href="#skills">Skills</a>
-      <a href="skill-graph.html">Skill Graph</a>
+      <a href="#contact">Contact</a>
     </nav>
   </div>
 </header>
@@ -43,8 +43,7 @@
     <div class="mh-visual"><div class="mh-par"><div class="hero-photo" id="heroPhoto"></div></div></div>
     <div class="mh-hello">
       <h1 class="up" style="--d:.4s">Hello, I'm <span id="firstName"></span></h1>
-      <p class="mh-sub up" style="--d:.6s">Robotics Engineering student at UC Santa Cruz</p>
-      <p class="rotator up" style="--d:.75s">I build <span class="rot-wrap"><span id="rotWord">robots</span></span></p>
+      <p class="mh-sub up" style="--d:.7s">Robotics Engineering student at UC Santa Cruz</p>
       <a class="mh-btn up" style="--d:1s" href="#about">Discover more</a>
     </div>
   </section>
@@ -103,7 +102,7 @@
   <!-- LIVE DEMOS -->
   <section id="motion" class="mh-band">
     <div class="wrap">
-      <h2 class="mh-h2 reveal">Live Demos</h2>
+      <h2 class="mh-h2 reveal">In Motion</h2>
       <div class="bento two">
         <article class="tile">
           <div class="tile-stage">
@@ -112,7 +111,7 @@
             <button class="sim-toggle" id="simToggle" type="button" aria-pressed="false"><i class="bi bi-pause-fill"></i><span>Pause</span></button>
           </div>
           <div class="tile-cap"><h3>PID cart-pole, live</h3><p>My controller, recovering from pushes.</p>
-            <a href="#project-pid" data-proj-id="pid">How I built it <i class="bi bi-arrow-right"></i></a></div>
+            <a href="#projects" data-proj-id="pid">How I built it <i class="bi bi-arrow-right"></i></a></div>
         </article>
         <article class="tile">
           <div class="tile-stage term" aria-label="Results from my projects, typed out like a terminal">
@@ -130,26 +129,24 @@
   <section id="skills" class="mh-band tint">
     <div class="wrap">
       <h2 class="mh-h2 reveal">My Skills</h2>
-      <div class="skills-card panel-white">
-        <div class="stats" id="skillStats"></div>
-        <div class="skills-grid">
-          <div>
-            <div class="eyebrow">Skills by discipline</div>
-            <div id="discBars"></div>
-          </div>
-          <div>
-            <div class="eyebrow">Most used across my work</div>
-            <div class="chips" id="topSkills"></div>
-          </div>
-        </div>
-        <a class="btn-primary big" href="skill-graph.html">Explore the full skill graph <i class="bi bi-arrow-right"></i></a>
+      <p class="mh-lede reveal">Every technical skill I use, and where I used it. Click a dot, a role, or a project.</p>
+      <div class="sg-embed reveal" id="skill-graph">
+        <iframe id="sgFrame" src="skill-graph.html" title="Interactive skill graph"></iframe>
       </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="mh-band contact">
+    <div class="wrap contact-in reveal">
+      <h2 class="mh-h2">Get in touch</h2>
+      <p>Open to internships and research in robotics, software, and machine learning. The fastest way to reach me is email.</p>
+      <a class="mh-btn" id="mailBtn" href="mailto:vivora@ucsc.edu">Email me</a>
     </div>
   </section>
 </main>
 
 <footer id="footer">
-  <p>Thanks for visiting.</p>
   <div class="socials light" id="footSocials"></div>
   <small>© <span id="year"></span> Vivaan Vora</small>
 </footer>
@@ -171,8 +168,8 @@
   </div>
 </div>
 
-<script src="assets/js/data.js"></script>
-<script src="assets/js/main.js"></script>
-<script src="assets/js/motion.js"></script>
+<script src="assets/js/data.js?v=5"></script>
+<script src="assets/js/main.js?v=5"></script>
+<script src="assets/js/motion.js?v=5"></script>
 </body>
 </html>
