@@ -914,3 +914,15 @@ canvas.pcloud.on{opacity:1}
 @media (max-width:900px){.mh-hello{padding-bottom:190px!important}.pc-hero{height:210px}}
 .contact{padding-bottom:250px!important}
 .pc-contact{height:230px!important}
+/* timelines that draw */
+.vtl-fill{position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--blue),#2dd4bf);transform-origin:top;transform:scaleY(0);z-index:0;pointer-events:none}
+@media (max-width:600px){.vtl-fill{left:6px}}
+.vt-item.lit::before{background:var(--blue);box-shadow:0 0 0 6px rgba(20,184,166,.16)}
+.vt-item::after{transition:background .4s}
+.vt-item.lit::after{background:var(--blue)}
+/* tilt */
+.p-card.tilting,.vt-card.tilting{transition:transform .12s ease-out,box-shadow .3s,border-color .3s!important;will-change:transform}
+.p-card.tilting{box-shadow:0 22px 44px -18px rgba(15,46,51,.35)}
+/* stagger */
+.project-grid .reveal,.bento .reveal{transition-delay:var(--stg,0ms)}
+.mh-h2{font-variant-ligatures:none}

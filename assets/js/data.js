@@ -66,7 +66,7 @@ const EXPERIENCE = [
     ]
   },
   {
-    role: "Undergraduate Researcher", org: "AI Explainability and Accountability Lab @ UCSC", type: "club", where: "",
+    role: "Undergraduate Researcher", org: "AI Explainability and Accountability Lab at UCSC", type: "club", where: "",
     logo: "AI", start: "2026-06", end: null,
     summary: "Interpretability and reinforcement learning for autonomous-vehicle perception.",
     skills: ["Reinforcement Learning", "CARLA", "Interpretability", "LSTM", "Python"],
@@ -76,7 +76,7 @@ const EXPERIENCE = [
     ]
   },
   {
-    role: "Undergraduate Researcher", org: "Tech4Good Lab @ UCSC", type: "club", where: "",
+    role: "Undergraduate Researcher", org: "Tech4Good Lab at UCSC", type: "club", where: "",
     logo: "T4G", start: "2026-01", end: null,
     summary: "Multi-agent orchestration and retrieval for persistent chatbot memory.",
     skills: ["Multi-Agent Systems", "Gemini", "RAG Pipelines", "Python"],
@@ -86,7 +86,7 @@ const EXPERIENCE = [
     ]
   },
   {
-    role: "Robotics Engineering Team Member", org: "BananaBots @ UCSC", type: "club", where: "",
+    role: "Robotics Engineering Team Member", org: "BananaBots at UCSC", type: "club", where: "",
     logo: "BB", start: "2026-03", end: null,
     summary: "Wearable fall detection, plus a computer vision pipeline for the Tactile Maps project.",
     skills: ["Sensor Fusion", "IMU (Accel / Gyro)", "Computer Vision", "Random Forest", "scikit-learn", "Python", "Git / GitHub"],
@@ -98,7 +98,7 @@ const EXPERIENCE = [
     ]
   },
   {
-    role: "Computer Vision Team Member", org: "Rocket Team @ UCSC", type: "club", where: "",
+    role: "Computer Vision Team Member", org: "Rocket Team at UCSC", type: "club", where: "",
     logo: "RT", start: "2025-08", end: "2025-12",
     summary: "Real-time computer vision for tracking rocket flights on embedded hardware.",
     skills: ["Computer Vision", "Raspberry Pi", "TensorFlow", "scikit-learn", "Python"],
@@ -108,7 +108,7 @@ const EXPERIENCE = [
     ]
   },
   {
-    role: "VP of Operations", org: "Blueprint @ UCSC", type: "club", where: "",
+    role: "VP of Operations", org: "Blueprint at UCSC", type: "club", where: "",
     logo: "BP", start: "2026-01", end: null,
     summary: "Run operations for a student club that builds software for nonprofits.",
     skills: [],
@@ -120,7 +120,7 @@ const EXPERIENCE = [
 
 const LEADERSHIP = [
   {
-    role: "Fundraising Chair", org: "Project RISHI Chapter @ UCSC", logo: "PR", start: "2026-03", end: null,
+    role: "Fundraising Chair", org: "Project RISHI Chapter at UCSC", logo: "PR", start: "2026-03", end: null,
     summary: "Lead fundraising outreach to 30+ donors and track finances for rural development projects.",
     skills: []
   },
@@ -218,7 +218,7 @@ const PROJECTS = [
     ]
   },
   {
-    id: "fall", year: "2026", org: "BananaBots @ UCSC",
+    id: "fall", year: "2026", org: "BananaBots at UCSC",
     title: "Wearable Fall Detection",
     blurb: "Accelerometer and gyroscope fusion that classifies 6 activities and detects falls with 97% accuracy.",
     cover: "assets/img/projects/fall-cover.jpg",
@@ -231,7 +231,7 @@ const PROJECTS = [
     ]
   },
   {
-    id: "rocket", year: "2025", org: "Rocket Team @ UCSC",
+    id: "rocket", year: "2025", org: "Rocket Team at UCSC",
     title: "Rocket Flight Tracking",
     blurb: "A real-time computer vision pipeline on a Raspberry Pi that tracks rocket flights at 28 FPS over Wi-Fi.",
     cover: "assets/img/projects/rocket-cover.jpg",
@@ -247,14 +247,14 @@ const PROJECTS = [
 
 /* Interest areas: each lists the project ids and experience/leadership orgs that relate to it */
 const INTERESTS = [
-  { icon: "bi-robot", title: "Robotics & Controls", projects: ["pid", "ros2", "avoidance", "routix", "fall"], roles: ["KnowYi Technologies Inc", "BananaBots @ UCSC"] },
-  { icon: "bi-camera-video", title: "Computer Vision", projects: ["avoidance", "rocket"], roles: ["Rocket Team @ UCSC", "BananaBots @ UCSC"] },
-  { icon: "bi-diagram-3", title: "Reinforcement Learning", projects: ["routix"], roles: ["AI Explainability and Accountability Lab @ UCSC"] },
-  { icon: "bi-stars", title: "AI Agents & LLMs", projects: ["fixitlens"], roles: ["Tech4Good Lab @ UCSC", "AI Explainability and Accountability Lab @ UCSC"] },
-  { icon: "bi-heart-pulse", title: "Health & Assistive Tech", projects: ["fall"], roles: ["EZRE LLC", "BananaBots @ UCSC"] },
-  { icon: "bi-rocket-takeoff", title: "Aerospace", projects: ["rocket"], roles: ["Rocket Team @ UCSC"] },
+  { icon: "bi-robot", title: "Robotics & Controls", projects: ["pid", "ros2", "avoidance", "routix", "fall"], roles: ["KnowYi Technologies Inc", "BananaBots at UCSC"] },
+  { icon: "bi-camera-video", title: "Computer Vision", projects: ["avoidance", "rocket"], roles: ["Rocket Team at UCSC", "BananaBots at UCSC"] },
+  { icon: "bi-diagram-3", title: "Reinforcement Learning", projects: ["routix"], roles: ["AI Explainability and Accountability Lab at UCSC"] },
+  { icon: "bi-stars", title: "AI Agents & LLMs", projects: ["fixitlens"], roles: ["Tech4Good Lab at UCSC", "AI Explainability and Accountability Lab at UCSC"] },
+  { icon: "bi-heart-pulse", title: "Health & Assistive Tech", projects: ["fall"], roles: ["EZRE LLC", "BananaBots at UCSC"] },
+  { icon: "bi-rocket-takeoff", title: "Aerospace", projects: ["rocket"], roles: ["Rocket Team at UCSC"] },
   { icon: "bi-box", title: "CAD & Product Design", projects: ["cradle"], roles: [] },
-  { icon: "bi-people", title: "Community & Leadership", projects: [], roles: ["Blueprint @ UCSC", "Project RISHI Chapter @ UCSC", "Boy Scouts of America"] }
+  { icon: "bi-people", title: "Community & Leadership", projects: [], roles: ["Blueprint at UCSC", "Project RISHI Chapter at UCSC", "Boy Scouts of America"] }
 ];
 
 /* Skill → discipline. Disciplines and their colors are in DISCIPLINES. */
