@@ -17,6 +17,7 @@
   <script>try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
+<div id="preloader" aria-hidden="true"><span></span></div>
 <a class="skip" href="#main">Skip to content</a>
 
 <header id="header">
@@ -28,6 +29,7 @@
       <a href="#about" class="active">About</a>
       <a href="#education-sec">Education</a>
       <a href="#experience-sec">Experience</a>
+      <a href="#leadership-sec">Leadership</a>
       <a href="#projects">Projects</a>
       <a href="#skills">Skills</a>
       <a href="skill-graph.html">Skill Graph</a>
@@ -38,30 +40,30 @@
 <main id="main">
   <!-- HERO -->
   <section id="home" class="mh-hero">
-    <div class="mh-visual"><div class="hero-photo" id="heroPhoto"></div></div>
+    <div class="mh-visual"><div class="mh-par"><div class="hero-photo" id="heroPhoto"></div></div></div>
     <div class="mh-hello">
-      <h1>Hello, I'm <span id="firstName"></span>!</h1>
-      <p class="mh-sub">Robotics Engineering student at UC Santa Cruz</p>
-      <p class="rotator">I build <span class="rot-wrap"><span id="rotWord">robots</span></span></p>
-      <a class="mh-btn" href="#about">Discover more</a>
+      <h1 class="up" style="--d:.4s">Hello, I'm <span id="firstName"></span></h1>
+      <p class="mh-sub up" style="--d:.6s">Robotics Engineering student at UC Santa Cruz</p>
+      <p class="rotator up" style="--d:.75s">I build <span class="rot-wrap"><span id="rotWord">robots</span></span></p>
+      <a class="mh-btn up" style="--d:1s" href="#about">Discover more</a>
     </div>
   </section>
 
   <!-- ABOUT -->
   <section id="about" class="mh-band">
-    <div class="wrap mh-about">
-      <dl class="mh-info" id="infoCard"></dl>
-      <div class="mh-bio">
-        <div id="aboutText"></div>
+    <div class="wrap mh-about reveal">
+      <div class="mh-left">
+        <ul class="info-list" id="infoCard"></ul>
         <div class="socials" id="heroSocials"></div>
       </div>
+      <div class="mh-bio" id="aboutText"></div>
     </div>
   </section>
 
   <!-- EDUCATION -->
   <section id="education-sec" class="mh-band tint">
     <div class="wrap">
-      <h2 class="mh-h2">My Education</h2>
+      <h2 class="mh-h2 reveal">My Education</h2>
       <ol class="vtl" id="eduTL"></ol>
     </div>
   </section>
@@ -69,31 +71,39 @@
   <!-- EXPERIENCE -->
   <section id="experience-sec" class="mh-band">
     <div class="wrap">
-      <h2 class="mh-h2">My Experience</h2>
+      <h2 class="mh-h2 reveal">Professional Experience</h2>
       <ol class="vtl" id="expTL"></ol>
     </div>
   </section>
 
-  <!-- LEADERSHIP -->
-  <section id="leadership-sec" class="mh-band tint">
+  <!-- CLUBS & RESEARCH -->
+  <section id="clubs-sec" class="mh-band tint">
     <div class="wrap">
-      <h2 class="mh-h2">Leadership</h2>
+      <h2 class="mh-h2 reveal">Research &amp; Club Experience</h2>
+      <ol class="vtl" id="clubTL"></ol>
+    </div>
+  </section>
+
+  <!-- LEADERSHIP -->
+  <section id="leadership-sec" class="mh-band">
+    <div class="wrap">
+      <h2 class="mh-h2 reveal">Leadership</h2>
       <ol class="vtl" id="leadTL"></ol>
     </div>
   </section>
 
   <!-- PROJECTS -->
-  <section id="projects" class="mh-band">
+  <section id="projects" class="mh-band tint">
     <div class="wrap">
-      <h2 class="mh-h2">My Projects</h2>
+      <h2 class="mh-h2 reveal">My Projects</h2>
       <div class="project-grid" id="projectGrid"></div>
     </div>
   </section>
 
   <!-- LIVE DEMOS -->
-  <section id="motion" class="mh-band tint">
+  <section id="motion" class="mh-band">
     <div class="wrap">
-      <h2 class="mh-h2">Live Demos</h2>
+      <h2 class="mh-h2 reveal">Live Demos</h2>
       <div class="bento two">
         <article class="tile">
           <div class="tile-stage">
@@ -117,9 +127,9 @@
   </section>
 
   <!-- SKILLS -->
-  <section id="skills" class="mh-band">
+  <section id="skills" class="mh-band tint">
     <div class="wrap">
-      <h2 class="mh-h2">My Skills</h2>
+      <h2 class="mh-h2 reveal">My Skills</h2>
       <div class="skills-card panel-white">
         <div class="stats" id="skillStats"></div>
         <div class="skills-grid">

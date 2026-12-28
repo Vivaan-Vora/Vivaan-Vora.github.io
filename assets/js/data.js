@@ -9,7 +9,8 @@ const PROFILE = {
   first: "Vivaan",
   photo: "",               // e.g. "assets/img/headshot.jpg" — leave "" to show initials
   about: [
-    "Robotics Engineering student at UC Santa Cruz, working where hardware meets software: computer vision, controls, embedded systems, and machine learning."
+    "I'm a Robotics Engineering student at UC Santa Cruz, minoring in Technology and Information Management. I work where hardware meets software: computer vision, controls, embedded systems, and machine learning.",
+    "Outside of class I do undergraduate research in the AIEA Lab and the Tech4Good Lab, build robots with BananaBots, and work on computer vision for the Rocket Team. I'm also VP of Operations at Blueprint, Fundraising Chair for Project RISHI, and an Eagle Scout."
   ],
   chips: [
     { icon: "bi-geo-alt-fill", text: "Santa Cruz, CA" },

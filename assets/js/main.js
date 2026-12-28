@@ -270,27 +270,41 @@
   });
 
   /* ---------- vertical timelines (education, experience, leadership) ---------- */
-  const vCard = (id, title, meta, summary, points, skills, gkey) => `
-    <li class="vt-item"><article class="exp-card vt-card reveal" id="${id}">
+  const bar = '<span class="sep" aria-hidden="true"> | </span>';
+  const vCard = (id, title, meta, body, gkey) => `
+    <li class="vt-item"><article class="vt-card reveal" id="${id}">
       <h4>${esc(title)}</h4>
-      <p class="vt-meta">${meta.filter(Boolean).map(esc).join('<span aria-hidden="true">|</span>')}</p>
-      ${summary ? `<p class="vt-sum">${esc(summary)}</p>` : ""}
-      ${points && points.length ? `<ul class="exp-more">${points.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
-        <button class="see-more" aria-expanded="false">See more <i class="bi bi-chevron-down"></i></button>` : ""}
-      ${skills && skills.length ? `<div class="chips">${skills.map(s => chip(s)).join("")}</div>` : ""}
-      ${gkey ? `<a class="graph-link" href="skill-graph.html#item=${gkey}">See it in the skill graph <i class="bi bi-arrow-right"></i></a>` : ""}
+      <p class="vt-meta">${meta.filter(Boolean).map(m => `<span>${esc(m)}</span>`).join(bar)}</p>
+      ${body}
+      ${gkey ? `<a class="graph-link" href="skill-graph.html#item=${gkey}">See the skills in the graph <i class="bi bi-arrow-right"></i></a>` : ""}
     </article></li>`;
+  const bullets = pts => pts && pts.length ? `<ul class="vt-pts">${pts.slice(0, 3).map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
   if ($("#eduTL")) {
     const e = EDUCATION[0];
-    set("#eduTL", vCard("edu-0", e.school, [e.degree, e.dates], e.notes.join(" · "), [], [], "") .replace("</article>", `<p class="vt-course"><b>Relevant coursework:</b> ${e.coursework.map(esc).join(", ")}</p></article>`));
-    const byStart = (a, b) => (b[0].start > a[0].start ? 1 : -1);
-    set("#expTL", EXPERIENCE.map((e, i) => [e, i]).sort(byStart).map(([e, i]) =>
-      vCard(`exp-${i}`, e.org, [e.role, e.where, range(e)], e.summary, e.points, e.skills, `exp-${i}`)).join(""));
-    set("#leadTL", LEADERSHIP.map((e, i) => vCard(`lead-${i}`, e.org, [e.role, range(e)], e.summary, [], e.skills, e.skills.length ? `lead-${i}` : "")).join(""));
-    const ed = EDUCATION[0];
-    set("#infoCard", [["Name", PROFILE.name], ["School", ed.school.replace("University of California, ", "UC ")], ["Major", "Robotics Engineering"],
-      ["Minor", (ed.notes[0] || "").replace(/^Minor in /, "")], ["Based in", "Santa Cruz, CA"], ["Graduation", ed.dates.replace(/^Expected /, "")]]
-      .filter(r => r[1]).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join(""));
+    set("#eduTL", vCard("edu-0", e.school, ["Bachelor of Science", e.dates], `
+      <p class="vt-line"><b>Major:</b> Robotics Engineering${bar}<b>Minor:</b> ${esc((e.notes[0] || "").replace(/^Minor in /, ""))}</p>
+      <p class="vt-line"><b>Relevant coursework:</b> ${e.coursework.map(esc).join(", ")}</p>`, ""));
+    const rows = EXPERIENCE.map((e, i) => [e, i]).sort((a, b) => (b[0].start > a[0].start ? 1 : -1));
+    const exp = type => rows.filter(([e]) => e.type === type).map(([e, i]) =>
+      vCard(`exp-${i}`, e.org, [e.role, e.where, range(e)], bullets(e.points), `exp-${i}`)).join("");
+    set("#expTL", exp("work"));
+    set("#clubTL", exp("club"));
+    set("#leadTL", LEADERSHIP.map((e, i) => vCard(`lead-${i}`, e.org, [e.role, range(e)],
+      `<p class="vt-line">${esc(e.summary)}</p>`, e.skills.length ? `lead-${i}` : "")).join(""));
+    set("#infoCard", [["Name", PROFILE.name], ["School", e.school]]
+      .map(([k, v]) => `<li><strong>${k}:</strong> <span>${esc(v)}</span></li>`).join(""));
+  }
+
+  /* ---------- page load + parallax ---------- */
+  window.addEventListener("load", () => document.documentElement.classList.add("loaded"));
+  setTimeout(() => document.documentElement.classList.add("loaded"), 2500);
+  const par = $(".mh-par");
+  if (par && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let tk = false;
+    addEventListener("scroll", () => {
+      if (tk) return; tk = true;
+      requestAnimationFrame(() => { const y = Math.min(scrollY, innerHeight); par.style.transform = `translate3d(0,${y * .28}px,0)`; tk = false; });
+    }, { passive: true });
   }
 
   /* ---------- light / dark ---------- */

@@ -76,8 +76,9 @@
     const M = 1, m = .25, l = .5, g = 9.81, dt = 1 / 240, K = { p: 55, i: 6, d: 9, x: 2.2, v: 3.6 };
     let x = 0, xd = 0, th = .14, thd = 0, I = 0, t = 0, F = 0, nextPush = 3, pushDir = 1, flash = 0;
     const hist = [];
+    let pushAnim = 0, pushSide = 1;
     const step = () => {
-      if (t >= nextPush) { thd += pushDir * 1.1; pushDir *= -1; nextPush += 4; flash = 1; }
+      if (t >= nextPush) { thd += pushDir * 1.1; pushSide = pushDir; pushAnim = 1; pushDir *= -1; nextPush += 4; flash = 1; }
       I = Math.max(-.5, Math.min(.5, I + th * dt));
       F = Math.max(-40, Math.min(40, K.p * th + K.i * I + K.d * thd + K.x * x + K.v * xd));
       const s = Math.sin(th), c = Math.cos(th), tot = M + m, tmp = (F + m * l * thd * thd * s) / tot;
@@ -85,46 +86,123 @@
       xd += xdd * dt; x += xd * dt; thd += thdd * dt; th += thd * dt; t += dt;
       if (Math.abs(th) > 1.2) { x = 0; xd = 0; th = .14; thd = 0; I = 0; }
     };
-    const teal = "#2dd4bf", dim = "rgba(255,255,255,.14)", txt = "rgba(255,255,255,.6)";
+    const teal = "#2dd4bf", amber = "#f5a524", txt = "rgba(226,244,240,.62)";
+    const trail = [];
     const draw = () => {
       ctx.clearRect(0, 0, W, H);
-      const scale = 150, cx = W / 2 + x * scale, groundY = 205;
-      // grid
-      ctx.strokeStyle = "rgba(255,255,255,.05)"; ctx.lineWidth = 1;
-      for (let gx = ((-x * scale) % 40 + 40) % 40; gx < W; gx += 40) { ctx.beginPath(); ctx.moveTo(gx, 20); ctx.lineTo(gx, groundY); ctx.stroke(); }
-      // track
-      ctx.strokeStyle = dim; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(20, groundY + 14); ctx.lineTo(W - 20, groundY + 14); ctx.stroke();
-      // force arrow
-      const fa = F * 2.2;
-      if (Math.abs(fa) > 2) { ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(cx, groundY); ctx.lineTo(cx + fa, groundY); ctx.stroke();
-        ctx.fillStyle = "#f59e0b"; ctx.beginPath(); ctx.moveTo(cx + fa + Math.sign(fa) * 7, groundY); ctx.lineTo(cx + fa, groundY - 5); ctx.lineTo(cx + fa, groundY + 5); ctx.fill(); }
-      // cart
-      ctx.fillStyle = "#e6f4f1"; ctx.beginPath(); ctx.roundRect(cx - 34, groundY - 12, 68, 24, 6); ctx.fill();
-      ctx.fillStyle = "#0f2e33"; [cx - 20, cx + 20].forEach(wx => { ctx.beginPath(); ctx.arc(wx, groundY + 12, 5, 0, 7); ctx.fill(); });
+      const scale = 150, groundY = 222, cx = W / 2 + x * scale, wheelR = 9;
+      // backdrop: soft spotlight behind the rig
+      const bg = ctx.createRadialGradient(W / 2, groundY - 70, 10, W / 2, groundY - 70, 300);
+      bg.addColorStop(0, "rgba(45,212,191,.10)"); bg.addColorStop(1, "rgba(45,212,191,0)");
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+      // floor in perspective, lines scroll with the cart
+      ctx.save(); ctx.beginPath(); ctx.rect(0, groundY + 22, W, 34); ctx.clip();
+      const fl = ctx.createLinearGradient(0, groundY + 22, 0, groundY + 56);
+      fl.addColorStop(0, "rgba(255,255,255,.06)"); fl.addColorStop(1, "rgba(255,255,255,0)");
+      ctx.fillStyle = fl; ctx.fillRect(0, groundY + 22, W, 34);
+      ctx.strokeStyle = "rgba(255,255,255,.07)"; ctx.lineWidth = 1;
+      const off = ((-x * scale) % 36 + 36) % 36;
+      for (let gx = off - 36 * 4; gx < W + 36 * 4; gx += 36) {
+        const dx = gx - W / 2; ctx.beginPath(); ctx.moveTo(gx, groundY + 22); ctx.lineTo(W / 2 + dx * 1.6, groundY + 56); ctx.stroke();
+      }
+      ctx.restore();
+      // rail with end stops
+      const rg = ctx.createLinearGradient(0, groundY + 17, 0, groundY + 25);
+      rg.addColorStop(0, "#5f7a77"); rg.addColorStop(1, "#253b3a");
+      ctx.fillStyle = rg; ctx.beginPath(); ctx.roundRect(28, groundY + 18, W - 56, 6, 3); ctx.fill();
+      ctx.fillStyle = "#7f9895"; [[24, 1], [W - 32, -1]].forEach(([sx]) => { ctx.beginPath(); ctx.roundRect(sx, groundY + 8, 8, 20, 2); ctx.fill(); });
+      // setpoint guide
+      ctx.setLineDash([3, 6]); ctx.strokeStyle = "rgba(45,212,191,.22)"; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(cx, groundY - 8); ctx.lineTo(cx, groundY - 182); ctx.stroke(); ctx.setLineDash([]);
+      // control force arrow under the cart
+      const fa = Math.max(-90, Math.min(90, F * 2.4));
+      if (Math.abs(fa) > 3) {
+        const ay = groundY + 40, ag = ctx.createLinearGradient(cx, 0, cx + fa, 0);
+        ag.addColorStop(0, "rgba(245,165,36,0)"); ag.addColorStop(1, amber);
+        ctx.strokeStyle = ag; ctx.lineWidth = 3; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(cx, ay); ctx.lineTo(cx + fa, ay); ctx.stroke();
+        ctx.fillStyle = amber; const sg = Math.sign(fa);
+        ctx.beginPath(); ctx.moveTo(cx + fa + sg * 8, ay); ctx.lineTo(cx + fa - sg, ay - 5); ctx.lineTo(cx + fa - sg, ay + 5); ctx.fill();
+      }
+      // pole geometry
+      const L = 128, hx = cx, hy = groundY - 16, px = hx + L * Math.sin(th), py = hy - L * Math.cos(th);
+      trail.push([px, py]); if (trail.length > 14) trail.shift();
+      // motion trail of the pole tip
+      trail.forEach(([tx, ty], k) => {
+        const a = (k + 1) / trail.length;
+        ctx.strokeStyle = `rgba(45,212,191,${a * .09})`; ctx.lineWidth = 5; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(tx, ty); ctx.stroke();
+      });
+      // cart shadow
+      ctx.fillStyle = "rgba(0,0,0,.35)"; ctx.beginPath(); ctx.ellipse(cx, groundY + 28, 44, 4, 0, 0, 7); ctx.fill();
+      // wheels (spin with travel)
+      const rot = (x * scale) / wheelR;
+      [cx - 24, cx + 24].forEach(wx => {
+        const wy = groundY + 9;
+        ctx.fillStyle = "#0b1a1a"; ctx.beginPath(); ctx.arc(wx, wy, wheelR, 0, 7); ctx.fill();
+        ctx.strokeStyle = "#9fb7b3"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(wx, wy, wheelR - 1, 0, 7); ctx.stroke();
+        ctx.lineWidth = 1.5;
+        for (let k = 0; k < 3; k++) { const a = rot + k * 2.094; ctx.beginPath(); ctx.moveTo(wx, wy); ctx.lineTo(wx + Math.cos(a) * (wheelR - 2), wy + Math.sin(a) * (wheelR - 2)); ctx.stroke(); }
+        ctx.fillStyle = "#9fb7b3"; ctx.beginPath(); ctx.arc(wx, wy, 2, 0, 7); ctx.fill();
+      });
+      // cart body
+      const cb = ctx.createLinearGradient(0, groundY - 22, 0, groundY + 6);
+      cb.addColorStop(0, "#f2fbf9"); cb.addColorStop(1, "#b9d3ce");
+      ctx.fillStyle = cb; ctx.beginPath(); ctx.roundRect(cx - 40, groundY - 22, 80, 26, 7); ctx.fill();
+      ctx.fillStyle = "#0f2e33"; ctx.fillRect(cx - 30, groundY - 8, 60, 2);
+      ctx.fillStyle = Math.abs(F) > 6 ? amber : teal; ctx.beginPath(); ctx.arc(cx + 30, groundY - 14, 2.5, 0, 7); ctx.fill();
       // pole
-      const L = 150, px = cx + L * Math.sin(th), py = groundY - L * Math.cos(th);
-      ctx.strokeStyle = flash > 0 ? `rgba(245,158,11,${.4 + flash * .6})` : teal; ctx.lineWidth = 6; ctx.lineCap = "round";
-      ctx.beginPath(); ctx.moveTo(cx, groundY - 6); ctx.lineTo(px, py); ctx.stroke();
-      ctx.fillStyle = teal; ctx.beginPath(); ctx.arc(px, py, 11, 0, 7); ctx.fill();
-      ctx.fillStyle = "#0f2e33"; ctx.beginPath(); ctx.arc(cx, groundY - 6, 4, 0, 7); ctx.fill();
-      // angle trace
-      const top = 250, hgt = 70;
-      ctx.strokeStyle = "rgba(255,255,255,.08)"; ctx.beginPath(); ctx.moveTo(20, top + hgt / 2); ctx.lineTo(W - 20, top + hgt / 2); ctx.stroke();
-      ctx.strokeStyle = teal; ctx.lineWidth = 2; ctx.beginPath();
-      hist.forEach((v, i2) => { const hx = 20 + i2 * (W - 40) / 240, hy = top + hgt / 2 - Math.max(-1, Math.min(1, v / .15)) * hgt / 2; i2 ? ctx.lineTo(hx, hy) : ctx.moveTo(hx, hy); });
-      ctx.stroke();
+      const pg = ctx.createLinearGradient(hx, hy, px, py);
+      pg.addColorStop(0, "#14b8a6"); pg.addColorStop(1, flash > 0 ? amber : teal);
+      ctx.strokeStyle = pg; ctx.lineWidth = 7; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(px, py); ctx.stroke();
+      // bob with glow
+      const gl = ctx.createRadialGradient(px, py, 2, px, py, 30);
+      gl.addColorStop(0, flash > 0 ? `rgba(245,165,36,${.35 + flash * .3})` : "rgba(45,212,191,.35)"); gl.addColorStop(1, "rgba(45,212,191,0)");
+      ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(px, py, 30, 0, 7); ctx.fill();
+      ctx.fillStyle = flash > 0 ? amber : teal; ctx.beginPath(); ctx.arc(px, py, 12, 0, 7); ctx.fill();
+      ctx.fillStyle = "rgba(255,255,255,.55)"; ctx.beginPath(); ctx.arc(px - 4, py - 4, 3.5, 0, 7); ctx.fill();
+      // hinge
+      ctx.fillStyle = "#0f2e33"; ctx.beginPath(); ctx.arc(hx, hy, 6, 0, 7); ctx.fill();
+      ctx.fillStyle = "#cfe6e2"; ctx.beginPath(); ctx.arc(hx, hy, 2.5, 0, 7); ctx.fill();
+      // angle arc
+      if (Math.abs(th) > .01) {
+        ctx.strokeStyle = "rgba(245,165,36,.7)"; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(hx, hy, 42, -Math.PI / 2, -Math.PI / 2 + th, th < 0); ctx.stroke();
+      }
+      // the push: an impulse that slams into the bob
+      if (pushAnim > 0) {
+        const k = 1 - pushAnim, sx = px - pushSide * (70 - k * 52);
+        ctx.strokeStyle = `rgba(245,165,36,${pushAnim})`; ctx.lineWidth = 2.5;
+        for (let r = 0; r < 3; r++) { ctx.beginPath(); ctx.arc(sx - pushSide * r * 9, py, 8 + r * 5, pushSide > 0 ? -.9 : Math.PI - .9, pushSide > 0 ? .9 : Math.PI + .9); ctx.stroke(); }
+      }
+      // angle trace with filled area
+      const top = 278, hgt = 50, x0 = 22, x1 = W - 22, mid = top + hgt / 2;
+      ctx.fillStyle = "rgba(255,255,255,.03)"; ctx.beginPath(); ctx.roundRect(x0 - 6, top - 6, x1 - x0 + 12, hgt + 12, 8); ctx.fill();
+      ctx.strokeStyle = "rgba(255,255,255,.10)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x0, mid); ctx.lineTo(x1, mid); ctx.stroke();
+      if (hist.length > 1) {
+        const pt = i2 => [x0 + i2 * (x1 - x0) / 240, mid - Math.max(-1, Math.min(1, hist[i2] / .15)) * hgt / 2];
+        const ar = ctx.createLinearGradient(0, top, 0, top + hgt);
+        ar.addColorStop(0, "rgba(45,212,191,.28)"); ar.addColorStop(.5, "rgba(45,212,191,.02)"); ar.addColorStop(1, "rgba(45,212,191,.28)");
+        ctx.fillStyle = ar; ctx.beginPath(); ctx.moveTo(x0, mid);
+        hist.forEach((_, i2) => ctx.lineTo(...pt(i2))); ctx.lineTo(pt(hist.length - 1)[0], mid); ctx.fill();
+        ctx.strokeStyle = teal; ctx.lineWidth = 2; ctx.lineJoin = "round"; ctx.beginPath();
+        hist.forEach((_, i2) => { const [a, b] = pt(i2); i2 ? ctx.lineTo(a, b) : ctx.moveTo(a, b); }); ctx.stroke();
+        const [lx, ly] = pt(hist.length - 1); ctx.fillStyle = teal; ctx.beginPath(); ctx.arc(lx, ly, 3, 0, 7); ctx.fill();
+      }
+      // HUD
       ctx.fillStyle = txt; ctx.font = "500 12px 'JetBrains Mono', monospace";
-      ctx.fillText(`θ ${(th * 57.2958).toFixed(1).padStart(5)}°`, 22, 36);
-      ctx.fillText(`F ${F.toFixed(1).padStart(5)} N`, 22, 54);
-      ctx.fillText("angle θ(t)", 22, top - 6);
-      if (flash > 0) { ctx.fillStyle = `rgba(245,158,11,${flash})`; ctx.fillText("disturbance!", W - 120, 36); }
+      ctx.fillText(`θ ${(th * 57.2958).toFixed(1).padStart(5)}°`, 22, 30);
+      ctx.fillText(`F ${F.toFixed(1).padStart(5)} N`, 22, 48);
+      ctx.fillText("angle θ(t)", x0, top - 12);
+      if (flash > 0) { ctx.fillStyle = `rgba(245,165,36,${flash})`; ctx.font = "600 12px 'JetBrains Mono', monospace"; ctx.fillText("PUSH", 22, 66); }
     };
     let last = 0, raf = 0, on = false, acc = 0;
     const frame = ts => {
       if (!on) return;
       const el = last ? Math.min(.05, (ts - last) / 1000) : 0; last = ts; acc += el;
       while (acc >= dt) { step(); acc -= dt; }
-      flash = Math.max(0, flash - el * 1.2);
+      flash = Math.max(0, flash - el * 1.2); pushAnim = Math.max(0, pushAnim - el * 2.2);
       hist.push(th); if (hist.length > 240) hist.shift();
       draw(); raf = requestAnimationFrame(frame);
     };

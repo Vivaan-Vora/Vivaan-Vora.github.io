@@ -795,3 +795,47 @@ main > section.wrap + section.wrap{padding-top:0}
   .mh-info div{grid-template-columns:96px 1fr}
 }
 .mh-visual .hero-photo{padding:0;background:none;box-shadow:none;border-radius:0}
+
+/* ===== v4: closer to a classic personal site ===== */
+/* loader */
+#preloader{position:fixed;inset:0;z-index:9999;background:var(--page);display:grid;place-items:center;transition:opacity .8s ease,visibility .8s}
+#preloader span{width:38px;height:38px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--blue);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loaded #preloader{opacity:0;visibility:hidden}
+/* hero entrance, staggered */
+.up{opacity:0;transform:translateY(40px)}
+.loaded .up{animation:fadeUp 1s cubic-bezier(.2,.7,.2,1) var(--d,0s) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.mh-par{width:100%;display:grid;place-items:center;will-change:transform}
+.mh-hello h1 span{color:var(--blue)}
+/* scroll reveal: slower, longer travel */
+.mh-band .reveal{transform:translateY(46px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.mh-band .reveal.in{transform:none}
+/* about: name + school, links under, description on the right */
+.mh-about{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:56px;align-items:start}
+.info-list{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:18px}
+.info-list li{font-size:17px;line-height:1.5;color:var(--body)}
+.info-list strong{display:block;font:600 13px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--heading);margin-bottom:2px}
+.info-list span{color:var(--body)}
+.mh-bio p{font-size:18px!important;line-height:1.75!important;color:var(--body)!important;margin:0 0 20px!important}
+.mh-bio p:last-child{margin-bottom:0!important}
+/* timeline cards */
+.vt-card{border-radius:4px;padding:28px 30px;transition:border-color .3s,box-shadow .3s,transform .3s}
+.vt-card:hover{border-color:var(--blue)!important;box-shadow:0 12px 32px -18px rgba(11,116,104,.45)}
+.vt-meta{font-style:italic;display:block;margin-top:8px}
+.vt-meta .sep{color:var(--muted);opacity:.6;font-style:normal}
+.vt-line{margin:14px 0 0;color:var(--body);font-size:16px;line-height:1.65}
+.vt-line b{color:var(--heading)}
+.vt-line .sep{color:var(--muted);opacity:.6}
+.vt-pts{margin:14px 0 0;padding-left:20px;color:var(--body);font-size:15.5px;line-height:1.65}
+.vt-pts li{margin-bottom:6px}
+.vt-pts li::marker{color:var(--blue)}
+.vt-card .graph-link{display:inline-flex;gap:6px;margin-top:14px;font-size:14px;font-weight:600;color:var(--blue);text-decoration:none}
+.vt-item::before{transition:background .3s,transform .3s}
+.vt-item:hover::before{background:var(--blue);transform:scale(1.15)}
+@media (max-width:900px){.mh-about{grid-template-columns:1fr;gap:28px}}
+@media (prefers-reduced-motion:reduce){.up,.loaded .up{opacity:1;transform:none;animation:none}.mh-band .reveal{transform:none}#preloader{display:none}}
+.vt-meta span{color:var(--muted)}
+.vt-meta .sep{color:var(--line);opacity:1}
+.bento.two .tile-stage{height:auto!important;min-height:0!important;aspect-ratio:520/340}
+.bento.two .tile-stage.term{aspect-ratio:auto}
