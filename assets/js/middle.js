@@ -1,4 +1,4 @@
-/* Motion for the middle of the page: timelines that draw, headings that decode,
+/* Motion for the middle of the page: timelines that draw,
    project cards that tilt, and staggered card entrances. All of it stops for
    reduced motion. */
 (() => {
@@ -22,30 +22,6 @@
     let tk = false;
     addEventListener("scroll", () => { if (tk) return; tk = true; requestAnimationFrame(() => { paintTL(); tk = false; }); }, { passive: true });
     addEventListener("resize", paintTL); paintTL();
-  }
-
-  /* ---- 2. section headings decode from symbols into words ---- */
-  const GLYPHS = "01<>/\\_#=+*[]{}";
-  const decode = el => {
-    if (el.dataset.decoded) return; el.dataset.decoded = "1";
-    const text = el.textContent, n = text.length, t0 = performance.now(), dur = 380 + n * 34;
-    el.setAttribute("aria-label", text);
-    const step = now => {
-      const k = Math.min(1, (now - t0) / dur);
-      let out = "";
-      for (let i = 0; i < n; i++) {
-        const c = text[i];
-        if (c === " " || i / n < k * 1.15 - .15) out += c;
-        else out += GLYPHS[(Math.random() * GLYPHS.length) | 0];
-      }
-      el.textContent = k < 1 ? out : text;
-      if (k < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  };
-  if (!RM) {
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { decode(e.target); io.unobserve(e.target); } }), { threshold: .6 });
-    $$(".mh-h2").forEach(h => { h.style.minWidth = h.offsetWidth ? "" : ""; io.observe(h); });
   }
 
   /* ---- 3. project cards tilt toward the cursor ---- */
