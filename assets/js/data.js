@@ -9,8 +9,9 @@ const PROFILE = {
   first: "Vivaan",
   photo: "",               // e.g. "assets/img/headshot.jpg" — leave "" to show initials
   about: [
-    "I'm a Robotics Engineering student at UC Santa Cruz, graduating in 2028 with a minor in Technology and Information Management. I'm comfortable coding in Python, C, C++, Java, and TypeScript, and I build with ROS2, PyTorch, OpenCV, and embedded boards like the Raspberry Pi and STM32. Outside of classes I do research at the AI Explainability and Accountability Lab and the Tech4Good Lab, build assistive tech with BananaBots, and work on flight tracking for Rocket Team. I've also interned as a software engineer at EZRE, building accessible payment features for blind and low-vision users.",
-    "I'm also VP of Operations for Blueprint, which builds free software for nonprofits, Fundraising Chair for Project RISHI, and an Eagle Scout. In the moments I'm free, I'm usually taking photos, drawing, or designing something, or playing basketball, table tennis, or badminton."
+    "I'm a Robotics Engineering student at UC Santa Cruz, class of 2028, minoring in Technology and Information Management. I like the point where code meets the physical world: getting a camera to understand what it sees, a controller to keep something balanced, or a robot to find its way through a space.",
+    "Right now that means research at the AI Explainability and Accountability Lab and the Tech4Good Lab, assistive tech with BananaBots, and real-time flight tracking for Rocket Team. Last summer I interned as a software engineer at EZRE, building accessible payment features for blind and low-vision users. Most of my work is in Python and C++, with ROS2, PyTorch, and OpenCV, on boards like the Raspberry Pi and STM32.",
+    "Outside of engineering, I'm VP of Operations for Blueprint, which builds free software for nonprofits, and Fundraising Chair for Project RISHI. I'm also an Eagle Scout. When I'm not building something, I'm usually behind a camera, drawing, or designing, or on a court playing basketball, table tennis, or badminton."
   ],
   chips: [
     { icon: "bi-geo-alt-fill", text: "Santa Cruz, CA" },
