@@ -60,6 +60,17 @@
     }
   }
 
+  /* ---------- the robot mascot: peeks up, blinks, waves when a message is sent ---------- */
+  const bot = $("#bot");
+  if (bot) {
+    new IntersectionObserver(es => es.forEach(e => bot.classList.toggle("up", e.isIntersecting)), { threshold: .4 }).observe(document.getElementById("footer"));
+    bot.addEventListener("click", () => { bot.classList.remove("wave"); void bot.offsetWidth; bot.classList.add("wave"); });
+    document.addEventListener("cf:sent", () => { bot.classList.add("wave", "happy"); setTimeout(() => bot.classList.remove("happy"), 4000); });
+    bot.addEventListener("animationend", e => { if (e.animationName === "botWave") bot.classList.remove("wave"); });
+    bot.removeAttribute("aria-hidden"); bot.setAttribute("role", "button"); bot.setAttribute("aria-label", "Robot mascot, click to make it wave"); bot.tabIndex = 0;
+    bot.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); bot.click(); } });
+  }
+
   /* ---------- tsParticles: confetti when a message is sent ---------- */
   document.addEventListener("cf:sent", e => {
     if (RM || typeof window.confetti !== "function") return;

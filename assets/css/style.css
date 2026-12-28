@@ -1026,3 +1026,29 @@ html.lenis,html.lenis body{height:auto}
 .lenis.lenis-stopped{overflow:hidden}
 #geo .gt{will-change:transform}
 .marquee .mq-row.rev{display:flex}
+/* robot mascot, peeking from the corner */
+.bot{position:absolute;right:max(24px,calc((100vw - 1140px)/2));bottom:0;width:150px;height:150px;z-index:2;cursor:pointer;transform:translateY(70%);transition:transform .7s cubic-bezier(.3,1.5,.5,1);outline-offset:4px}
+.bot.up{transform:translateY(22%)}
+.bot:hover,.bot:focus-visible{transform:translateY(10%)}
+.bot svg{overflow:visible;display:block}
+.bot-eyes{transform-origin:100px 96px;animation:blink 4.6s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.bot-happy{opacity:0}
+.bot.happy .bot-eyes{opacity:0}.bot.happy .bot-happy{opacity:1}
+.bot-arm{transform-origin:157px 132px}
+.bot.wave .bot-arm{animation:botWave 1.2s ease-in-out}
+@keyframes botWave{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(-28deg)}40%,80%{transform:rotate(10deg)}}
+.bot-bulb{animation:bulb 2.4s ease-in-out infinite}
+@keyframes bulb{50%{fill:#e8743b}}
+:root[data-theme="dark"] .bot rect,:root[data-theme="dark"] .bot .bot-arm rect{fill:#e2f4f0}
+:root[data-theme="dark"] .bot line{stroke:#e2f4f0}
+:root[data-theme="dark"] .bot-eyes ellipse,:root[data-theme="dark"] .bot-arm circle,:root[data-theme="dark"] .bot-bulb{fill:#0b7468}
+:root[data-theme="dark"] .bot-happy{stroke:#0b7468}
+@media (max-width:600px){.bot{width:104px;height:104px;right:16px}}
+@media (prefers-reduced-motion:reduce){.bot,.bot-eyes,.bot-bulb,.bot.wave .bot-arm{animation:none;transition:none}}
+#footer{position:relative}
+.bot-perch{position:absolute;left:0;right:0;bottom:100%;height:150px;overflow:hidden;pointer-events:none}
+.bot-perch .bot{pointer-events:auto;bottom:0;transform:translateY(100%)}
+.bot-perch .bot.up{transform:translateY(8%)}
+.bot-perch .bot:hover,.bot-perch .bot:focus-visible{transform:translateY(0)}
+@media (max-width:600px){.bot-perch{height:104px}}

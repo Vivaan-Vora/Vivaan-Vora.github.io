@@ -10,8 +10,8 @@ const PROFILE = {
   photo: "",               // e.g. "assets/img/headshot.jpg" — leave "" to show initials
   about: [
     "I'm a Robotics Engineering student at UC Santa Cruz, class of 2028, minoring in Technology and Information Management. I like the point where code meets the physical world: getting a camera to understand what it sees, a controller to keep something balanced, or a robot to find its way through a space.",
-    "Right now that means research at the AI Explainability and Accountability Lab and the Tech4Good Lab, assistive tech with BananaBots, and real-time flight tracking for Rocket Team. Last summer I interned as a software engineer at EZRE, building accessible payment features for blind and low-vision users. Most of my work is in Python and C++, with ROS2, PyTorch, and OpenCV, on boards like the Raspberry Pi and STM32.",
-    "Outside of engineering, I'm VP of Operations for Blueprint, which builds free software for nonprofits, and Fundraising Chair for Project RISHI. I'm also an Eagle Scout. When I'm not building something, I'm usually behind a camera, drawing, or designing, or on a court playing basketball, table tennis, or badminton."
+    "Right now I do research in AI explainability and build assistive tech and flight-tracking systems with student teams at UCSC. Last summer I interned as a software engineer at EZRE, building accessible payment features for blind and low-vision users.",
+    "Outside of engineering, you'll usually find me on a court playing basketball, table tennis, or badminton. I also have a creative side: I love photography, art, drawing, and design."
   ],
   chips: [
     { icon: "bi-geo-alt-fill", text: "Santa Cruz, CA" },
