@@ -7,7 +7,13 @@
   --sans:"Geist",ui-sans-serif,system-ui,sans-serif; --mono:"Geist Mono",ui-monospace,monospace;
   color-scheme:light dark;
 }
-@media (prefers-color-scheme:dark){:root{
+:root[data-theme="dark"]{
+  --bg:#0d0d0f; --surface:#151518; --sunk:#111113;
+  --ink:#f2f2f3; --ink-2:#b4b4bb; --ink-3:#8c8c95; --line:#26262b;
+  --accent:#fb923c; --accent-fill:#f97316; --tint:#24170e;
+color-scheme:dark}
+:root[data-theme="light"]{color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0d0d0f; --surface:#151518; --sunk:#111113;
   --ink:#f2f2f3; --ink-2:#b4b4bb; --ink-3:#8c8c95; --line:#26262b;
   --accent:#fb923c; --accent-fill:#f97316; --tint:#24170e;
@@ -183,3 +189,9 @@ summary:hover{color:var(--accent)}
   .modal .close{margin:-12px -10px 0 0}
   .modal h2{font-size:25px}
 }
+
+/* ---------- theme toggle ---------- */
+.theme-btn{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0;border:0;background:none;color:var(--ink-2);font:500 14px var(--sans);cursor:pointer;transition:color .2s}
+.theme-btn:hover{color:var(--accent)}
+.theme-btn .ic{transition:transform .5s var(--ease)}
+.theme-btn:hover .ic{transform:rotate(-20deg)}

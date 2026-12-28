@@ -18,6 +18,8 @@
     linkedin: svg('<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/>'),
     pause: svg('<path d="M9 6v12M15 6v12"/>'),
     play: svg('<path d="M8 5.5v13l10-6.5z"/>'),
+    sun: svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),
+    moon: svg('<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'),
     close: svg('<path d="M6 6l12 12M18 6 6 18"/>'),
     plus: svg('<path d="M12 5v14M5 12h14"/>')
   };
@@ -34,6 +36,24 @@
     [L.github, IC.github, "GitHub"]
   ].map(([h, i, t]) => `<li><a href="${esc(h)}"${h.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${i}<span>${t}</span></a></li>`).join(""));
   set("#year", new Date().getFullYear());
+
+  /* ---------- light / dark toggle ---------- */
+  const root = document.documentElement, sysDark = matchMedia("(prefers-color-scheme: dark)");
+  const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : sysDark.matches;
+  $("#socials").insertAdjacentHTML("beforeend", '<li><button class="theme-btn" id="themeBtn" type="button"></button></li>');
+  const themeBtn = $("#themeBtn");
+  const paintBtn = () => {
+    const d = isDark();
+    themeBtn.innerHTML = `${d ? IC.sun : IC.moon}<span>${d ? "Light mode" : "Dark mode"}</span>`;
+    themeBtn.setAttribute("aria-label", d ? "Switch to light mode" : "Switch to dark mode");
+  };
+  themeBtn.addEventListener("click", () => {
+    root.dataset.theme = isDark() ? "light" : "dark";
+    try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+    paintBtn(); document.dispatchEvent(new Event("themechange"));
+  });
+  sysDark.addEventListener("change", paintBtn);
+  paintBtn();
 
   /* ---------- about ---------- */
   set("#aboutText", PROFILE.about.map(p => `<p>${esc(p)}</p>`).join(""));
@@ -149,7 +169,10 @@
     const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
     let C = {};
     const readColors = () => (C = { ink: css("--ink"), mute: css("--ink-3"), line: css("--line"), acc: css("--accent-fill"), bg: css("--surface") });
-    readColors(); matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { readColors(); draw(); });
+    readColors();
+    const recolor = () => { readColors(); draw(); };
+    matchMedia("(prefers-color-scheme: dark)").addEventListener("change", recolor);
+    document.addEventListener("themechange", recolor);
     const M = 1, mp = .25, l = .5, g = 9.81, dt = 1 / 240, K = { p: 55, i: 6, d: 9, x: 2.2, v: 3.6 };
     let x = 0, xd = 0, th = .14, thd = 0, I = 0, t = 0, F = 0, nextPush = 3, pushDir = 1, flash = 0;
     const hist = [];
