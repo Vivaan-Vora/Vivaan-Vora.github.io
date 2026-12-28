@@ -71,7 +71,7 @@
   if (bot) {
     // rise and sink with the scroll itself, so it moves at the same pace both ways
     const foot = document.getElementById("footer"), perch = bot.parentElement;
-    let ticking = false;
+    let ticking = false, waved = false;
     const place = () => {
       ticking = false;
       const range = Math.min(perch.offsetHeight * 1.6, foot.offsetHeight * .85); // fully up just before the page ends
@@ -79,6 +79,8 @@
       const k = Math.min(1, Math.max(0, shown / range));
       bot.style.setProperty("--rise", k.toFixed(3));
       bot.classList.toggle("up", k > .98);
+      // wave hello once, the first time it's fully up
+      if (k > .98 && !waved) { waved = true; setTimeout(() => bot.click(), 250); }
     };
     addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(place); } }, { passive: true });
     addEventListener("resize", place); place();
