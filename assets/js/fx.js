@@ -2,7 +2,7 @@
    - hero: a drifting sensor network that links up around the cursor
    - tinted bands: a fine grid whose cells light up and fade (pattern after
      Subframe's "animated grid pattern", rewritten in plain JS)
-   - magnetic buttons and a cursor ring on desktop
+   - magnetic buttons on desktop
    - contact form: sends straight to email through FormSubmit
    Everything decorative stops for reduced motion. */
 (() => {
@@ -69,7 +69,7 @@
     setInterval(spawn, 700);
   });
 
-  /* ---------- magnetic buttons + cursor ring ---------- */
+  /* ---------- magnetic buttons ---------- */
   if (FINE && !RM) {
     $$(".mh-btn, .push-btn, .run-btn, .sim-toggle, .theme-toggle, #scroll-top").forEach(b => {
       b.classList.add("magnetic");
@@ -79,15 +79,6 @@
       });
       b.addEventListener("pointerleave", () => { b.style.transform = ""; });
     });
-    const ring = document.createElement("div"); ring.className = "cursor-ring"; ring.setAttribute("aria-hidden", "true"); document.body.appendChild(ring);
-    let tx = -100, ty = -100, x = -100, y = -100;
-    addEventListener("pointermove", e => {
-      tx = e.clientX; ty = e.clientY; ring.classList.add("show");
-      ring.classList.toggle("big", !!e.target.closest("a, button, input, textarea, label, .p-card, canvas"));
-    }, { passive: true });
-    document.addEventListener("pointerleave", () => ring.classList.remove("show"));
-    const loop = () => { x += (tx - x) * .2; y += (ty - y) * .2; ring.style.transform = `translate(${x}px, ${y}px)`; requestAnimationFrame(loop); };
-    loop();
   }
 
   /* ---------- hero name: letters lift as the cursor passes ---------- */

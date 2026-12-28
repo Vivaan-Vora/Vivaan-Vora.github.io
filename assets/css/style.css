@@ -967,9 +967,6 @@ canvas.pcloud.on{opacity:1}
 .mh-band.tint>.wrap{position:relative;z-index:1}
 /* magnetic + cursor ring */
 .magnetic{transition:transform .25s cubic-bezier(.2,.8,.2,1),background .2s,color .2s,border-color .2s}
-.cursor-ring{position:fixed;left:0;top:0;width:28px;height:28px;margin:-14px 0 0 -14px;border:1.5px solid var(--blue);border-radius:50%;pointer-events:none;z-index:9999;opacity:0;transition:opacity .25s,width .25s,height .25s,margin .25s,background .25s}
-.cursor-ring.show{opacity:.7}
-.cursor-ring.big{width:54px;height:54px;margin:-27px 0 0 -27px;background:rgba(20,184,166,.08)}
 /* contact form */
 .contact-in{max-width:780px}
 .cform{position:relative;margin:30px auto 0;text-align:left;display:grid;gap:16px;padding:30px;background:var(--card);border:1px solid var(--line)}
