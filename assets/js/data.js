@@ -9,8 +9,8 @@ const PROFILE = {
   first: "Vivaan",
   photo: "",               // e.g. "assets/img/headshot.jpg" — leave "" to show initials
   about: [
-    "I'm a Robotics Engineering student at UC Santa Cruz, minoring in Technology and Information Management. I work where hardware meets software: computer vision, controls, embedded systems, and machine learning.",
-    "Outside of engineering I have a creative side. I love photography, art, drawing, and design, and I'm usually the one thinking about how something should look, not just how it works. I also play a lot of sports: basketball, table tennis, and badminton are my go-tos."
+    "I'm a Robotics Engineering student at UC Santa Cruz, graduating in 2028 with a minor in Technology and Information Management. I'm comfortable coding in Python, C, C++, Java, and TypeScript, and I build with ROS2, PyTorch, OpenCV, and embedded boards like the Raspberry Pi and STM32. Outside of classes I do research at the AI Explainability and Accountability Lab and the Tech4Good Lab, build assistive tech with BananaBots, and work on flight tracking for Rocket Team. I've also interned as a software engineer at EZRE, building accessible payment features for blind and low-vision users.",
+    "I'm also VP of Operations for Blueprint, which builds free software for nonprofits, Fundraising Chair for Project RISHI, and an Eagle Scout. In the moments I'm free, I'm usually taking photos, drawing, or designing something, or playing basketball, table tennis, or badminton."
   ],
   chips: [
     { icon: "bi-geo-alt-fill", text: "Santa Cruz, CA" },
@@ -44,7 +44,7 @@ const EDUCATION = [
 /* type "work" shows under Professional Experience, "club" under Research & Clubs */
 const EXPERIENCE = [
   {
-    role: "Robotics & ML Intern", org: "KnowYi Technologies Inc", type: "work", where: "",
+    role: "Robotics & ML Intern", org: "KnowYi Technologies Inc", url: "https://www.knowyi.tech/", type: "work", where: "",
     logo: "KY", start: "2026-09", end: null,
     summary: "A Python diagnosis system that separates real hardware faults from test-fixture problems in controller power-on failures.",
     skills: ["Python", "Test Design", "Git / GitHub"],
@@ -55,7 +55,7 @@ const EXPERIENCE = [
     ]
   },
   {
-    role: "Software Engineer Intern", org: "EZRE LLC", type: "work", where: "",
+    role: "Software Engineer Intern", org: "EZRE LLC", url: "https://ezre.app/", type: "work", where: "",
     logo: "EZ", start: "2026-06", end: "2026-08",
     summary: "Accessible payment features for blind and low-vision users.",
     skills: ["TypeScript", "REST APIs"],
@@ -66,7 +66,7 @@ const EXPERIENCE = [
     ]
   },
   {
-    role: "Undergraduate Researcher", org: "AI Explainability and Accountability Lab at UCSC", type: "club", where: "",
+    role: "Undergraduate Researcher", org: "AI Explainability and Accountability Lab at UCSC", url: "https://aiea-lab.github.io/", type: "club", where: "",
     logo: "AI", start: "2026-06", end: null,
     summary: "Interpretability and reinforcement learning for autonomous-vehicle perception.",
     skills: ["Reinforcement Learning", "CARLA", "Interpretability", "LSTM", "Python"],
@@ -76,7 +76,7 @@ const EXPERIENCE = [
     ]
   },
   {
-    role: "Undergraduate Researcher", org: "Tech4Good Lab at UCSC", type: "club", where: "",
+    role: "Undergraduate Researcher", org: "Tech4Good Lab at UCSC", url: "https://lab.tech4good.dev/", type: "club", where: "",
     logo: "T4G", start: "2026-01", end: null,
     summary: "Multi-agent orchestration and retrieval for persistent chatbot memory.",
     skills: ["Multi-Agent Systems", "Gemini", "RAG Pipelines", "Python"],
@@ -98,7 +98,7 @@ const EXPERIENCE = [
     ]
   },
   {
-    role: "Computer Vision Team Member", org: "Rocket Team at UCSC", type: "club", where: "",
+    role: "Computer Vision Team Member", org: "Rocket Team at UCSC", url: "https://ucscrocketry.notion.site/Welcome-to-Rocket-Team-642c9f4d84e74aadac622801182ef5b8", type: "club", where: "",
     logo: "RT", start: "2025-08", end: "2025-12",
     summary: "Real-time computer vision for tracking rocket flights on embedded hardware.",
     skills: ["Computer Vision", "Raspberry Pi", "TensorFlow", "scikit-learn", "Python"],
@@ -108,7 +108,7 @@ const EXPERIENCE = [
     ]
   },
   {
-    role: "VP of Operations", org: "Blueprint at UCSC", type: "club", where: "",
+    role: "VP of Operations", org: "Blueprint at UCSC", url: "https://blueprintclub.engineering.ucsc.edu/", type: "club", where: "",
     logo: "BP", start: "2026-01", end: null,
     summary: "Run operations for a student club that builds software for nonprofits.",
     skills: [],
@@ -120,7 +120,7 @@ const EXPERIENCE = [
 
 const LEADERSHIP = [
   {
-    role: "Fundraising Chair", org: "Project RISHI Chapter at UCSC", logo: "PR", start: "2026-03", end: null,
+    role: "Fundraising Chair", org: "Project RISHI Chapter at UCSC", url: "https://www.projectrishi.org/", logo: "PR", start: "2026-03", end: null,
     summary: "Lead fundraising outreach to 30+ donors and track finances for rural development projects.",
     skills: []
   },
@@ -259,10 +259,10 @@ const INTERESTS = [
 
 /* Skill → discipline. Disciplines and their colors are in DISCIPLINES. */
 const DISCIPLINES = {
-  hardware: { name: "Hardware & CAD", color: "#e8743b" },
-  software: { name: "Software", color: "#3b82f6" },
-  ml:       { name: "ML / AI", color: "#9b5de5" },
-  robotics: { name: "Robotics & Controls", color: "#d99a00" }
+  hardware: { name: "Hardware & CAD", color: "#e0703f" },
+  software: { name: "Software", color: "#0b7468" },
+  ml:       { name: "ML / AI", color: "#2bb5a3" },
+  robotics: { name: "Robotics & Controls", color: "#d6a13a" }
 };
 
 const SKILLS = {

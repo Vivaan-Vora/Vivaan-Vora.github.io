@@ -31,7 +31,7 @@
     <a href="mailto:${esc(PROFILE.links.email)}" aria-label="Email"><i class="bi bi-envelope-fill"></i></a>
     <a href="${esc(PROFILE.links.linkedin)}" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
     <a href="${esc(PROFILE.links.github)}" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github"></i></a>`;
-  set("#heroSocials", socials); set("#footSocials", socials); set("#contactSocials", socials);
+  set("#footSocials", socials); set("#contactSocials", socials);
   set("#year", now.getFullYear());
 
   /* ---------- hero ---------- */
@@ -271,9 +271,9 @@
 
   /* ---------- vertical timelines (education, experience, leadership) ---------- */
   const bar = '<span class="sep" aria-hidden="true"> | </span>';
-  const vCard = (id, title, meta, body, gkey) => `
+  const vCard = (id, title, meta, body, gkey, url) => `
     <li class="vt-item"><article class="vt-card reveal" id="${id}">
-      <h4>${esc(title)}</h4>
+      <h4>${url ? `<a class="org-link" href="${esc(url)}" target="_blank" rel="noopener">${esc(title)}<i class="bi bi-arrow-up-right"></i></a>` : esc(title)}</h4>
       <p class="vt-meta">${meta.filter(Boolean).map(m => `<span>${esc(m)}</span>`).join(bar)}</p>
       ${body}
       ${gkey ? `<a class="graph-link" href="skill-graph.html#item=${gkey}">See the skills in the graph <i class="bi bi-arrow-right"></i></a>` : ""}
@@ -286,11 +286,11 @@
       <p class="vt-line"><b>Relevant coursework:</b> ${e.coursework.map(esc).join(", ")}</p>`, ""));
     const rows = EXPERIENCE.map((e, i) => [e, i]).sort((a, b) => (b[0].start > a[0].start ? 1 : -1));
     const exp = type => rows.filter(([e]) => e.type === type).map(([e, i]) =>
-      vCard(`exp-${i}`, e.org, [e.role, e.where, range(e)], bullets(e.points), `exp-${i}`)).join("");
+      vCard(`exp-${i}`, e.org, [e.role, e.where, range(e)], bullets(e.points), `exp-${i}`, e.url)).join("");
     set("#expTL", exp("work"));
     set("#clubTL", exp("club"));
     set("#leadTL", LEADERSHIP.map((e, i) => vCard(`lead-${i}`, e.org, [e.role, range(e)],
-      `<p class="vt-line">${esc(e.summary)}</p>`, e.skills.length ? `lead-${i}` : "")).join(""));
+      `<p class="vt-line">${esc(e.summary)}</p>`, e.skills.length ? `lead-${i}` : "", e.url)).join(""));
     set("#infoCard", [["Name", PROFILE.name], ["School", e.school]]
       .map(([k, v]) => `<li><strong>${k}:</strong> <span>${esc(v)}</span></li>`).join(""));
   }

@@ -29,42 +29,44 @@
     bg.style.setProperty("--px", (x * 30).toFixed(1) + "px"); bg.style.setProperty("--py", (y * 30).toFixed(1) + "px");
   }, { passive: true });
 
-  /* ---------- terminal typewriter (real results only) ---------- */
-  const term = $("#termOut");
+  /* ---------- terminal: pick a project and replay its real results ---------- */
+  const term = $("#termOut"), runs = $("#termRuns");
   if (term) {
     const script = [
-      ["$ rocket-cv --device raspberry-pi", "tracking flight @ 28 FPS over Wi-Fi", "post-flight tracking error: -18%"],
-      ["$ fall-detect --model random-forest", "6 activity classes · 2,400 labeled samples", "fall-detection accuracy: 97%"],
-      ["$ pendulum --config stable --disturb", "recovery 0.14 s · overshoot 16.64%", "steady-state error: 0.0028°"],
-      ["$ mammoly --audit bias", "1,800+ clinical records", "validation accuracy: 91%"],
-      ["$ rag-agents --vector-db pinecone", "3 orchestration architectures", "avg agent latency: -22%"],
-      ["$ triage --fuzz 6000", "24/24 edge cases pass · 0 crashes", "identical output on Python 3.9-3.13"]
+      ["Rocket CV", "$ rocket-cv --device raspberry-pi", "tracking flight at 28 FPS over Wi-Fi", "post-flight tracking error: -18%"],
+      ["Fall detection", "$ fall-detect --model random-forest", "6 activity classes · 2,400 labeled samples", "fall-detection accuracy: 97%"],
+      ["PID pendulum", "$ pendulum --config stable --disturb", "recovery 0.14 s · overshoot 16.64%", "steady-state error: 0.0028°"],
+      ["RAG agents", "$ rag-agents --vector-db pinecone", "3 orchestration architectures", "avg agent latency: -22%"],
+      ["Failure triage", "$ triage --fuzz 6000", "24/24 edge cases pass · 0 crashes", "identical output on Python 3.9-3.13"]
     ];
-    if (RM) {
-      term.innerHTML = script.map(b => `<span class="cmd">${esc(b[0])}</span>\n${b.slice(1).map(o => `<span class="ok">✓</span> ${esc(o)}`).join("\n")}`).join("\n\n");
-    } else {
-      let running = false, visible = false;
-      const sleep = ms => new Promise(r => setTimeout(r, ms));
-      const loop = async () => {
-        running = true;
-        {
-          for (const block of script) {
-            while (!visible) await sleep(300);
-            const lines = term.innerHTML ? term.innerHTML.split("\n") : [];
-            if (lines.length > 8) term.innerHTML = lines.slice(-5).join("\n");
-            const prefix = term.innerHTML ? term.innerHTML + "\n" : "";
-            const cmd = block[0];
-            for (let k = 1; k <= cmd.length; k++) { term.innerHTML = prefix + `<span class="cmd">${esc(cmd.slice(0, k))}</span><span class="caret"></span>`; await sleep(28 + Math.random() * 40); }
-            term.innerHTML = prefix + `<span class="cmd">${esc(cmd)}</span>`;
-            await sleep(350);
-            for (const out of block.slice(1)) { term.innerHTML += `\n<span class="ok">✓</span> ${esc(out)}`; await sleep(420); }
-            term.innerHTML += `\n<span class="caret"></span>`; await sleep(1500);
-            term.innerHTML = term.innerHTML.replace(/\n<span class="caret"><\/span>$/, "");
-          }
-        }
-      };
-      whenVisible(term, v => { visible = v; if (v && !running) loop(); });
-    }
+    if (runs) runs.innerHTML = script.map((s, i) => `<button type="button" class="run-btn" data-run="${i}"><i class="bi bi-play-fill"></i>${esc(s[0])}</button>`).join("");
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    let token = 0, visible = false, auto = true, idx = 0;
+    const play = async (i, my) => {
+      runs && runs.querySelectorAll(".run-btn").forEach((b, k) => b.classList.toggle("on", k === i));
+      const [, cmd, ...outs] = script[i];
+      const lines = term.innerHTML ? term.innerHTML.split("\n") : [];
+      if (lines.length > 8) term.innerHTML = lines.slice(-4).join("\n");
+      const prefix = term.innerHTML ? term.innerHTML + "\n" : "";
+      if (RM) { term.innerHTML = prefix + `<span class="cmd">${esc(cmd)}</span>\n` + outs.map(o => `<span class="ok">✓</span> ${esc(o)}`).join("\n"); return; }
+      for (let k = 1; k <= cmd.length; k++) { if (my !== token) return; term.innerHTML = prefix + `<span class="cmd">${esc(cmd.slice(0, k))}</span><span class="caret"></span>`; await sleep(22 + Math.random() * 34); }
+      term.innerHTML = prefix + `<span class="cmd">${esc(cmd)}</span>`; await sleep(300);
+      for (const o of outs) { if (my !== token) return; term.innerHTML += `\n<span class="ok">✓</span> ${esc(o)}`; await sleep(380); }
+    };
+    const loop = async () => {
+      const my = ++token;
+      while (my === token && auto) {
+        while (!visible) { await sleep(300); if (my !== token) return; }
+        await play(idx, my); if (my !== token) return;
+        await sleep(2200); idx = (idx + 1) % script.length;
+      }
+    };
+    if (runs) runs.addEventListener("click", e => {
+      const b = e.target.closest(".run-btn"); if (!b) return;
+      auto = false; idx = +b.dataset.run; term.innerHTML = ""; play(idx, ++token);
+    });
+    whenVisible(term, v => { const was = visible; visible = v; if (v && !was && auto && token === 0) loop(); });
+    if (RM) { visible = true; script.forEach((s, i) => play(i, token)); }
   }
 
   /* ---------- live PID cart-pole ---------- */
@@ -76,15 +78,26 @@
     const M = 1, m = .25, l = .5, g = 9.81, dt = 1 / 240, K = { p: 55, i: 6, d: 9, x: 2.2, v: 3.6 };
     let x = 0, xd = 0, th = .14, thd = 0, I = 0, t = 0, F = 0, nextPush = 3, pushDir = 1, flash = 0;
     const hist = [];
-    let pushAnim = 0, pushSide = 1;
+    let pushAnim = 0, pushSide = 1, autoPush = true, idleT = 0;
+    const kick = dir => { thd += dir * 1.25; pushSide = dir; pushAnim = 1; flash = 1; autoPush = false; idleT = t; };
+    const K0 = { ...K };
+    const gp = $("#gainP"), gd = $("#gainD");
+    const syncG = () => { if (gp) { K.p = +gp.value; $("#gainPv").textContent = gp.value; } if (gd) { K.d = +gd.value; $("#gainDv").textContent = gd.value; } };
+    [gp, gd].forEach(s => s && s.addEventListener("input", () => { syncG(); autoPush = false; idleT = t; }));
+    document.querySelectorAll(".push-btn[data-push]").forEach(b => b.addEventListener("click", () => kick(+b.dataset.push)));
+    const rs = $("#simReset"); if (rs) rs.addEventListener("click", () => { gp.value = K0.p; gd.value = K0.d; syncG(); x = 0; xd = 0; th = .14; thd = 0; I = 0; });
+    cv.addEventListener("click", e => { const r = cv.getBoundingClientRect(); const px = (e.clientX - r.left) / r.width * W; kick(px < W / 2 + x * 150 ? 1 : -1); });
+    cv.style.cursor = "pointer";
     const step = () => {
-      if (t >= nextPush) { thd += pushDir * 1.1; pushSide = pushDir; pushAnim = 1; pushDir *= -1; nextPush += 4; flash = 1; }
+      if (autoPush && t >= nextPush) { thd += pushDir * 1.1; pushSide = pushDir; pushAnim = 1; pushDir *= -1; nextPush += 4; flash = 1; }
       I = Math.max(-.5, Math.min(.5, I + th * dt));
       F = Math.max(-40, Math.min(40, K.p * th + K.i * I + K.d * thd + K.x * x + K.v * xd));
       const s = Math.sin(th), c = Math.cos(th), tot = M + m, tmp = (F + m * l * thd * thd * s) / tot;
       const thdd = (g * s - c * tmp) / (l * (4 / 3 - m * c * c / tot)), xdd = tmp - m * l * thdd * c / tot;
       xd += xdd * dt; x += xd * dt; thd += thdd * dt; th += thd * dt; t += dt;
       if (Math.abs(th) > 1.2) { x = 0; xd = 0; th = .14; thd = 0; I = 0; }
+      if (!autoPush && t - idleT > 12) { autoPush = true; nextPush = t + 2; }
+      if (Math.abs(x) > 1.4) { x = Math.sign(x) * 1.4; xd = 0; }
     };
     const teal = "#2dd4bf", amber = "#f5a524", txt = "rgba(226,244,240,.62)";
     const trail = [];
