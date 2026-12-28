@@ -72,7 +72,7 @@
     // spring-driven peek: the scroll sets a target, a spring chases it, so the robot
     // glides up and down at the same pace both ways, leans as it moves and settles with a small bounce
     const foot = document.getElementById("footer"), perch = bot.parentElement;
-    let target = 0, pos = 0, vel = 0, last = 0, raf = 0, waved = false;
+    let target = 0, pos = 0, vel = 0, last = 0, raf = 0;
     const RMq = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const aim = () => {
       const range = Math.min(perch.offsetHeight * 1.6, foot.offsetHeight * .85);
@@ -91,7 +91,6 @@
       else { vel += ((target - pos) * 170 - vel * 19) * dt; pos += vel * dt; } // stiffness 170, damping 19
       draw();
       const up = target > .98; bot.classList.toggle("up", up);
-      if (up && pos > .9 && !waved) { waved = true; setTimeout(() => bot.click(), 150); } // wave hello the first time
       raf = Math.abs(target - pos) < .0005 && Math.abs(vel) < .0005 ? 0 : requestAnimationFrame(step);
       if (!raf) { pos = target; draw(); }
     };
