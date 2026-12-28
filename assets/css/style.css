@@ -750,9 +750,9 @@ main > section.wrap + section.wrap{padding-top:0}
 .mh-hello .rotator{margin:0 0 34px!important;font-size:22px}
 .mh-btn{display:inline-flex;align-items:center;min-height:52px;padding:0 30px;border-radius:999px;background:var(--heading);color:var(--page);font:600 14px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transition:transform .3s cubic-bezier(.16,1,.3,1),background .2s}
 .mh-btn:hover{transform:translateY(-2px);background:var(--blue)}
-.mh-about{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:64px;align-items:start}
+.mh-about{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:64px;align-items:start}
 .mh-info{margin:0;padding:28px 30px;border:1px solid var(--line);border-radius:14px;background:var(--card);display:grid;gap:14px}
-.mh-info div{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:baseline}
+.mh-info div{display:grid;grid-template-columns:128px 1fr;gap:12px;align-items:baseline}
 .mh-info dt{font:600 12.5px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
 .mh-info dd{margin:0;color:var(--heading);font-weight:500}
 .mh-bio #aboutText p{font-size:21px;line-height:1.6;color:var(--heading);margin:0 0 28px}

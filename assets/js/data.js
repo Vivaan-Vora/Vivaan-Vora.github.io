@@ -13,7 +13,7 @@ const PROFILE = {
   ],
   chips: [
     { icon: "bi-geo-alt-fill", text: "Santa Cruz, CA" },
-    { icon: "bi-mortarboard-fill", text: "B.S. Robotics Engineering · Jun 2028" }
+    { icon: "bi-mortarboard-fill", text: "B.S. Robotics Engineering · June 2028" }
   ],
   links: {
     email: "vivora@ucsc.edu",
@@ -32,7 +32,7 @@ const EDUCATION = [
     degree: "B.S. in Robotics Engineering",
     school: "University of California, Santa Cruz",
     logo: "UCSC",
-    dates: "Expected Jun 2028",
+    dates: "Expected June 2028",
     notes: ["Minor in Technology and Information Management"],
     coursework: ["Data Structures and Algorithms", "Computer Systems and Assembly", "Computer Systems and C Programming",
       "Logic Design", "Statics and Mechanics of Materials", "Linear Algebra", "Differential Equations",

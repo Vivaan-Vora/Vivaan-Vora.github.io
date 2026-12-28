@@ -289,7 +289,7 @@
     set("#leadTL", LEADERSHIP.map((e, i) => vCard(`lead-${i}`, e.org, [e.role, range(e)], e.summary, [], e.skills, e.skills.length ? `lead-${i}` : "")).join(""));
     const ed = EDUCATION[0];
     set("#infoCard", [["Name", PROFILE.name], ["School", ed.school.replace("University of California, ", "UC ")], ["Major", "Robotics Engineering"],
-      ["Minor", (ed.notes[0] || "").replace(/^Minor in /, "")], ["Based in", "Santa Cruz, CA"], ["Graduating", ed.dates.replace(/^Expected /, "")]]
+      ["Minor", (ed.notes[0] || "").replace(/^Minor in /, "")], ["Based in", "Santa Cruz, CA"], ["Graduation", ed.dates.replace(/^Expected /, "")]]
       .filter(r => r[1]).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join(""));
   }
 
