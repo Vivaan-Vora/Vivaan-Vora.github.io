@@ -48,7 +48,7 @@ const EXPERIENCE = [
     role: "Robotics & ML Intern", org: "KnowYi Technologies Inc", url: "https://www.knowyi.tech/", type: "work", where: "",
     logo: "KY", start: "2026-09", end: null,
     summary: "A Python diagnosis system that separates real hardware faults from test-fixture problems in controller power-on failures.",
-    skills: ["Python", "Test Design", "Git / GitHub"],
+    skills: ["Python", "Git / GitHub"],
     points: [
       "Built a rules-based Python engine that sorts power-on failures into hardware faults or test-fixture issues.",
       "Hardened input handling: a 24-case edge suite went from 9 crashes to passing, with 0 crashes on 6,000 bad inputs.",
@@ -70,7 +70,7 @@ const EXPERIENCE = [
     role: "Undergraduate Researcher", org: "AI Explainability and Accountability Lab at UCSC", url: "https://aiea-lab.github.io/", type: "club", where: "",
     logo: "AI", start: "2026-06", end: null,
     summary: "Interpretability and reinforcement learning for autonomous-vehicle perception.",
-    skills: ["Reinforcement Learning", "CARLA", "Interpretability", "LSTM", "Python"],
+    skills: ["Reinforcement Learning", "CARLA", "Python"],
     points: [
       "Trained reinforcement learning agents across 4 driving scenarios in two simulators, CARLA and Vista.",
       "Compared two interpretability methods: compositional explanations for LSTM models and Self-Explaining Neural Networks."
@@ -80,7 +80,7 @@ const EXPERIENCE = [
     role: "Undergraduate Researcher", org: "Tech4Good Lab at UCSC", url: "https://lab.tech4good.dev/", type: "club", where: "",
     logo: "T4G", start: "2026-01", end: null,
     summary: "Multi-agent orchestration and retrieval for persistent chatbot memory.",
-    skills: ["Multi-Agent Systems", "Gemini", "RAG Pipelines", "Python"],
+    skills: ["Multi-Agent Systems", "RAG Pipelines", "Python"],
     points: [
       "Designed multi-agent orchestration across 3 architectures on Google ADK and Gemini (LoopAgent, ParallelAgent, and a custom dual-runner).",
       "Built RAG pipelines on Pinecone with MCP servers, cutting average agent latency 22% across 5 dimensions."
@@ -90,7 +90,7 @@ const EXPERIENCE = [
     role: "Robotics Engineering Team Member", org: "BananaBots at UCSC", type: "club", where: "",
     logo: "BB", start: "2026-03", end: null,
     summary: "Wearable fall detection, plus a computer vision pipeline for the Tactile Maps project.",
-    skills: ["Sensor Fusion", "IMU (Accel / Gyro)", "Computer Vision", "Random Forest", "scikit-learn", "Python", "Git / GitHub"],
+    skills: ["Sensor Fusion", "Computer Vision", "scikit-learn", "Python", "Git / GitHub"],
     points: [
       "Built sensor fusion pipelines that merge accelerometer and gyroscope streams to classify 6 human activities.",
       "Trained and tuned a Random Forest fall-detection classifier to 97% accuracy on 2,400 labeled samples.",
@@ -139,7 +139,7 @@ const PROJECTS = [
     blurb: "A 2D and 3D warehouse navigation simulator that compares A* planning with agents that learn by trial and error.",
     cover: "assets/img/projects/routix-cover.jpg",
     images: ["assets/img/projects/routix-2d-3d.jpg", "assets/img/projects/routix-voxel.jpg", "assets/img/projects/routix-grid.jpg"],
-    skills: ["Python", "PyTorch", "Reinforcement Learning", "Path Planning (A*)", "NumPy"],
+    skills: ["Python", "PyTorch", "Reinforcement Learning", "Path Planning", "NumPy"],
     link: "https://github.com/Vivaan-Vora/Routix",
     body: [
       ["Why", "Navigation breaks when warehouse layouts change, which lowers throughput and forces manual intervention. Routix lets teams test navigation behavior in simulation before deploying it."],
@@ -153,7 +153,7 @@ const PROJECTS = [
     blurb: "An app that turns a phone camera into a repair technician: snap a broken item and get the likely fault, safety warnings, a repair-or-replace verdict, and step-by-step fix instructions.",
     cover: "assets/img/projects/fixitlens-ui.jpg",
     images: ["assets/img/projects/fixitlens-ui.jpg"],
-    skills: ["Python", "FastAPI", "Gemma", "Gemini", "Computer Vision", "REST APIs", "JavaScript"],
+    skills: ["Python", "FastAPI", "Computer Vision", "REST APIs", "JavaScript"],
     link: "https://github.com/Vivaan-Vora/Fix-It-Lens",
     body: [
       ["Why", "Lots of household items end up in landfills because people don't know what broke, whether it's worth fixing, or how to start. Fix-it Lens is meant to close that repair-confidence gap."],
@@ -168,7 +168,7 @@ const PROJECTS = [
     blurb: "A PID controller written from scratch that balances a nonlinear cart-pole and recovers from disturbances in real time.",
     cover: "assets/img/projects/pid-stable.jpg",
     images: ["assets/img/projects/pid-stable.jpg", "assets/img/projects/pid-unstable.jpg"],
-    skills: ["Python", "Control Systems", "PID Tuning", "NumPy"],
+    skills: ["Python", "Control Systems", "NumPy"],
     link: "https://github.com/Vivaan-Vora/PID-Inverted-Pendulum-Simulation",
     stats: [["0.14 s", "recovery time"], ["16.64%", "overshoot"], ["0.0028°", "steady-state error"]],
     body: [
@@ -183,7 +183,7 @@ const PROJECTS = [
     blurb: "A ROS2 stack for a simulated differential-drive robot that fuses IMU and wheel odometry into one pose estimate and computes drive commands toward a goal.",
     cover: "assets/img/projects/ros2-topic-graph.jpg",
     images: ["assets/img/projects/ros2-topic-graph.jpg"],
-    skills: ["ROS2", "Gazebo", "C++", "Python", "Sensor Fusion", "IMU (Accel / Gyro)", "Control Systems"],
+    skills: ["ROS2", "Gazebo", "C++", "Python", "Sensor Fusion", "Control Systems"],
     body: [
       ["Overview", "A modular ROS2 Humble package for a differential-drive robot. Separate nodes handle sensing, pose estimation, and control, and one launch file starts them together with a Gazebo world."],
       ["What I built", "• A C++ sensor fusion node with a complementary filter that blends IMU heading with wheel odometry\n• A confidence score on every pose estimate, based on how fresh the sensor data is\n• A C++ proportional controller that turns distance and heading error into velocity commands, with speed limits and goal tolerances\n• Python nodes that publish simulated IMU and odometry data with configurable noise\n• A custom message type, plus a Gazebo robot model and world"],
@@ -196,7 +196,7 @@ const PROJECTS = [
     blurb: "A camera-only pipeline that detects objects with a pretrained PyTorch model and turns each frame into a steering command: go straight, turn, or stop.",
     cover: "assets/img/projects/avoidance-cover.jpg",
     images: ["assets/img/projects/avoidance-turn.jpg", "assets/img/projects/avoidance-stop.jpg"],
-    skills: ["Python", "PyTorch", "OpenCV", "Computer Vision", "NumPy", "Test Design"],
+    skills: ["Python", "PyTorch", "OpenCV", "Computer Vision", "NumPy"],
     link: "https://github.com/Vivaan-Vora/Visual-Obstacle-Avoidance",
     body: [
       ["Overview", "Webcam frames go through an object detector, and a rule-based planner decides how to steer. It runs on a laptop camera with no depth sensor."],
@@ -224,7 +224,7 @@ const PROJECTS = [
     blurb: "Accelerometer and gyroscope fusion that classifies 6 activities and detects falls with 97% accuracy.",
     cover: "assets/img/projects/fall-cover.jpg",
     images: [],
-    skills: ["Sensor Fusion", "IMU (Accel / Gyro)", "Random Forest", "scikit-learn", "Python"],
+    skills: ["Sensor Fusion", "scikit-learn", "Python"],
     stats: [["97%", "fall-detection accuracy"], ["2,400", "labeled samples"], ["6", "activity classes"]],
     body: [
       ["Overview", "With BananaBots at UCSC, I am building wearable sensing that recognizes what a person is doing and detects when they fall."],
@@ -271,11 +271,10 @@ const SKILLS = {
     "Arduino", "Raspberry Pi", "3D Printing", "Design for Manufacturing", "Verilog"],
   software: ["Python", "C", "C++", "Java", "TypeScript", "JavaScript", "MATLAB", "SQL", "React",
     "FastAPI", "Flask", "REST APIs", "Docker", "Git / GitHub",
-    "NumPy", "Test Design"],
-  ml: ["PyTorch", "TensorFlow", "OpenCV", "scikit-learn", "Computer Vision", "Reinforcement Learning", "CARLA",
-    "Interpretability", "LSTM", "Random Forest", "RAG Pipelines",
-    "Multi-Agent Systems", "Gemini", "Gemma"],
-  robotics: ["Control Systems", "PID Tuning", "Simulink", "Sensor Fusion", "IMU (Accel / Gyro)", "Path Planning (A*)", "ROS2", "Gazebo"],
+    "NumPy"],
+  ml: ["PyTorch", "TensorFlow", "OpenCV", "scikit-learn", "Computer Vision", "Reinforcement Learning", "CARLA", "RAG Pipelines",
+    "Multi-Agent Systems"],
+  robotics: ["Control Systems", "Simulink", "Sensor Fusion", "Path Planning", "ROS2", "Gazebo"],
 };
 
 /* Sub-branches for the skill graph: discipline → group → skills.
@@ -288,17 +287,16 @@ const SKILL_GROUPS = {
   software: {
     "Languages": ["Python", "C", "C++", "Java", "TypeScript", "JavaScript", "MATLAB", "SQL"],
     "Web & APIs": ["React", "FastAPI", "Flask", "REST APIs"],
-    "Data & Tooling": ["NumPy", "Docker", "Git / GitHub", "Test Design"]
+    "Data & Tooling": ["NumPy", "Docker", "Git / GitHub"]
   },
   ml: {
     "Frameworks": ["PyTorch", "TensorFlow", "OpenCV", "scikit-learn"],
-    "Vision & RL": ["Computer Vision", "Reinforcement Learning", "CARLA", "Interpretability"],
-    "Classical ML": ["LSTM", "Random Forest"],
-    "LLMs & Agents": ["RAG Pipelines", "Multi-Agent Systems", "Gemini", "Gemma"]
+    "Vision & RL": ["Computer Vision", "Reinforcement Learning", "CARLA"],
+    "LLMs & Agents": ["RAG Pipelines", "Multi-Agent Systems"]
   },
   robotics: {
-    "Controls": ["Control Systems", "PID Tuning", "Simulink"],
-    "Sensing": ["Sensor Fusion", "IMU (Accel / Gyro)"],
-    "Planning & Sim": ["Path Planning (A*)", "ROS2", "Gazebo"]
+    "Controls": ["Control Systems", "Simulink"],
+    "Sensing": ["Sensor Fusion"],
+    "Planning & Sim": ["Path Planning", "ROS2", "Gazebo"]
   }
 };

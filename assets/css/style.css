@@ -1052,3 +1052,14 @@ html.lenis,html.lenis body{height:auto}
 .bot-perch .bot.up{transform:translateY(8%)}
 .bot-perch .bot:hover,.bot-perch .bot:focus-visible{transform:translateY(0)}
 @media (max-width:600px){.bot-perch{height:104px}}
+/* skill chips follow the theme (were white-on-white in dark mode) */
+.sg-skill{background:var(--card)!important;border-color:var(--line)!important;color:var(--heading)!important;border-radius:0!important}
+.sg-skill:hover{border-color:var(--blue)!important;background:var(--tint)!important}
+.sg-skill em{color:var(--muted)!important}
+:root[data-theme="dark"] .sg-skill{background:#12302f!important;border-color:#24504c!important;color:#e2f4f0!important}
+:root[data-theme="dark"] .sg-skill em{color:#8fb9b2!important}
+:root[data-theme="dark"] .seg{background:#12302f}
+:root[data-theme="dark"] .seg button{color:#e2f4f0}
+:root[data-theme="dark"] .seg button[aria-pressed="true"]{background:#2dd4bf;color:#0f2e33}
+:root[data-theme="dark"] .sg-chip[aria-pressed="true"]{background:#2dd4bf;color:#0f2e33;border-color:#2dd4bf}
+:root[data-theme="dark"] .disc-row .track,:root[data-theme="dark"] .list-row .bar{background:#1c3b39!important}

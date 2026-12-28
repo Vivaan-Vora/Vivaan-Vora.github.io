@@ -11,7 +11,7 @@
   const mq = $("#marquee");
   if (mq && typeof SKILLS !== "undefined") {
     const pick = ["Python", "C++", "C", "ROS2", "PyTorch", "OpenCV", "TensorFlow", "Computer Vision", "Reinforcement Learning", "Sensor Fusion",
-      "PID Tuning", "Raspberry Pi", "STM32", "Arduino", "SolidWorks", "Fusion 360", "TypeScript", "React", "FastAPI", "Gazebo", "MATLAB", "Git / GitHub"];
+      "Raspberry Pi", "STM32", "Arduino", "SolidWorks", "Fusion 360", "TypeScript", "React", "FastAPI", "Gazebo", "MATLAB", "Git / GitHub"];
     const disc = name => Object.keys(SKILLS).find(k => SKILLS[k].includes(name));
     const row = list => list.filter(disc).map(n => `<span class="mq-item"><i style="background:${DISCIPLINES[disc(n)].color}"></i>${n}</span>`).join("");
     const half = Math.ceil(pick.length / 2), a = row(pick.slice(0, half)), b = row(pick.slice(half));
