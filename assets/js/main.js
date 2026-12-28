@@ -327,7 +327,7 @@
   window.addEventListener("load", () => document.documentElement.classList.add("loaded"));
   setTimeout(() => document.documentElement.classList.add("loaded"), 2500);
   const par = $(".mh-par");
-  if (par && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if (par && !matchMedia("(prefers-reduced-motion: reduce)").matches && matchMedia("(min-width: 901px)").matches) {
     let tk = false;
     addEventListener("scroll", () => {
       if (tk) return; tk = true;
