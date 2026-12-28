@@ -69,7 +69,19 @@
   /* ---------- the robot mascot: peeks up, blinks, waves when a message is sent ---------- */
   const bot = $("#bot");
   if (bot) {
-    new IntersectionObserver(es => es.forEach(e => bot.classList.toggle("up", e.isIntersecting)), { threshold: .4 }).observe(document.getElementById("footer"));
+    // rise and sink with the scroll itself, so it moves at the same pace both ways
+    const foot = document.getElementById("footer"), perch = bot.parentElement;
+    let ticking = false;
+    const place = () => {
+      ticking = false;
+      const range = Math.min(perch.offsetHeight * 1.6, foot.offsetHeight * .85); // fully up just before the page ends
+      const shown = innerHeight - foot.getBoundingClientRect().top; // px of footer on screen
+      const k = Math.min(1, Math.max(0, shown / range));
+      bot.style.setProperty("--rise", k.toFixed(3));
+      bot.classList.toggle("up", k > .98);
+    };
+    addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(place); } }, { passive: true });
+    addEventListener("resize", place); place();
     bot.addEventListener("click", () => { bot.classList.remove("wave"); void bot.offsetWidth; bot.classList.add("wave"); });
     document.addEventListener("cf:sent", () => { bot.classList.add("wave", "happy"); setTimeout(() => bot.classList.remove("happy"), 4000); });
     bot.addEventListener("animationend", e => { if (e.animationName === "botWave") bot.classList.remove("wave"); });

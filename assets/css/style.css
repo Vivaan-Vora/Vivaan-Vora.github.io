@@ -1105,3 +1105,6 @@ html.lenis,html.lenis body{height:auto}
   #navmenu{display:none;position:absolute;top:64px;left:0;right:0;background:var(--card);flex-direction:column;padding:10px 16px 16px;border-bottom:1px solid var(--line)}
   #navmenu.open{display:flex}
 }
+/* robot follows the scroll: --rise goes 0 (hidden under the footer edge) to 1 (peeking) */
+.bot-perch .bot,.bot-perch .bot.up{transform:translateY(calc(100% - var(--rise,0) * 92%));transition:transform .18s ease-out,translate .35s ease}
+.bot-perch .bot:hover,.bot-perch .bot:focus-visible{transform:translateY(calc(100% - var(--rise,0) * 92%));translate:0 calc(var(--rise,0) * -8%)}
