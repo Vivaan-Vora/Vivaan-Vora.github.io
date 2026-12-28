@@ -269,6 +269,30 @@
       ${roles.length ? `<div class="eyebrow mt">Roles</div>${roles.map(useItem).join("")}` : ""}`);
   });
 
+  /* ---------- vertical timelines (education, experience, leadership) ---------- */
+  const vCard = (id, title, meta, summary, points, skills, gkey) => `
+    <li class="vt-item"><article class="exp-card vt-card reveal" id="${id}">
+      <h4>${esc(title)}</h4>
+      <p class="vt-meta">${meta.filter(Boolean).map(esc).join('<span aria-hidden="true">|</span>')}</p>
+      ${summary ? `<p class="vt-sum">${esc(summary)}</p>` : ""}
+      ${points && points.length ? `<ul class="exp-more">${points.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+        <button class="see-more" aria-expanded="false">See more <i class="bi bi-chevron-down"></i></button>` : ""}
+      ${skills && skills.length ? `<div class="chips">${skills.map(s => chip(s)).join("")}</div>` : ""}
+      ${gkey ? `<a class="graph-link" href="skill-graph.html#item=${gkey}">See it in the skill graph <i class="bi bi-arrow-right"></i></a>` : ""}
+    </article></li>`;
+  if ($("#eduTL")) {
+    const e = EDUCATION[0];
+    set("#eduTL", vCard("edu-0", e.school, [e.degree, e.dates], e.notes.join(" · "), [], [], "") .replace("</article>", `<p class="vt-course"><b>Relevant coursework:</b> ${e.coursework.map(esc).join(", ")}</p></article>`));
+    const byStart = (a, b) => (b[0].start > a[0].start ? 1 : -1);
+    set("#expTL", EXPERIENCE.map((e, i) => [e, i]).sort(byStart).map(([e, i]) =>
+      vCard(`exp-${i}`, e.org, [e.role, e.where, range(e)], e.summary, e.points, e.skills, `exp-${i}`)).join(""));
+    set("#leadTL", LEADERSHIP.map((e, i) => vCard(`lead-${i}`, e.org, [e.role, range(e)], e.summary, [], e.skills, e.skills.length ? `lead-${i}` : "")).join(""));
+    const ed = EDUCATION[0];
+    set("#infoCard", [["Name", PROFILE.name], ["School", ed.school.replace("University of California, ", "UC ")], ["Major", "Robotics Engineering"],
+      ["Minor", (ed.notes[0] || "").replace(/^Minor in /, "")], ["Based in", "Santa Cruz, CA"], ["Graduating", ed.dates.replace(/^Expected /, "")]]
+      .filter(r => r[1]).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join(""));
+  }
+
   /* ---------- light / dark ---------- */
   const themeBtn = $("#themeBtn");
   if (themeBtn) {

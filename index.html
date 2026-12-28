@@ -21,133 +21,120 @@
 
 <header id="header">
   <div class="wrap header-inner">
-    <a class="brand" href="#about">Vivaan Vora</a>
+    <a class="brand" href="#home">Vivaan Vora</a>
     <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to dark mode"><i class="bi bi-moon-stars"></i></button>
     <button class="menu-btn" aria-label="Open menu"><i class="bi bi-list"></i></button>
     <nav id="navmenu">
       <a href="#about" class="active">About</a>
-      <a href="#resume">Resume</a>
+      <a href="#education-sec">Education</a>
+      <a href="#experience-sec">Experience</a>
+      <a href="#projects">Projects</a>
       <a href="#skills">Skills</a>
       <a href="skill-graph.html">Skill Graph</a>
-      <a href="#projects">Projects</a>
-      <a href="#interests">Interests</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
+  <!-- HERO -->
+  <section id="home" class="mh-hero">
+    <div class="mh-visual"><div class="hero-photo" id="heroPhoto"></div></div>
+    <div class="mh-hello">
+      <h1>Hello, I'm <span id="firstName"></span>!</h1>
+      <p class="mh-sub">Robotics Engineering student at UC Santa Cruz</p>
+      <p class="rotator">I build <span class="rot-wrap"><span id="rotWord">robots</span></span></p>
+      <a class="mh-btn" href="#about">Discover more</a>
+    </div>
+  </section>
+
   <!-- ABOUT -->
-  <section id="about" class="wrap">
-    <div class="hero-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
-    <div class="hero">
-      <div class="hero-photo" id="heroPhoto"></div>
-      <div class="hero-text">
-        <h1>Hi, I'm <span id="firstName"></span></h1>
-        <p class="rotator">I build <span class="rot-wrap"><span id="rotWord">robots</span></span></p>
+  <section id="about" class="mh-band">
+    <div class="wrap mh-about">
+      <dl class="mh-info" id="infoCard"></dl>
+      <div class="mh-bio">
         <div id="aboutText"></div>
-      </div>
-      <aside class="hero-side">
-        <div id="heroChips"></div>
         <div class="socials" id="heroSocials"></div>
-      </aside>
-    </div>
-
-
-    <div class="overview">
-      <div class="panel">
-        <div class="eyebrow">What I do</div>
-        <div id="whatIDo"></div>
-      </div>
-      <div class="panel">
-        <div class="eyebrow">Skill graph</div>
-        <div class="graph-row">
-          <svg id="skillGraph" viewBox="0 0 260 260" role="img" aria-label="Skill graph by discipline"></svg>
-          <div>
-            <ul class="disc-list" id="discList"></ul>
-            <a class="link-arrow" href="skill-graph.html">Explore the skill graph <i class="bi bi-arrow-right"></i></a>
-          </div>
-        </div>
       </div>
     </div>
   </section>
 
-  <!-- IN MOTION (animated showcase) -->
-  <section id="motion" class="wrap">
-    <div class="section-title"><h2>In Motion</h2><p>What my projects do, in numbers.</p></div>
-    <div class="bento">
-      <article class="tile reveal">
-        <div class="tile-stage term" aria-label="Results from my projects, typed out like a terminal">
-          <div class="term-bar"><i></i><i></i><i></i><span>~/projects</span></div>
-          <pre id="termOut"></pre>
-        </div>
-        <div class="tile-cap"><h3>Measured results</h3><p>Real numbers from my projects.</p>
-          <a href="#projects">See the projects <i class="bi bi-arrow-right"></i></a></div>
-      </article>
-      <article class="tile reveal">
-        <div class="tile-stage">
-          <canvas id="pendulum" width="520" height="340" aria-label="Animated PID-balanced inverted pendulum"></canvas>
-          <span class="live-badge"><i></i>LIVE SIM</span>
-          <button class="sim-toggle" id="simToggle" type="button" aria-pressed="false"><i class="bi bi-pause-fill"></i><span>Pause</span></button>
-        </div>
-        <div class="tile-cap"><h3>PID cart-pole, live</h3><p>My controller, recovering from pushes.</p>
-          <a href="#project-pid" data-proj-id="pid">How I built it <i class="bi bi-arrow-right"></i></a></div>
-      </article>
-      <article class="tile reveal">
-        <div class="tile-stage feed"><div class="feed-track" id="feedTrack"></div></div>
-        <div class="tile-cap"><h3>Teams I work with</h3>
-          <a href="#resume">See my experience <i class="bi bi-arrow-right"></i></a></div>
-      </article>
+  <!-- EDUCATION -->
+  <section id="education-sec" class="mh-band tint">
+    <div class="wrap">
+      <h2 class="mh-h2">My Education</h2>
+      <ol class="vtl" id="eduTL"></ol>
     </div>
   </section>
 
-  <!-- RESUME -->
-  <section id="resume" class="wrap">
-    <div class="section-title"><h2>Resume</h2></div>
-
-    <div class="timeline panel-white" id="timeline"></div>
-
-    <div class="tabs" role="tablist" aria-label="Resume sections">
-      <button role="tab" id="t-work" aria-controls="p-work" aria-selected="true"><i class="bi bi-briefcase"></i>Professional<span class="n" data-count="work"></span></button>
-      <button role="tab" id="t-club" aria-controls="p-club" aria-selected="false" tabindex="-1"><i class="bi bi-search"></i>Research &amp; clubs<span class="n" data-count="club"></span></button>
-      <button role="tab" id="t-lead" aria-controls="p-lead" aria-selected="false" tabindex="-1"><i class="bi bi-people"></i>Leadership<span class="n" data-count="lead"></span></button>
-      <button role="tab" id="t-edu" aria-controls="p-edu" aria-selected="false" tabindex="-1"><i class="bi bi-mortarboard"></i>Education</button>
+  <!-- EXPERIENCE -->
+  <section id="experience-sec" class="mh-band">
+    <div class="wrap">
+      <h2 class="mh-h2">My Experience</h2>
+      <ol class="vtl" id="expTL"></ol>
     </div>
-    <div class="tab-panel" role="tabpanel" id="p-work" aria-labelledby="t-work"><div id="experience"></div></div>
-    <div class="tab-panel" role="tabpanel" id="p-club" aria-labelledby="t-club" hidden><div id="experience-clubs"></div></div>
-    <div class="tab-panel" role="tabpanel" id="p-lead" aria-labelledby="t-lead" hidden><div class="lead-grid" id="leadership"></div></div>
-    <div class="tab-panel" role="tabpanel" id="p-edu" aria-labelledby="t-edu" hidden><div class="edu-grid" id="education"></div></div>
   </section>
 
-  <!-- SKILLS -->
-  <section id="skills" class="wrap">
-    <div class="section-title"><h2>Skills</h2></div>
-    <div class="marquee" aria-label="Tools I use"><div class="mq-row" id="mq1"></div><div class="mq-row rev" id="mq2"></div></div>
-    <div class="skills-card panel-white">
-      <div class="stats" id="skillStats"></div>
-      <div class="skills-grid">
-        <div>
-          <div class="eyebrow">Skills by discipline</div>
-          <div id="discBars"></div>
-        </div>
-        <div>
-          <div class="eyebrow">Most used across my work</div>
-          <div class="chips" id="topSkills"></div>
-        </div>
-      </div>
-      <a class="btn-primary big" href="skill-graph.html">Explore the full skill graph <i class="bi bi-arrow-right"></i></a>
+  <!-- LEADERSHIP -->
+  <section id="leadership-sec" class="mh-band tint">
+    <div class="wrap">
+      <h2 class="mh-h2">Leadership</h2>
+      <ol class="vtl" id="leadTL"></ol>
     </div>
   </section>
 
   <!-- PROJECTS -->
-  <section id="projects" class="wrap">
-    <div class="section-title"><h2>Projects</h2></div>
-    <div class="project-grid" id="projectGrid"></div>
+  <section id="projects" class="mh-band">
+    <div class="wrap">
+      <h2 class="mh-h2">My Projects</h2>
+      <div class="project-grid" id="projectGrid"></div>
+    </div>
   </section>
 
-  <!-- INTERESTS -->
-  <section id="interests" class="wrap">
-    <div class="section-title"><h2>Interests</h2></div>
-    <div class="interest-grid" id="interestGrid"></div>
+  <!-- LIVE DEMOS -->
+  <section id="motion" class="mh-band tint">
+    <div class="wrap">
+      <h2 class="mh-h2">Live Demos</h2>
+      <div class="bento two">
+        <article class="tile">
+          <div class="tile-stage">
+            <canvas id="pendulum" width="520" height="340" aria-label="Animated PID-balanced inverted pendulum"></canvas>
+            <span class="live-badge"><i></i>LIVE SIM</span>
+            <button class="sim-toggle" id="simToggle" type="button" aria-pressed="false"><i class="bi bi-pause-fill"></i><span>Pause</span></button>
+          </div>
+          <div class="tile-cap"><h3>PID cart-pole, live</h3><p>My controller, recovering from pushes.</p>
+            <a href="#project-pid" data-proj-id="pid">How I built it <i class="bi bi-arrow-right"></i></a></div>
+        </article>
+        <article class="tile">
+          <div class="tile-stage term" aria-label="Results from my projects, typed out like a terminal">
+            <div class="term-bar"><i></i><i></i><i></i><span>~/projects</span></div>
+            <pre id="termOut"></pre>
+          </div>
+          <div class="tile-cap"><h3>Measured results</h3><p>Real numbers from my projects.</p>
+            <a href="#projects">See the projects <i class="bi bi-arrow-right"></i></a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="mh-band">
+    <div class="wrap">
+      <h2 class="mh-h2">My Skills</h2>
+      <div class="skills-card panel-white">
+        <div class="stats" id="skillStats"></div>
+        <div class="skills-grid">
+          <div>
+            <div class="eyebrow">Skills by discipline</div>
+            <div id="discBars"></div>
+          </div>
+          <div>
+            <div class="eyebrow">Most used across my work</div>
+            <div class="chips" id="topSkills"></div>
+          </div>
+        </div>
+        <a class="btn-primary big" href="skill-graph.html">Explore the full skill graph <i class="bi bi-arrow-right"></i></a>
+      </div>
+    </div>
   </section>
 </main>
 
@@ -157,7 +144,7 @@
   <small>© <span id="year"></span> Vivaan Vora</small>
 </footer>
 
-<a href="#about" id="scroll-top" aria-label="Back to top"><i class="bi bi-arrow-up"></i></a>
+<a href="#home" id="scroll-top" aria-label="Back to top"><i class="bi bi-arrow-up"></i></a>
 
 <!-- Skill drawer -->
 <div class="drawer-backdrop" id="drawerBg"></div>
