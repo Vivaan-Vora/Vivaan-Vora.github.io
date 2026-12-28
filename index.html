@@ -8,89 +8,174 @@
   <meta property="og:title" content="Vivaan Vora | Robotics Engineering">
   <meta property="og:description" content="Robotics Engineering @ UC Santa Cruz: computer vision, controls, embedded systems, and ML.">
   <meta property="og:image" content="https://vivaan-vora.github.io/assets/img/projects/routix-2d-3d.jpg">
-  <meta name="color-scheme" content="light dark">
-  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="data:,">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link href="assets/css/site.css" rel="stylesheet">
-  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+  <script>try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="layout">
-  <header class="side">
-    <div class="side-inner">
-      <h1 class="name"><a href="#about">Vivaan Vora</a></h1>
-      <p class="title">Robotics Engineering · UC Santa Cruz</p>
-      <p class="pitch" id="pitch"></p>
+<header id="header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#about">Vivaan Vora</a>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to dark mode"><i class="bi bi-moon-stars"></i></button>
+    <button class="menu-btn" aria-label="Open menu"><i class="bi bi-list"></i></button>
+    <nav id="navmenu">
+      <a href="#about" class="active">About</a>
+      <a href="#resume">Resume</a>
+      <a href="#skills">Skills</a>
+      <a href="skill-graph.html">Skill Graph</a>
+      <a href="#projects">Projects</a>
+      <a href="#interests">Interests</a>
+    </nav>
+  </div>
+</header>
 
-      <ul class="socials" id="socials"></ul>
-
-      <nav class="toc" aria-label="Sections">
-        <a href="#about">About</a>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
-        <a href="skill-graph.html" class="ext">Skill graph</a>
-      </nav>
-
-      <figure class="sim" aria-labelledby="simCap">
-        <div class="sim-stage">
-          <canvas id="pendulum" width="520" height="300" aria-label="Live PID-balanced cart-pole simulation"></canvas>
-          <button class="sim-toggle" id="simToggle" type="button" aria-pressed="false"></button>
-        </div>
-        <figcaption id="simCap"><b>PID cart-pole, live.</b> A simplified in-browser version of my controller. It recovers from a push every few&nbsp;seconds. <a href="#project-pid" data-open="pid">How I built it</a></figcaption>
-      </figure>
-
+<main id="main">
+  <!-- ABOUT -->
+  <section id="about" class="wrap">
+    <div class="hero-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+    <div class="hero">
+      <div class="hero-photo" id="heroPhoto"></div>
+      <div class="hero-text">
+        <h1>Hi, I'm <span id="firstName"></span></h1>
+        <p class="rotator">I build <span class="rot-wrap"><span id="rotWord">robots</span></span></p>
+        <div id="aboutText"></div>
+      </div>
+      <aside class="hero-side">
+        <div id="heroChips"></div>
+        <div class="socials" id="heroSocials"></div>
+      </aside>
     </div>
-  </header>
 
-  <main id="main" class="content">
-    <section id="about" aria-label="About">
-      <div id="aboutText" class="prose"></div>
-      <dl class="facts" id="facts"></dl>
-    </section>
 
-    <section id="experience">
-      <h2>Experience</h2>
-      <h3 class="group">Professional</h3>
-      <ol class="rows" id="expWork"></ol>
-      <h3 class="group">Research &amp; clubs</h3>
-      <ol class="rows" id="expClubs"></ol>
-      <h3 class="group">Leadership</h3>
-      <ol class="rows" id="leadership"></ol>
-      <h3 class="group">Education</h3>
-      <div class="rows" id="education"></div>
-    </section>
+    <div class="overview">
+      <div class="panel">
+        <div class="eyebrow">What I do</div>
+        <div id="whatIDo"></div>
+      </div>
+      <div class="panel">
+        <div class="eyebrow">Skill graph</div>
+        <div class="graph-row">
+          <svg id="skillGraph" viewBox="0 0 260 260" role="img" aria-label="Skill graph by discipline"></svg>
+          <div>
+            <ul class="disc-list" id="discList"></ul>
+            <a class="link-arrow" href="skill-graph.html">Explore the skill graph <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <section id="projects">
-      <h2>Projects</h2>
-      <ol class="projects" id="projectList"></ol>
-    </section>
+  <!-- IN MOTION (animated showcase) -->
+  <section id="motion" class="wrap">
+    <div class="section-title"><h2>In Motion</h2><p>What my projects do, in numbers.</p></div>
+    <div class="bento">
+      <article class="tile reveal">
+        <div class="tile-stage term" aria-label="Results from my projects, typed out like a terminal">
+          <div class="term-bar"><i></i><i></i><i></i><span>~/projects</span></div>
+          <pre id="termOut"></pre>
+        </div>
+        <div class="tile-cap"><h3>Measured results</h3><p>Real numbers from my projects.</p>
+          <a href="#projects">See the projects <i class="bi bi-arrow-right"></i></a></div>
+      </article>
+      <article class="tile reveal">
+        <div class="tile-stage">
+          <canvas id="pendulum" width="520" height="340" aria-label="Animated PID-balanced inverted pendulum"></canvas>
+          <span class="live-badge"><i></i>LIVE SIM</span>
+          <button class="sim-toggle" id="simToggle" type="button" aria-pressed="false"><i class="bi bi-pause-fill"></i><span>Pause</span></button>
+        </div>
+        <div class="tile-cap"><h3>PID cart-pole, live</h3><p>My controller, recovering from pushes.</p>
+          <a href="#project-pid" data-proj-id="pid">How I built it <i class="bi bi-arrow-right"></i></a></div>
+      </article>
+      <article class="tile reveal">
+        <div class="tile-stage feed"><div class="feed-track" id="feedTrack"></div></div>
+        <div class="tile-cap"><h3>Teams I work with</h3>
+          <a href="#resume">See my experience <i class="bi bi-arrow-right"></i></a></div>
+      </article>
+    </div>
+  </section>
 
-    <section id="skills">
-      <h2>Skills</h2>
-      <div id="skillGroups"></div>
-      <a class="more-link" href="skill-graph.html">See how every skill connects in the skill graph</a>
-      <h3 class="group">Interests</h3>
-      <ul class="interests" id="interests"></ul>
-    </section>
+  <!-- RESUME -->
+  <section id="resume" class="wrap">
+    <div class="section-title"><h2>Resume</h2></div>
 
-    <footer class="foot">
-      <p>Thanks for visiting.</p>
-      <p class="small">© <span id="year"></span> Vivaan Vora. Built by hand with HTML, CSS, and JavaScript.</p>
-    </footer>
-  </main>
+    <div class="timeline panel-white" id="timeline"></div>
+
+    <div class="tabs" role="tablist" aria-label="Resume sections">
+      <button role="tab" id="t-work" aria-controls="p-work" aria-selected="true"><i class="bi bi-briefcase"></i>Professional<span class="n" data-count="work"></span></button>
+      <button role="tab" id="t-club" aria-controls="p-club" aria-selected="false" tabindex="-1"><i class="bi bi-search"></i>Research &amp; clubs<span class="n" data-count="club"></span></button>
+      <button role="tab" id="t-lead" aria-controls="p-lead" aria-selected="false" tabindex="-1"><i class="bi bi-people"></i>Leadership<span class="n" data-count="lead"></span></button>
+      <button role="tab" id="t-edu" aria-controls="p-edu" aria-selected="false" tabindex="-1"><i class="bi bi-mortarboard"></i>Education</button>
+    </div>
+    <div class="tab-panel" role="tabpanel" id="p-work" aria-labelledby="t-work"><div id="experience"></div></div>
+    <div class="tab-panel" role="tabpanel" id="p-club" aria-labelledby="t-club" hidden><div id="experience-clubs"></div></div>
+    <div class="tab-panel" role="tabpanel" id="p-lead" aria-labelledby="t-lead" hidden><div class="lead-grid" id="leadership"></div></div>
+    <div class="tab-panel" role="tabpanel" id="p-edu" aria-labelledby="t-edu" hidden><div class="edu-grid" id="education"></div></div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="wrap">
+    <div class="section-title"><h2>Skills</h2></div>
+    <div class="marquee" aria-label="Tools I use"><div class="mq-row" id="mq1"></div><div class="mq-row rev" id="mq2"></div></div>
+    <div class="skills-card panel-white">
+      <div class="stats" id="skillStats"></div>
+      <div class="skills-grid">
+        <div>
+          <div class="eyebrow">Skills by discipline</div>
+          <div id="discBars"></div>
+        </div>
+        <div>
+          <div class="eyebrow">Most used across my work</div>
+          <div class="chips" id="topSkills"></div>
+        </div>
+      </div>
+      <a class="btn-primary big" href="skill-graph.html">Explore the full skill graph <i class="bi bi-arrow-right"></i></a>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="wrap">
+    <div class="section-title"><h2>Projects</h2></div>
+    <div class="project-grid" id="projectGrid"></div>
+  </section>
+
+  <!-- INTERESTS -->
+  <section id="interests" class="wrap">
+    <div class="section-title"><h2>Interests</h2></div>
+    <div class="interest-grid" id="interestGrid"></div>
+  </section>
+</main>
+
+<footer id="footer">
+  <p>Thanks for visiting.</p>
+  <div class="socials light" id="footSocials"></div>
+  <small>© <span id="year"></span> Vivaan Vora</small>
+</footer>
+
+<a href="#about" id="scroll-top" aria-label="Back to top"><i class="bi bi-arrow-up"></i></a>
+
+<!-- Skill drawer -->
+<div class="drawer-backdrop" id="drawerBg"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <button class="close" id="drawerClose" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+  <div id="drawerBody"></div>
+</aside>
+
+<!-- Project modal -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-card" role="dialog" aria-modal="true">
+    <button class="close" id="modalClose" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+    <div id="modalBody"></div>
+  </div>
 </div>
 
-<dialog class="modal" id="modal" aria-labelledby="mTitle">
-  <button class="close" id="modalClose" type="button" aria-label="Close"></button>
-  <div id="modalBody"></div>
-</dialog>
-
 <script src="assets/js/data.js"></script>
-<script src="assets/js/site.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/motion.js"></script>
 </body>
 </html>

@@ -9,8 +9,7 @@ const PROFILE = {
   first: "Vivaan",
   photo: "",               // e.g. "assets/img/headshot.jpg" — leave "" to show initials
   about: [
-    "I am a Robotics Engineering student at UC Santa Cruz working where hardware meets software. My projects include real-time computer vision on a Raspberry Pi, wearable sensor fusion for fall detection, feedback-control simulation, and warehouse navigation agents.",
-    "I am currently a Robotics & ML Intern at KnowYi Technologies and an undergraduate researcher in reinforcement learning for autonomous driving and multi-agent AI systems. I am also VP of Operations at Blueprint at UCSC, which builds software for nonprofits, and an Eagle Scout. I am seeking robotics, embedded, and ML engineering internships."
+    "Robotics Engineering student at UC Santa Cruz, working where hardware meets software: computer vision, controls, embedded systems, and machine learning."
   ],
   chips: [
     { icon: "bi-geo-alt-fill", text: "Santa Cruz, CA" },

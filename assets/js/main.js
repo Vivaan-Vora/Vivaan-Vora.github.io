@@ -39,7 +39,7 @@
     $("#firstName").textContent = PROFILE.first;
     set("#aboutText", PROFILE.about.map(p => `<p>${esc(p)}</p>`).join(""));
     const initials = PROFILE.name.split(" ").map(w => w[0]).join("");
-    set("#heroPhoto", PROFILE.photo ? `<img src="${esc(PROFILE.photo)}" alt="${esc(PROFILE.name)}">` : `<div class="geo" id="geo" role="img" aria-label="${esc(initials)} geometric monogram"><span class="geo-mono">${initials}</span></div>`);
+    set("#heroPhoto", PROFILE.photo ? `<img src="${esc(PROFILE.photo)}" alt="${esc(PROFILE.name)}">` : `<div class="geo" id="geo" role="img" aria-label="Geometric tile pattern"></div>`);
     set("#heroChips", PROFILE.chips.map(c => `<span class="pill"><i class="bi ${c.icon}"></i>${esc(c.text)}</span>`).join(""));
     set("#whatIDo", PROFILE.whatIDo.map(w =>
       `<div class="do-item"><span class="ic"><i class="bi ${w.icon}"></i></span><div><b>${esc(w.title)}</b><span>${esc(w.sub)}</span></div></div>`).join(""));
@@ -68,7 +68,7 @@
       hubs += `<circle class="hub" data-d="${k}" cx="${hx}" cy="${hy}" r="${labels ? 11 : 6.5}" fill="${col}"><title>${esc(DISCIPLINES[k].name)}</title></circle>`;
       a0 += span + gap;
     });
-    const center = labels ? `<circle cx="${C}" cy="${C}" r="30" fill="#0f2e33"/><text x="${C}" y="${C}" dy=".35em" text-anchor="middle" class="center-label">VV</text>` : `<circle cx="${C}" cy="${C}" r="4" fill="#0f2e33"/>`;
+    const center = labels ? `<circle cx="${C}" cy="${C}" r="30" fill="#0f2e33"/><text x="${C}" y="${C}" dy=".35em" text-anchor="middle" class="center-label"></text>` : `<circle cx="${C}" cy="${C}" r="4" fill="#0f2e33"/>`;
     svg.innerHTML = lines + hubs + dots + txt + center;
   }
   const discList = () => Object.keys(SKILLS).map(k =>
@@ -111,7 +111,7 @@
       <div class="tl-today" style="left:calc(220px + (100% - 220px) * ${((TODAY + 1 - lo) / span).toFixed(4)})"></div></div>`);
     $("#timeline").addEventListener("click", ev => {
       const b = ev.target.closest("[data-exp]"); if (!b) return;
-      const card = $(`#exp-${b.dataset.exp}`); card.classList.add("open"); card.scrollIntoView({ behavior: "smooth", block: "center" });
+      const card = $(`#exp-${b.dataset.exp}`); showTabFor(card); card.classList.add("open"); card.scrollIntoView({ behavior: "smooth", block: "center" });
     });
   }
 
@@ -139,6 +139,22 @@
     const b = ev.target.closest(".see-more"); if (!b) return;
     const c = b.closest(".exp-card"); c.classList.toggle("open"); b.setAttribute("aria-expanded", c.classList.contains("open"));
   });
+  /* ---------- resume tabs ---------- */
+  const tabs = $$('.tabs [role="tab"]');
+  const pick = t => {
+    tabs.forEach(b => { const on = b === t; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; $("#" + b.getAttribute("aria-controls")).hidden = !on; });
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => pick(t));
+    t.addEventListener("keydown", e => {
+      const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!d) return;
+      const n = tabs[(i + d + tabs.length) % tabs.length]; pick(n); n.focus();
+    });
+  });
+  const cnt = { work: EXPERIENCE.filter(e => e.type === "work").length, club: EXPERIENCE.filter(e => e.type === "club").length, lead: LEADERSHIP.length };
+  $$("[data-count]").forEach(s => (s.textContent = cnt[s.dataset.count]));
+  const showTabFor = el => { const pnl = el && el.closest(".tab-panel"); if (pnl) pick($(`[aria-controls="${pnl.id}"]`)); };
+
   set("#leadership", LEADERSHIP.map((e, i) => `
     <article class="lead-card reveal" id="lead-${i}">
       <div class="edu-head"><span class="logo">${esc(e.logo)}</span><div><h4>${esc(e.role)}</h4><div class="org">${esc(e.org)}</div></div></div>
@@ -165,6 +181,7 @@
     return `<button class="p-card reveal" data-proj="${i}">
       <div class="p-img"><img src="${esc(p.cover)}" alt="${esc(p.title)}" loading="lazy">
         ${p.tag ? `<span class="p-flag">${esc(p.tag)}</span>` : ""}
+        ${p.stats && p.stats[0] ? `<span class="p-stat"><b>${esc(p.stats[0][0])}</b>${esc(p.stats[0][1])}</span>` : ""}
         ${n || p.link ? `<span class="p-count">${n ? `<i class="bi bi-images"></i>${n}` : ""}${p.link ? ' <i class="bi bi-github"></i>' : ""}</span>` : ""}</div>
       <div class="p-body">
         <div class="p-meta">${[p.year, p.org].filter(Boolean).map(esc).join(" · ") || "&nbsp;"}</div>
@@ -225,7 +242,7 @@
   document.addEventListener("click", ev => {
     const g = ev.target.closest("[data-goto]"); if (!g) return;
     if (IS_GRAPH) { location.href = "index.html#" + g.dataset.goto; return; }
-    closeDrawer(); const el = $("#" + g.dataset.goto);
+    closeDrawer(); const el = $("#" + g.dataset.goto); showTabFor(el);
     if (el.classList.contains("exp-card")) el.classList.add("open");
     el.scrollIntoView({ behavior: "smooth", block: "center" });
   });
@@ -252,6 +269,23 @@
       ${roles.length ? `<div class="eyebrow mt">Roles</div>${roles.map(useItem).join("")}` : ""}`);
   });
 
+  /* ---------- light / dark ---------- */
+  const themeBtn = $("#themeBtn");
+  if (themeBtn) {
+    const root = document.documentElement;
+    const paint = () => {
+      const d = root.dataset.theme === "dark";
+      themeBtn.innerHTML = `<i class="bi ${d ? "bi-sun" : "bi-moon-stars"}"></i>`;
+      themeBtn.setAttribute("aria-label", d ? "Switch to light mode" : "Switch to dark mode");
+    };
+    themeBtn.addEventListener("click", () => {
+      root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+      try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+      paint(); document.dispatchEvent(new Event("themechange"));
+    });
+    paint();
+  }
+
   /* ---------- nav, keyboard, scroll, reveal ---------- */
   document.addEventListener("keydown", ev => { if (ev.key === "Escape") { closeModal(); closeDrawer(); } });
   $(".menu-btn").onclick = () => $("#navmenu").classList.toggle("open");
@@ -277,5 +311,5 @@
   // deep links: #project-<id> opens a project; #exp-N opens a card
   const m = location.hash.match(/^#project-(.+)$/);
   if (m && modal) { const i = PROJECTS.findIndex(p => p.id === m[1]); if (i >= 0) { $("#projects").scrollIntoView(); openProject(i); } }
-  const ex = location.hash.match(/^#exp-(\d+)$/); if (ex && $(location.hash)) $(location.hash).classList.add("open");
+  const ex = location.hash.match(/^#exp-(\d+)$/); if (ex && $(location.hash)) { showTabFor($(location.hash)); $(location.hash).classList.add("open"); }
 })();

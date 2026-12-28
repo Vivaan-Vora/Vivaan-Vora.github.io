@@ -130,7 +130,7 @@
   el("circle", { r: 54, class: "pulse p2" }, rootG);
   el("circle", { r: 40, class: "core" }, rootG);
   const rt = el("text", { class: "lbl-root", dy: ".35em", "text-anchor": "middle" }, rootG);
-  rt.textContent = "VV";
+  rt.textContent = "Skills";
   requestAnimationFrame(() => svg.classList.add("ready"));
 
   /* ---------- pan / zoom ---------- */
@@ -426,7 +426,7 @@
   const input = $("#sgSearch"), results = $("#sgResults");
   const pool = [
     ...allSkills.map(s => ({ type: "skill", key: s, label: s, meta: DISCIPLINES[discOf[s]].name, c: col(discOf[s]) })),
-    ...items.map(it => ({ type: "item", key: it.id, label: it.title, meta: it.kind === "Project" ? "Project" : it.sub, c: "#17171a" }))
+    ...items.map(it => ({ type: "item", key: it.id, label: it.title, meta: it.kind === "Project" ? "Project" : it.sub, c: "#0f2e33" }))
   ];
   let hits = [], cur = -1;
   const showResults = () => {
