@@ -7,17 +7,6 @@
   const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 
-  /* ---------- marquee of tools ---------- */
-  const mq = $("#marquee");
-  if (mq && typeof SKILLS !== "undefined") {
-    const pick = ["Python", "C++", "C", "ROS2", "PyTorch", "OpenCV", "TensorFlow", "Computer Vision", "Reinforcement Learning", "Sensor Fusion",
-      "Raspberry Pi", "STM32", "Arduino", "SolidWorks", "Fusion 360", "TypeScript", "React", "FastAPI", "Gazebo", "MATLAB", "Git / GitHub"];
-    const disc = name => Object.keys(SKILLS).find(k => SKILLS[k].includes(name));
-    const row = list => list.filter(disc).map(n => `<span class="mq-item"><i style="background:${DISCIPLINES[disc(n)].color}"></i>${n}</span>`).join("");
-    const half = Math.ceil(pick.length / 2), a = row(pick.slice(0, half)), b = row(pick.slice(half));
-    mq.innerHTML = `<div class="mq-row"><div class="mq-track">${a}${a}</div></div><div class="mq-row rev"><div class="mq-track">${b}${b}</div></div>`;
-  }
-
   /* ---------- Lenis smooth scrolling (desktop only) ---------- */
   if (!RM && window.Lenis && matchMedia("(pointer: fine)").matches) {
     document.documentElement.style.scrollBehavior = "auto";
@@ -90,7 +79,7 @@
       if (RMq) { pos = target; vel = 0; }
       else { vel += ((target - pos) * 170 - vel * 19) * dt; pos += vel * dt; } // stiffness 170, damping 19
       draw();
-      const up = target > .98; bot.classList.toggle("up", up);
+      const up = target > .98; bot.classList.toggle("peek", up);
       raf = Math.abs(target - pos) < .0005 && Math.abs(vel) < .0005 ? 0 : requestAnimationFrame(step);
       if (!raf) { pos = target; draw(); }
     };
