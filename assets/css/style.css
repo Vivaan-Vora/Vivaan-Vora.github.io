@@ -1161,3 +1161,4 @@ html.embed #expBar{display:none}
 @media (max-width:700px){.cw-row{grid-template-columns:1fr;gap:8px}.cw dt{padding-top:0}}
 .cw-c{display:inline-block}.cw-c b{white-space:nowrap;margin-right:6px}
 .vt-meta .sep,.vt-line .sep{color:var(--body);opacity:.75;font-style:normal;font-weight:600}
+.cw dt{font-size:13px;padding-top:4px}
