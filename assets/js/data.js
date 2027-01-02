@@ -10,8 +10,8 @@ const PROFILE = {
   photo: "",               // e.g. "assets/img/headshot.jpg" — leave "" to show initials
   about: [
     "I'm a Robotics Engineering student at UC Santa Cruz, minoring in Technology and Information Management. I like the point where code meets the physical world: getting a camera to understand what it sees, a controller to keep something balanced, or a robot to find its way through a space.",
-    "Right now I do research in AI explainability and build assistive tech and flight-tracking systems with student teams at UCSC. Last summer I interned as a software engineer at EZRE, building accessible payment features for blind and low-vision users.",
-    "Outside of engineering, you'll usually find me on a court playing basketball, table tennis, or badminton. I also have a creative side: I love photography, art, drawing, and design."
+    "Right now I'm a Robotics & ML Intern at KnowYi Technologies, building a Python diagnosis system that separates real hardware faults from test-fixture problems when controllers fail to power on. Last summer I interned as a software engineer at EZRE, building accessible payment features for blind and low-vision users.",
+    "Outside of engineering, I play basketball, table tennis, and badminton. Also, I have a creative side: photography, art, drawing, and design.",
   ],
   chips: [
     { icon: "bi-geo-alt-fill", text: "Santa Cruz, CA" },
@@ -35,9 +35,13 @@ const EDUCATION = [
     school: "University of California, Santa Cruz",
     logo: "UCSC",
     notes: ["Minor in Technology and Information Management"],
-    coursework: ["Data Structures and Algorithms", "Computer Systems and Assembly", "Computer Systems and C Programming",
-      "Logic Design", "Statics and Mechanics of Materials", "Linear Algebra", "Differential Equations",
-      "Vector Calculus", "Probability and Statistics", "Discrete Mathematics", "Physics (Mechanics, E&M)"]
+    coursework: [
+      { group: "Robotics & Computer Engineering", courses: [["ECE 13", "Computer Systems and C Programming", "https://catalog.ucsc.edu/en/current/general-catalog/courses/ece-electrical-and-computer-engineering/lower-division/ece-13"]] },
+      { group: "Computer Science", courses: [["CSE 12", "Computer Systems and Assembly Language", "https://catalog.ucsc.edu/en/current/general-catalog/courses/cse-computer-science-and-engineering/lower-division/cse-12"], ["CSE 16", "Applied Discrete Mathematics", "https://catalog.ucsc.edu/en/current/general-catalog/courses/cse-computer-science-and-engineering/lower-division/cse-16"], ["CSE 30", "Programming Abstractions: Python", "https://catalog.ucsc.edu/en/current/general-catalog/courses/cse-computer-science-and-engineering/lower-division/cse-30"], ["CSE 101", "Data Structures and Algorithms", "https://catalog.ucsc.edu/en/current/general-catalog/courses/cse-computer-science-and-engineering/upper-division/cse-101"]] },
+      { group: "Math", courses: [["MATH 19A", "Calculus I", "https://catalog.ucsc.edu/en/current/general-catalog/courses/math-mathematics/lower-division/math-19a"], ["MATH 19B", "Calculus II", "https://catalog.ucsc.edu/en/current/general-catalog/courses/math-mathematics/lower-division/math-19b"], ["MATH 23A", "Vector Calculus", "https://catalog.ucsc.edu/en/current/general-catalog/courses/math-mathematics/lower-division/math-23a"], ["AM 10", "Linear Algebra for Engineers", "https://catalog.ucsc.edu/en/current/general-catalog/courses/am-applied-mathematics/lower-division/am-10"], ["AM 20", "Ordinary Differential Equations for Engineers", "https://catalog.ucsc.edu/en/current/general-catalog/courses/am-applied-mathematics/lower-division/am-20"], ["CSE 107", "Probability and Statistics for Engineers", "https://catalog.ucsc.edu/en/current/general-catalog/courses/cse-computer-science-and-engineering/upper-division/cse-107"]] },
+      { group: "Physics", courses: [["PHYS 5A", "Introduction to Physics I (Mechanics) + Lab", "https://catalog.ucsc.edu/en/current/general-catalog/courses/phys-physics/lower-division/phys-5a"], ["PHYS 5C", "Introduction to Physics III (E&M) + Lab", "https://catalog.ucsc.edu/en/current/general-catalog/courses/phys-physics/lower-division/phys-5c"]] },
+      { group: "Technology & Information Management", courses: [["TIM 50", "Business Information Systems", "https://catalog.ucsc.edu/en/current/general-catalog/courses/tim-technology-information-management/lower-division/tim-50"], ["TIM 80C", "Starting a New Technology Company", "https://catalog.ucsc.edu/en/current/general-catalog/courses/tim-technology-information-management/lower-division/tim-80c"], ["TIM 170", "Management of Technology Seminar", "https://catalog.ucsc.edu/en/current/general-catalog/courses/tim-technology-information-management/upper-division/tim-170"], ["TIM 172A", "Introduction to Management of Technology I", "https://catalog.ucsc.edu/en/current/general-catalog/courses/tim-technology-information-management/upper-division/tim-172a"]] }
+    ]
   }
 ];
 

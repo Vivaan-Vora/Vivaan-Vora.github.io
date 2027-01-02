@@ -88,7 +88,7 @@
       <div class="edu-card">
         <div class="edu-head"><span class="logo"><i class="bi bi-journal-code"></i></span>
           <div><h4>Relevant Coursework</h4><div class="org">${esc(e.school)}</div></div></div>
-        <div class="course-list">${e.coursework.map(c => `<span>${esc(c)}</span>`).join("")}</div>
+        <div class="course-list">${e.coursework.flatMap(g => g.courses).map(c => `<span>${esc(c[1])}</span>`).join("")}</div>
       </div>`);
   }
 
@@ -284,7 +284,9 @@
     set("#eduTL", vCard("edu-0", e.school, ["Bachelor of Science"], `
       <p class="vt-line"><b>Major:</b> Robotics Engineering</p>
       <p class="vt-line"><b>Minor:</b> ${esc((e.notes[0] || "").replace(/^Minor in /, ""))}</p>
-      <p class="vt-line"><b>Relevant coursework:</b> ${e.coursework.map(esc).join(", ")}</p>`, ""));
+      <p class="vt-line"><b>Coursework</b></p>
+      <dl class="cw">${e.coursework.map(g => `<div class="cw-row"><dt>${esc(g.group)}</dt><dd>${g.courses.map(([code, title, url]) =>
+        `<a class="cw-c" href="${esc(url)}" target="_blank" rel="noopener"><b>${esc(code)}</b> ${esc(title)}</a>`).join("")}</dd></div>`).join("")}</dl>`, ""));
     const rows = EXPERIENCE.map((e, i) => [e, i]).sort((a, b) => (b[0].start > a[0].start ? 1 : -1));
     const exp = type => rows.filter(([e]) => e.type === type).map(([e, i]) =>
       vCard(`exp-${i}`, e.org, [e.role, e.where, range(e)], bullets(e.points), `exp-${i}`, e.url)).join("");

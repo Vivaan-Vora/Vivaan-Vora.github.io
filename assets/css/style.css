@@ -1148,3 +1148,14 @@ p{text-wrap:pretty}
 }
 @media (max-width:1100px){.header-inner #themeBtn{order:2}.header-inner .menu-btn{order:3;margin-left:6px}}
 html.embed #expBar{display:none}
+/* coursework: grouped, each course links to its UCSC catalog page */
+.cw{margin:10px 0 0;display:grid;gap:0}
+.cw-row{display:grid;grid-template-columns:200px 1fr;gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+.cw-row:first-child{border-top:0;padding-top:4px}
+.cw dt{font:600 12px/1.5 "JetBrains Mono",monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding-top:5px}
+.cw dd{margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.cw-c{display:inline-flex;gap:6px;align-items:baseline;padding:5px 10px;border:1px solid var(--line);color:var(--body);font-size:14px;line-height:1.4;text-decoration:none;transition:border-color .2s,color .2s,background .2s}
+.cw-c b{font:600 12px "JetBrains Mono",monospace;color:var(--accent,#0b7468)}
+.cw-c:hover,.cw-c:focus-visible{border-color:var(--accent,#0b7468);color:var(--heading)}
+@media (max-width:700px){.cw-row{grid-template-columns:1fr;gap:8px}.cw dt{padding-top:0}}
+.cw-c{display:inline-block}.cw-c b{white-space:nowrap;margin-right:6px}
