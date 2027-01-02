@@ -106,8 +106,8 @@
         const fields = { name: form.name.value, email: form.email.value, subject: "Portfolio: " + form.subject.value, message: form.message.value };
         // Web3Forms when a key is set (public key, safe to ship), otherwise FormSubmit
         const res = WEB3FORMS_KEY
-          ? await fetch("https://api.web3forms.com/submit", { method: "POST", signal: ctl.signal, headers: { "Content-Type": "application/json", Accept: "application/json" },
-              body: JSON.stringify({ access_key: WEB3FORMS_KEY, from_name: "Portfolio contact form", replyto: fields.email, ...fields }) })
+          ? await fetch("https://api.web3forms.com/submit", { method: "POST", signal: ctl.signal,
+              body: (() => { const fd = new FormData(); Object.entries({ access_key: WEB3FORMS_KEY, from_name: "Portfolio contact form", replyto: fields.email, ...fields }).forEach(([k, v]) => fd.append(k, v)); return fd; })() })
           : await fetch("https://formsubmit.co/ajax/vivora@ucsc.edu", { method: "POST", signal: ctl.signal, headers: { "Content-Type": "application/json", Accept: "application/json" },
               body: JSON.stringify({ ...fields, _subject: fields.subject, _replyto: fields.email, _template: "table", _captcha: "false" }) });
         clearTimeout(timer);
