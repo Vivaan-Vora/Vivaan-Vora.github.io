@@ -125,11 +125,13 @@ const LEADERSHIP = [
   {
     role: "Fundraising Chair", org: "Project RISHI Chapter at UCSC", url: "https://www.projectrishi.org/", logo: "PR", start: "2026-03", end: null,
     summary: "Lead fundraising outreach to 30+ donors and track finances for rural development projects.",
+    points: ["Lead fundraising outreach to 30+ donors.", "Track finances for rural development projects."],
     skills: []
   },
   {
     role: "Eagle Scout", org: "Boy Scouts of America", logo: "BSA", start: "2017-01", end: "2024-09", label: "Jan 2017 – Sep 2024",
     summary: "Held 5 troop leadership roles over 7 years, led weekly meetings, and contributed 350+ service hours.",
+    points: ["Held 5 troop leadership roles over 7 years.", "Led weekly troop meetings.", "Contributed 350+ service hours."],
     skills: []
   }
 ];

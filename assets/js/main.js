@@ -284,7 +284,7 @@
     set("#eduTL", vCard("edu-0", e.school, ["Bachelor of Science"], `
       <p class="vt-line"><b>Major:</b> Robotics Engineering</p>
       <p class="vt-line"><b>Minor:</b> ${esc((e.notes[0] || "").replace(/^Minor in /, ""))}</p>
-      <p class="vt-line"><b>Coursework</b></p>
+      <p class="vt-line"><b>Coursework:</b></p>
       <dl class="cw">${e.coursework.map(g => `<div class="cw-row"><dt>${esc(g.group)}</dt><dd>${g.courses.map(([code, title, url]) =>
         `<a class="cw-c" href="${esc(url)}" target="_blank" rel="noopener"><b>${esc(code)}</b> ${esc(title)}</a>`).join("")}</dd></div>`).join("")}</dl>`, ""));
     const rows = EXPERIENCE.map((e, i) => [e, i]).sort((a, b) => (b[0].start > a[0].start ? 1 : -1));
@@ -296,7 +296,7 @@
     // leadership: roles kept in EXPERIENCE with type "lead" plus the LEADERSHIP list, newest first
     const leadRows = [
       ...rows.filter(([e]) => e.type === "lead").map(([e, i]) => [e.start, vCard(`exp-${i}`, e.org, [e.role, e.where, range(e)], bullets(e.points), `exp-${i}`, e.url)]),
-      ...LEADERSHIP.map((e, i) => [e.start, vCard(`lead-${i}`, e.org, [e.role, range(e)], `<p class="vt-line">${esc(e.summary)}</p>`, e.skills.length ? `lead-${i}` : "", e.url)])
+      ...LEADERSHIP.map((e, i) => [e.start, vCard(`lead-${i}`, e.org, [e.role, range(e)], bullets(e.points || [e.summary]), e.skills.length ? `lead-${i}` : "", e.url)])
     ].sort((a, b) => (b[0] > a[0] ? 1 : -1));
     set("#leadTL", leadRows.map(r => r[1]).join(""));
     set("#infoCard", [["Name", PROFILE.name], ["School", e.school], ["Major", "Robotics Engineering"], ["Minor", (e.notes[0] || "").replace(/^Minor in /, "")]]
