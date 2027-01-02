@@ -111,7 +111,7 @@
         clearTimeout(timer);
         const j = await res.json().catch(() => ({}));
         if (res.ok && String(j.success) === "true") {
-          set("sent", "Sent! Thanks for reaching out, I'll reply soon."); document.dispatchEvent(new CustomEvent("cf:sent", { detail: btn })); lbl.textContent = "Sent"; form.reset();
+          set("sent", "Message sent. Thanks for reaching out, I'll be in touch soon."); document.dispatchEvent(new CustomEvent("cf:sent", { detail: btn })); lbl.textContent = "Sent"; form.reset();
           setTimeout(() => { lbl.textContent = "Send message"; btn.disabled = false; form.dataset.state = ""; }, 4000);
           return;
         }
