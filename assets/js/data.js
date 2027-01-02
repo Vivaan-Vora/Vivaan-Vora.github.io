@@ -96,7 +96,7 @@ const EXPERIENCE = [
     points: [
       "Built sensor fusion pipelines that merge accelerometer and gyroscope streams to classify 6 human activities.",
       "Trained and tuned a Random Forest fall-detection classifier to 97% accuracy on 2,400 labeled samples.",
-      "Tactile Maps: built a pipeline that registers the map page, tracks fingertip coordinates, and computes dwell times across 200+ recorded sessions.",
+      "Worked on a Tactile Maps project, building a pipeline that registers the map page, tracks fingertip coordinates, and computes dwell times across 200+ recorded sessions.",
       "Tactile Maps: contributed 16 of 43 commits (Aug to Nov 2026) to a 20-file Python codebase, including architecture documentation and a documented end-to-end run script."
     ]
   },
