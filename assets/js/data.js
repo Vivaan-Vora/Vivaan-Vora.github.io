@@ -108,7 +108,7 @@ const EXPERIENCE = [
     ]
   },
   {
-    role: "VP of Operations", org: "Blueprint at UCSC", url: "https://blueprintclub.engineering.ucsc.edu/", type: "lead", where: "",
+    role: "VP of Operations", org: "Blueprint at UCSC", url: "https://ucscblueprint.org/", type: "lead", where: "",
     logo: "BP", start: "2026-01", end: null,
     summary: "Run operations for a student club that builds software for nonprofits.",
     skills: [],
@@ -274,30 +274,26 @@ const INTERESTS = [
 
 /* Skill → discipline. Disciplines and their colors are in DISCIPLINES. */
 const DISCIPLINES = {
-  hardware: { name: "Hardware & CAD", color: "#e0703f" },
   software: { name: "Software", color: "#0b7468" },
   ml:       { name: "ML / AI", color: "#2bb5a3" },
+  hardware: { name: "Hardware & CAD", color: "#e0703f" },
   robotics: { name: "Robotics & Controls", color: "#d6a13a" }
 };
 
 const SKILLS = {
-  hardware: ["PCB / Board-Level Design", "SolidWorks", "Fusion 360", "AutoCAD", "Onshape", "STM32",
-    "Arduino", "Raspberry Pi", "3D Printing", "Design for Manufacturing", "Verilog"],
   software: ["Python", "C", "C++", "Java", "TypeScript", "JavaScript", "MATLAB", "SQL", "React",
     "FastAPI", "Flask", "REST APIs", "Docker", "Git / GitHub",
     "NumPy"],
   ml: ["PyTorch", "TensorFlow", "OpenCV", "scikit-learn", "Computer Vision", "Reinforcement Learning", "CARLA", "RAG Pipelines",
     "Multi-Agent Systems"],
-  robotics: ["Control Systems", "Simulink", "Sensor Fusion", "Path Planning", "ROS2", "Gazebo"],
+  hardware: ["PCB / Board-Level Design", "SolidWorks", "Fusion 360", "AutoCAD", "Onshape", "STM32",
+    "Arduino", "Raspberry Pi", "3D Printing", "Design for Manufacturing", "Verilog"],
+  robotics: ["Control Systems", "Simulink", "Sensor Fusion", "Path Planning", "ROS2", "Gazebo"]
 };
 
 /* Sub-branches for the skill graph: discipline → group → skills.
    Every skill in SKILLS should appear in exactly one group. */
 const SKILL_GROUPS = {
-  hardware: {
-    "CAD & Fabrication": ["SolidWorks", "Fusion 360", "AutoCAD", "Onshape", "3D Printing", "Design for Manufacturing"],
-    "Embedded & Boards": ["PCB / Board-Level Design", "STM32", "Arduino", "Raspberry Pi", "Verilog"]
-  },
   software: {
     "Languages": ["Python", "C", "C++", "Java", "TypeScript", "JavaScript", "MATLAB", "SQL"],
     "Web & APIs": ["React", "FastAPI", "Flask", "REST APIs"],
@@ -307,6 +303,10 @@ const SKILL_GROUPS = {
     "Frameworks": ["PyTorch", "TensorFlow", "OpenCV", "scikit-learn"],
     "Vision & RL": ["Computer Vision", "Reinforcement Learning", "CARLA"],
     "LLMs & Agents": ["RAG Pipelines", "Multi-Agent Systems"]
+  },
+  hardware: {
+    "CAD & Fabrication": ["SolidWorks", "Fusion 360", "AutoCAD", "Onshape", "3D Printing", "Design for Manufacturing"],
+    "Embedded & Boards": ["PCB / Board-Level Design", "STM32", "Arduino", "Raspberry Pi", "Verilog"]
   },
   robotics: {
     "Controls": ["Control Systems", "Simulink"],
