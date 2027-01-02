@@ -276,7 +276,7 @@
     const maxLen = Math.max(...DKEYS.map(d => SKILLS[d].length));
     const top = allSkills.filter(uses).sort((x, y) => uses(y) - uses(x) || x.localeCompare(y)).slice(0, 10);
     return `<h3>Select a skill, role, or project</h3>
-      <p class="muted">Click any dot to see where I've used it and what it pairs with. Click a role or project to light up everything it took.</p>
+      <p class="muted">Click any dot to see where it's used and what it pairs with. Click a role or project to light up everything it took.</p>
       <div class="eyebrow">Skills by discipline</div>
       ${DKEYS.map(d => { const u = SKILLS[d].filter(uses).length;
         return `<button class="disc-row" data-pick-disc="${d}"><span><i class="dot" style="background:${col(d)}"></i>${esc(DISCIPLINES[d].name)}</span>
@@ -289,7 +289,7 @@
       <h3>${esc(s)}</h3>
       <div class="meter"><span>${[0, 1, 2, 3].map(i => `<i class="${i < Math.min(list.length, 4) ? "on" : ""}" style="--c:${col(d)}"></i>`).join("")}</span>
         <b>${list.length ? `Used in ${plural(list.length, list.length === 1 ? "place" : "place")}` : "Also proficient"}</b></div>
-      ${list.length ? `<div class="eyebrow">Used in</div>${list.map(itemRow).join("")}` : `<p class="muted">I know this one but it isn't tied to a role or project on this site yet.</p>`}
+      ${list.length ? `<div class="eyebrow">Used in</div>${list.map(itemRow).join("")}` : `<p class="muted">Not tied to a role or project on this site yet.</p>`}
       ${pr.length ? `<div class="eyebrow">Often paired with</div><div class="sg-skills">${pr.map(x => skillBtn(x)).join("")}</div>` : ""}
       <div class="eyebrow">Same branch</div><div class="sg-skills">${sib.map(x => skillBtn(x)).join("")}</div>`;
   };
@@ -309,9 +309,9 @@
     const its = items.filter(it => it.skills.some(s => discOf[s] === d))
       .sort((x, y) => y.skills.filter(s => discOf[s] === d).length - x.skills.filter(s => discOf[s] === d).length).slice(0, 5);
     return `${clearBtn}<div class="eyebrow">Discipline</div><h3 style="color:${col(d)}">${esc(DISCIPLINES[d].name)}</h3>
-      <p class="muted">${list.length} skills · ${u.length} used in my roles and projects</p>
+      <p class="muted">${list.length} skills · ${u.length} used in roles and projects</p>
       ${Object.entries(SKILL_GROUPS[d]).map(([g, l]) => `<div class="eyebrow">${esc(g)}</div><div class="sg-skills">${l.map(s => skillBtn(s)).join("")}</div>`).join("")}
-      ${its.length ? `<div class="eyebrow">Where I use it most</div>${its.map(itemRow).join("")}` : ""}`;
+      ${its.length ? `<div class="eyebrow">Used most in</div>${its.map(itemRow).join("")}` : ""}`;
   };
   const panelGroup = key => {
     const n = byKey[key], list = n.children.map(c => c.key);

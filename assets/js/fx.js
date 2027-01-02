@@ -85,7 +85,7 @@
   const fn = $("#firstName");
   if (fn && !RM) {
     const t = fn.textContent; fn.setAttribute("aria-label", t);
-    fn.innerHTML = [...t].map((ch, i) => `<span class="ltr" aria-hidden="true" style="--i:${i}">${ch}</span>`).join("");
+    fn.innerHTML = [...t].map((ch, i) => `<span class="ltr" aria-hidden="true" style="--i:${i}">${ch === " " ? "&nbsp;" : ch}</span>`).join("");
   }
 
   /* ---------- contact form: send straight to email ---------- */

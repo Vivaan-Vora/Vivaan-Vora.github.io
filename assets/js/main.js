@@ -36,7 +36,7 @@
 
   /* ---------- hero ---------- */
   if ($("#firstName")) {
-    $("#firstName").textContent = PROFILE.first;
+    $("#firstName").textContent = PROFILE.name;
     set("#aboutText", PROFILE.about.map(p => `<p>${esc(p)}</p>`).join(""));
     const initials = PROFILE.name.split(" ").map(w => w[0]).join("");
     set("#heroPhoto", PROFILE.photo ? `<img src="${esc(PROFILE.photo)}" alt="${esc(PROFILE.name)}">` : `<div class="geo" id="geo" role="img" aria-label="Geometric tile pattern"></div>`);
@@ -232,7 +232,7 @@
   const skillDrawer = s => {
     const d = DISCIPLINES[discOf[s]] || DISCIPLINES.software, uses = usage[s] || [];
     openDrawer(`<h3>${esc(s)}</h3><div class="disc-tag"><i class="dot" style="background:${d.color}"></i>${esc(d.name)}</div>
-      <div class="eyebrow">${uses.length ? `Used in ${uses.length} place${uses.length > 1 ? "s" : ""}` : "Where I've used it"}</div>
+      <div class="eyebrow">${uses.length ? `Used in ${uses.length} place${uses.length > 1 ? "s" : ""}` : "Where it's used"}</div>
       ${uses.length ? uses.map(useItem).join("") : `<p class="empty">Not tied to a specific role or project on this site yet.</p>`}`);
   };
   document.addEventListener("click", ev => {
