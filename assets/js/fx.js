@@ -89,7 +89,7 @@
   }
 
   /* ---------- contact form: send straight to email ---------- */
-  const WEB3FORMS_KEY = "f8555f90-12ab-498a-8af3-d6f6a2af7a80"; // public Web3Forms access key
+  const WEB3FORMS_KEY = "ddf424cb-6286-4bff-b1c2-abdcff0e4451"; // public Web3Forms access key
   const form = $("#contactForm");
   if (form) {
     const status = $("#cfStatus"), btn = form.querySelector(".send-btn"), lbl = btn.querySelector(".lbl");
