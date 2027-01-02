@@ -112,13 +112,13 @@
         const j = await res.json().catch(() => ({}));
         if (res.ok && String(j.success) === "true") {
           set("sent", "Sent! Thanks for reaching out, will be in touch soon!"); document.dispatchEvent(new CustomEvent("cf:sent", { detail: btn })); lbl.textContent = "Sent"; form.reset();
-          setTimeout(() => { lbl.textContent = "Send message"; btn.disabled = false; form.dataset.state = ""; }, 4000);
+          setTimeout(() => { lbl.textContent = "Send message to Vivaan"; btn.disabled = false; form.dataset.state = ""; }, 4000);
           return;
         }
         throw new Error(j.message || "failed");
       } catch (err) {
         set("error", "Sorry, that didn't send. Please try again in a moment, or email vivora@ucsc.edu.");
-        lbl.textContent = "Send message"; btn.disabled = false;
+        lbl.textContent = "Send message to Vivaan"; btn.disabled = false;
       }
     });
   }

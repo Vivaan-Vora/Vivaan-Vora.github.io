@@ -1,6 +1,7 @@
 (() => {
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const SHOW_COURSEWORK = false;
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const IS_GRAPH = !!$("#sgGraph");
@@ -281,12 +282,15 @@
   const bullets = pts => pts && pts.length ? `<ul class="vt-pts">${pts.slice(0, 3).map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
   if ($("#eduTL")) {
     const e = EDUCATION[0];
+    // Coursework is hidden for now; set SHOW_COURSEWORK to true to bring it back
+    const coursework = `
+      <p class="vt-line"><b>Coursework:</b></p>
+      <dl class="cw">${e.coursework.map(g => `<div class="cw-row"><dt>${esc(g.group)}</dt><dd>${g.courses.map(([code, title, url]) =>
+        `<a class="cw-c" href="${esc(url)}" target="_blank" rel="noopener"><b>${esc(code)}</b> ${esc(title)}</a>`).join("")}</dd></div>`).join("")}</dl>`;
     set("#eduTL", vCard("edu-0", e.school, ["Bachelor of Science"], `
       <p class="vt-line"><b>Major:</b> Robotics Engineering</p>
       <p class="vt-line"><b>Minor:</b> ${esc((e.notes[0] || "").replace(/^Minor in /, ""))}</p>
-      <p class="vt-line"><b>Coursework:</b></p>
-      <dl class="cw">${e.coursework.map(g => `<div class="cw-row"><dt>${esc(g.group)}</dt><dd>${g.courses.map(([code, title, url]) =>
-        `<a class="cw-c" href="${esc(url)}" target="_blank" rel="noopener"><b>${esc(code)}</b> ${esc(title)}</a>`).join("")}</dd></div>`).join("")}</dl>`, ""));
+${SHOW_COURSEWORK ? coursework : ""}`, ""));
     const rows = EXPERIENCE.map((e, i) => [e, i]).sort((a, b) => (b[0].start > a[0].start ? 1 : -1));
     const exp = type => rows.filter(([e]) => e.type === type).map(([e, i]) =>
       vCard(`exp-${i}`, e.org, [e.role, e.where, range(e)], bullets(e.points), `exp-${i}`, e.url)).join("");

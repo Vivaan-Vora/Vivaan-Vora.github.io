@@ -1164,3 +1164,10 @@ html.embed #expBar{display:none}
 .cw dt{font-size:13px;padding-top:4px}
 .socials i,.bi,.bot-perch{-webkit-user-select:none;user-select:none}
 .vt-meta{font-style:normal}
+/* send button centered, status message centered beneath it */
+.cf-foot{flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:12px}
+.cf-foot .send-btn{margin:0 auto;order:1}
+.cf-foot .cf-status{order:2;margin:0}
+.cf-foot .cf-status:empty{display:none}
+/* coursework codes readable in dark mode (list is hidden for now) */
+:root[data-theme="dark"] .cw-c b{color:#2dd4bf}
