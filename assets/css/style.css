@@ -1147,3 +1147,4 @@ p{text-wrap:pretty}
   .header-inner .brand{margin-right:auto}
 }
 @media (max-width:1100px){.header-inner #themeBtn{order:2}.header-inner .menu-btn{order:3;margin-left:6px}}
+html.embed #expBar{display:none}
