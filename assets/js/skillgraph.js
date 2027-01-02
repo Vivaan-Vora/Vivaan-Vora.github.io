@@ -302,7 +302,7 @@
       <p>${esc(it.text)}</p>
       <div class="eyebrow">${plural(it.skills.length, "skill")} it took</div>${mixBar(it.skills)}
       ${groups.map(([d, l]) => `<div class="sg-skills">${l.map(s => skillBtn(s)).join("")}</div>`).join("")}
-      <a class="btn-primary sg-open" href="${esc(it.href)}" target="_top">${it.kind === "Project" ? "Open the project" : "Read it on my resume"} <i class="bi bi-arrow-right"></i></a>`;
+      <a class="btn-primary sg-open" href="${esc(it.href)}" target="_top">${it.kind === "Project" ? "Open the project" : "Read more in Experience"} <i class="bi bi-arrow-right"></i></a>`;
   };
   const panelDisc = d => {
     const list = SKILLS[d], u = list.filter(uses);

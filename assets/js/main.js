@@ -233,7 +233,7 @@
     const d = DISCIPLINES[discOf[s]] || DISCIPLINES.software, uses = usage[s] || [];
     openDrawer(`<h3>${esc(s)}</h3><div class="disc-tag"><i class="dot" style="background:${d.color}"></i>${esc(d.name)}</div>
       <div class="eyebrow">${uses.length ? `Used in ${uses.length} place${uses.length > 1 ? "s" : ""}` : "Where I've used it"}</div>
-      ${uses.length ? uses.map(useItem).join("") : `<p class="empty">Listed on my resume; not tied to a specific role or project on this site yet.</p>`}`);
+      ${uses.length ? uses.map(useItem).join("") : `<p class="empty">Not tied to a specific role or project on this site yet.</p>`}`);
   };
   document.addEventListener("click", ev => {
     const c = ev.target.closest("[data-skill]"); if (!c) return;
