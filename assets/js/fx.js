@@ -89,6 +89,7 @@
   }
 
   /* ---------- contact form: send straight to email ---------- */
+  const WEB3FORMS_KEY = ""; // paste the access key from web3forms.com here
   const form = $("#contactForm");
   if (form) {
     const status = $("#cfStatus"), btn = form.querySelector(".send-btn"), lbl = btn.querySelector(".lbl");
@@ -101,12 +102,14 @@
       if (bad.length) { bad.forEach(f => f.closest(".fl").classList.add("err")); bad[0].focus(); set("error", bad.some(f => f.type === "email" && f.value) ? "That email address doesn't look right." : "Please fill in every field."); return; }
       set("sending", ""); lbl.textContent = "Sending…"; btn.disabled = true;
       try {
-        const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 8000); // don't hang if the service is slow
-        const res = await fetch("https://formsubmit.co/ajax/vivora@ucsc.edu", {
-          method: "POST", signal: ctl.signal, headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({ name: form.name.value, email: form.email.value, _subject: "Portfolio: " + form.subject.value,
-            message: form.message.value, _replyto: form.email.value, _template: "table", _captcha: "false" })
-        });
+        const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 12000);
+        const fields = { name: form.name.value, email: form.email.value, subject: "Portfolio: " + form.subject.value, message: form.message.value };
+        // Web3Forms when a key is set (public key, safe to ship), otherwise FormSubmit
+        const res = WEB3FORMS_KEY
+          ? await fetch("https://api.web3forms.com/submit", { method: "POST", signal: ctl.signal, headers: { "Content-Type": "application/json", Accept: "application/json" },
+              body: JSON.stringify({ access_key: WEB3FORMS_KEY, from_name: "Portfolio contact form", replyto: fields.email, ...fields }) })
+          : await fetch("https://formsubmit.co/ajax/vivora@ucsc.edu", { method: "POST", signal: ctl.signal, headers: { "Content-Type": "application/json", Accept: "application/json" },
+              body: JSON.stringify({ ...fields, _subject: fields.subject, _replyto: fields.email, _template: "table", _captcha: "false" }) });
         clearTimeout(timer);
         const j = await res.json().catch(() => ({}));
         if (res.ok && String(j.success) === "true") {
@@ -116,12 +119,8 @@
         }
         throw new Error(j.message || "failed");
       } catch (err) {
-        // fallback: hand the same message to the visitor's email app, so it is never lost
-        const body = `${form.message.value}\n\n${form.name.value}\n${form.email.value}`;
-        const href = `mailto:vivora@ucsc.edu?subject=${encodeURIComponent("Portfolio: " + form.subject.value)}&body=${encodeURIComponent(body)}`;
-        set("sent", "Opening your email app with your message ready to send. If nothing opens, email vivora@ucsc.edu.");
+        set("error", "Sorry, that didn't send. Please try again in a moment, or email vivora@ucsc.edu.");
         lbl.textContent = "Send message"; btn.disabled = false;
-        location.href = href;
       }
     });
   }
