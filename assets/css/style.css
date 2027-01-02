@@ -928,7 +928,8 @@ canvas.pcloud.on{opacity:1}
 .scroll-cue span{position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--blue);animation:cue 1.8s ease-in-out infinite}
 @keyframes cue{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
 #firstName .ltr{display:inline-block;transition:transform .35s cubic-bezier(.3,1.6,.5,1),color .3s}
-#firstName .ltr:hover{transform:translateY(-10px) rotate(-4deg);color:#e8743b}
+#firstName .ltr:hover{transform:translateY(-10px) rotate(-4deg);color:#b5852f}
+:root[data-theme="dark"] #firstName .ltr:hover{color:#e0b553}
 /* org links */
 .org-link{color:inherit;text-decoration:none;background:linear-gradient(var(--blue),var(--blue)) 0 100%/0 2px no-repeat;transition:background-size .35s}
 .org-link:hover{background-size:100% 2px;color:var(--blue)}
