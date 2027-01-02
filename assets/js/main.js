@@ -281,17 +281,22 @@
   const bullets = pts => pts && pts.length ? `<ul class="vt-pts">${pts.slice(0, 3).map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
   if ($("#eduTL")) {
     const e = EDUCATION[0];
-    set("#eduTL", vCard("edu-0", e.school, ["Bachelor of Science", e.dates], `
+    set("#eduTL", vCard("edu-0", e.school, ["Bachelor of Science"], `
       <p class="vt-line"><b>Major:</b> Robotics Engineering${bar}<b>Minor:</b> ${esc((e.notes[0] || "").replace(/^Minor in /, ""))}</p>
       <p class="vt-line"><b>Relevant coursework:</b> ${e.coursework.map(esc).join(", ")}</p>`, ""));
     const rows = EXPERIENCE.map((e, i) => [e, i]).sort((a, b) => (b[0].start > a[0].start ? 1 : -1));
     const exp = type => rows.filter(([e]) => e.type === type).map(([e, i]) =>
       vCard(`exp-${i}`, e.org, [e.role, e.where, range(e)], bullets(e.points), `exp-${i}`, e.url)).join("");
     set("#expTL", exp("work"));
+    set("#researchTL", exp("research"));
     set("#clubTL", exp("club"));
-    set("#leadTL", LEADERSHIP.map((e, i) => vCard(`lead-${i}`, e.org, [e.role, range(e)],
-      `<p class="vt-line">${esc(e.summary)}</p>`, e.skills.length ? `lead-${i}` : "", e.url)).join(""));
-    set("#infoCard", [["Name", PROFILE.name], ["School", e.school]]
+    // leadership: roles kept in EXPERIENCE with type "lead" plus the LEADERSHIP list, newest first
+    const leadRows = [
+      ...rows.filter(([e]) => e.type === "lead").map(([e, i]) => [e.start, vCard(`exp-${i}`, e.org, [e.role, e.where, range(e)], bullets(e.points), `exp-${i}`, e.url)]),
+      ...LEADERSHIP.map((e, i) => [e.start, vCard(`lead-${i}`, e.org, [e.role, range(e)], `<p class="vt-line">${esc(e.summary)}</p>`, e.skills.length ? `lead-${i}` : "", e.url)])
+    ].sort((a, b) => (b[0] > a[0] ? 1 : -1));
+    set("#leadTL", leadRows.map(r => r[1]).join(""));
+    set("#infoCard", [["Name", PROFILE.name], ["School", e.school], ["Major", "Robotics Engineering"], ["Minor", (e.notes[0] || "").replace(/^Minor in /, "")]]
       .map(([k, v]) => `<li><strong>${k}:</strong> <span>${esc(v)}</span></li>`).join(""));
   }
 

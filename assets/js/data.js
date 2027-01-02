@@ -9,13 +9,13 @@ const PROFILE = {
   first: "Vivaan",
   photo: "",               // e.g. "assets/img/headshot.jpg" — leave "" to show initials
   about: [
-    "I'm a Robotics Engineering student at UC Santa Cruz, class of 2028, minoring in Technology and Information Management. I like the point where code meets the physical world: getting a camera to understand what it sees, a controller to keep something balanced, or a robot to find its way through a space.",
+    "I'm a Robotics Engineering student at UC Santa Cruz, minoring in Technology and Information Management. I like the point where code meets the physical world: getting a camera to understand what it sees, a controller to keep something balanced, or a robot to find its way through a space.",
     "Right now I do research in AI explainability and build assistive tech and flight-tracking systems with student teams at UCSC. Last summer I interned as a software engineer at EZRE, building accessible payment features for blind and low-vision users.",
     "Outside of engineering, you'll usually find me on a court playing basketball, table tennis, or badminton. I also have a creative side: I love photography, art, drawing, and design."
   ],
   chips: [
     { icon: "bi-geo-alt-fill", text: "Santa Cruz, CA" },
-    { icon: "bi-mortarboard-fill", text: "B.S. Robotics Engineering · June 2028" }
+    { icon: "bi-mortarboard-fill", text: "B.S. Robotics Engineering" }
   ],
   links: {
     email: "vivora@ucsc.edu",
@@ -34,7 +34,6 @@ const EDUCATION = [
     degree: "B.S. in Robotics Engineering",
     school: "University of California, Santa Cruz",
     logo: "UCSC",
-    dates: "Expected June 2028",
     notes: ["Minor in Technology and Information Management"],
     coursework: ["Data Structures and Algorithms", "Computer Systems and Assembly", "Computer Systems and C Programming",
       "Logic Design", "Statics and Mechanics of Materials", "Linear Algebra", "Differential Equations",
@@ -42,7 +41,7 @@ const EDUCATION = [
   }
 ];
 
-/* type "work" shows under Professional Experience, "club" under Research & Clubs */
+/* type "work" → Professional Experience, "research" → Research, "club" → Clubs, "lead" → Leadership */
 const EXPERIENCE = [
   {
     role: "Robotics & ML Intern", org: "KnowYi Technologies Inc", url: "https://www.knowyi.tech/", type: "work", where: "",
@@ -67,7 +66,7 @@ const EXPERIENCE = [
     ]
   },
   {
-    role: "Undergraduate Researcher", org: "AI Explainability and Accountability Lab at UCSC", url: "https://aiea-lab.github.io/", type: "club", where: "",
+    role: "Undergraduate Researcher", org: "AI Explainability and Accountability Lab at UCSC", url: "https://aiea-lab.github.io/", type: "research", where: "",
     logo: "AI", start: "2026-06", end: null,
     summary: "Interpretability and reinforcement learning for autonomous-vehicle perception.",
     skills: ["Reinforcement Learning", "CARLA", "Python"],
@@ -77,7 +76,7 @@ const EXPERIENCE = [
     ]
   },
   {
-    role: "Undergraduate Researcher", org: "Tech4Good Lab at UCSC", url: "https://lab.tech4good.dev/", type: "club", where: "",
+    role: "Undergraduate Researcher", org: "Tech4Good Lab at UCSC", url: "https://lab.tech4good.dev/", type: "research", where: "",
     logo: "T4G", start: "2026-01", end: null,
     summary: "Multi-agent orchestration and retrieval for persistent chatbot memory.",
     skills: ["Multi-Agent Systems", "RAG Pipelines", "Python"],
@@ -109,7 +108,7 @@ const EXPERIENCE = [
     ]
   },
   {
-    role: "VP of Operations", org: "Blueprint at UCSC", url: "https://blueprintclub.engineering.ucsc.edu/", type: "club", where: "",
+    role: "VP of Operations", org: "Blueprint at UCSC", url: "https://blueprintclub.engineering.ucsc.edu/", type: "lead", where: "",
     logo: "BP", start: "2026-01", end: null,
     summary: "Run operations for a student club that builds software for nonprofits.",
     skills: [],
