@@ -282,7 +282,8 @@
   if ($("#eduTL")) {
     const e = EDUCATION[0];
     set("#eduTL", vCard("edu-0", e.school, ["Bachelor of Science"], `
-      <p class="vt-line"><b>Major:</b> Robotics Engineering${bar}<b>Minor:</b> ${esc((e.notes[0] || "").replace(/^Minor in /, ""))}</p>
+      <p class="vt-line"><b>Major:</b> Robotics Engineering</p>
+      <p class="vt-line"><b>Minor:</b> ${esc((e.notes[0] || "").replace(/^Minor in /, ""))}</p>
       <p class="vt-line"><b>Relevant coursework:</b> ${e.coursework.map(esc).join(", ")}</p>`, ""));
     const rows = EXPERIENCE.map((e, i) => [e, i]).sort((a, b) => (b[0].start > a[0].start ? 1 : -1));
     const exp = type => rows.filter(([e]) => e.type === type).map(([e, i]) =>
