@@ -89,7 +89,7 @@
   }
 
   /* ---------- contact form: send straight to email ---------- */
-  const WEB3FORMS_KEY = "f8555f90-12ab-498a-8af3-d6f6a2af7a80"; // paste the access key from web3forms.com here
+  const WEB3FORMS_KEY = "f8555f90-12ab-498a-8af3-d6f6a2af7a80"; // public Web3Forms access key
   const form = $("#contactForm");
   if (form) {
     const status = $("#cfStatus"), btn = form.querySelector(".send-btn"), lbl = btn.querySelector(".lbl");
@@ -104,12 +104,10 @@
       try {
         const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 12000);
         const fields = { name: form.name.value, email: form.email.value, subject: "Portfolio: " + form.subject.value, message: form.message.value };
-        // Web3Forms when a key is set (public key, safe to ship), otherwise FormSubmit
-        const res = WEB3FORMS_KEY
-          ? await fetch("https://api.web3forms.com/submit", { method: "POST", signal: ctl.signal,
-              body: (() => { const fd = new FormData(); Object.entries({ access_key: WEB3FORMS_KEY, from_name: "Portfolio contact form", replyto: fields.email, ...fields }).forEach(([k, v]) => fd.append(k, v)); return fd; })() })
-          : await fetch("https://formsubmit.co/ajax/vivora@ucsc.edu", { method: "POST", signal: ctl.signal, headers: { "Content-Type": "application/json", Accept: "application/json" },
-              body: JSON.stringify({ ...fields, _subject: fields.subject, _replyto: fields.email, _template: "table", _captcha: "false" }) });
+        // Web3Forms delivers to the inbox the access key was created with
+        const fd = new FormData();
+        Object.entries({ access_key: WEB3FORMS_KEY, from_name: "Portfolio contact form", replyto: fields.email, ...fields }).forEach(([k, v]) => fd.append(k, v));
+        const res = await fetch("https://api.web3forms.com/submit", { method: "POST", signal: ctl.signal, body: fd });
         clearTimeout(timer);
         const j = await res.json().catch(() => ({}));
         if (res.ok && String(j.success) === "true") {
