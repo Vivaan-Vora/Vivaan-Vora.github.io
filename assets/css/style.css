@@ -1017,7 +1017,7 @@ html.lenis,html.lenis body{height:auto}
 .bot.wave .bot-arm{animation:botWave 1.2s ease-in-out}
 @keyframes botWave{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(-28deg)}40%,80%{transform:rotate(10deg)}}
 .bot-bulb{animation:bulb 2.4s ease-in-out infinite}
-@keyframes bulb{50%{fill:#e8743b}}
+@keyframes bulb{50%{fill:#e0b553}}
 :root[data-theme="dark"] .bot rect,:root[data-theme="dark"] .bot .bot-arm rect{fill:#e2f4f0}
 :root[data-theme="dark"] .bot line{stroke:#e2f4f0}
 :root[data-theme="dark"] .bot-eyes ellipse,:root[data-theme="dark"] .bot-arm circle,:root[data-theme="dark"] .bot-bulb{fill:#0b7468}
@@ -1171,3 +1171,20 @@ html.embed #expBar{display:none}
 .cf-foot .cf-status:empty{display:none}
 /* coursework codes readable in dark mode (list is hidden for now) */
 :root[data-theme="dark"] .cw-c b{color:#2dd4bf}
+/* contact fields: labels and typed text centered */
+.fl input,.fl textarea{text-align:center}
+.fl span{left:0;right:0;text-align:center}
+/* robot: distinct shapes in light mode, separated head/body in both themes */
+.bot rect[x="38"]{fill:#0b7468;stroke:var(--page);stroke-width:5}
+.bot rect[x="30"]{fill:#0d5a53;stroke:var(--page);stroke-width:5}
+.bot .bot-arm rect{fill:#0b7468;stroke:var(--page);stroke-width:4}
+.bot .bot-arm circle{fill:#2dd4bf;stroke:var(--page);stroke-width:4}
+.bot line{stroke:#0b7468}
+.bot .bot-eyes ellipse{fill:#eafffb}
+.bot .bot-happy{stroke:#eafffb}
+:root[data-theme="dark"] .bot rect[x="38"]{fill:#e2f4f0}
+:root[data-theme="dark"] .bot rect[x="30"]{fill:#b9ddd6}
+:root[data-theme="dark"] .bot .bot-arm rect{fill:#e2f4f0}
+:root[data-theme="dark"] .bot line{stroke:#e2f4f0}
+:root[data-theme="dark"] .bot .bot-eyes ellipse{fill:#0b7468}
+:root[data-theme="dark"] .bot .bot-happy{stroke:#0b7468}

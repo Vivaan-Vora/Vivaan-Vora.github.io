@@ -311,7 +311,7 @@
     return `${clearBtn}<div class="eyebrow">Discipline</div><h3 style="color:${col(d)}">${esc(DISCIPLINES[d].name)}</h3>
       <p class="muted">${list.length} skills · ${u.length} used in roles and projects</p>
       ${Object.entries(SKILL_GROUPS[d]).map(([g, l]) => `<div class="eyebrow">${esc(g)}</div><div class="sg-skills">${l.map(s => skillBtn(s)).join("")}</div>`).join("")}
-      ${its.length ? `<div class="eyebrow">Used most in</div>${its.map(itemRow).join("")}` : ""}`;
+      ${its.length ? `<div class="eyebrow">Top roles &amp; projects</div>${its.map(itemRow).join("")}` : ""}`;
   };
   const panelGroup = key => {
     const n = byKey[key], list = n.children.map(c => c.key);
